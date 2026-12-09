@@ -423,11 +423,11 @@ img,video{max-width:100%;display:block}
   // Prices are not in this page. They come from /api/lead after a free-trial booking.
   let PRICES = {};
   const PACKAGES = [
-    {name:'Basic',    c:'#902124', reels:4,  carousels:1, ads:1},
-    {name:'Standard', c:'#7b4a07', reels:8,  carousels:2, ads:2, best:true},
-    {name:'Advanced', c:'#561269', reels:11, carousels:2, ads:3},
-    {name:'Premium',  c:'#00167a', reels:15, carousels:3, ads:4},
-    {name:'Elite',    c:'#2d6419', reels:20, carousels:4, ads:6}
+    {name:'Basic',    c:'#902124', reels:4, carousels:1, ads:1},
+    {name:'Standard', c:'#7b4a07', reels:6, carousels:2, ads:2, best:true},
+    {name:'Advanced', c:'#561269', reels:7, carousels:2, ads:3},
+    {name:'Premium',  c:'#00167a', reels:8, carousels:3, ads:3},
+    {name:'Elite',    c:'#2d6419', reels:9, carousels:3, ads:4}
   ];
   const fmt = n => n.toLocaleString('en-US');
   const row = (n, one, many, sub) => `<li><b>${n}</b><span><strong>${n===1?one:many}</strong><small>${sub}</small></span></li>`;
