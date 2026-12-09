@@ -51,7 +51,13 @@ img,video{max-width:100%;display:block}
 .nav a{text-decoration:none;font-size:15px;color:var(--soft);transition:color .2s}
 .nav a:hover{color:var(--ink)}
 .nav .btn{min-height:42px;padding:0 20px;font-size:15px;color:var(--bg)}
-@media(max-width:720px){.nav a:not(.btn){display:none}}
+.menu{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;place-items:center;border-radius:10px}
+.mnav{display:none}
+@media(max-width:720px){.nav a:not(.btn){display:none}.nav .btn{padding:0 16px;font-size:14px}.menu{display:grid}
+.mnav{display:block;position:absolute;left:0;right:0;top:72px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 20px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.top.open .mnav{opacity:1;transform:none;pointer-events:auto}
+.mnav a{display:block;padding:14px 0;font-size:20px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.mnav a:last-child{border-bottom:0}}
 </style>
 <header class="top" id="top">
   <div class="wrap">
@@ -62,8 +68,18 @@ img,video{max-width:100%;display:block}
       <a href="#approach">Approach</a>
       <a href="#pricing">Pricing</a>
       <a class="btn" href="#pricing">Book free trial</a>
+      <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </nav>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#approach">Approach</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <style>
@@ -513,6 +529,10 @@ img,video{max-width:100%;display:block}
   form.addEventListener('input', e => e.target.classList.remove('err'));
 
   const top = document.getElementById('top');
+  const menuBtn = document.getElementById('menuBtn');
+  const setMenu = open => { top.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  menuBtn.addEventListener('click', () => setMenu(!top.classList.contains('open')));
+  document.querySelectorAll('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   const onScroll = () => top.classList.toggle('on', scrollY > 8);
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   document.getElementById('yr').textContent = new Date().getFullYear();
