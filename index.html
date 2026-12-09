@@ -291,8 +291,8 @@ img,video{max-width:100%;display:block}
     <div class="ladder" id="ladder"></div>
     <div class="book" id="book">
       <div>
-        <h3>Book a free trial to unlock pricing.</h3>
-        <p>Tell us about your facility. Prices appear on every package straight away, and we'll message you on WhatsApp within 24 hours to schedule your trial.</p>
+        <h3>Book a free trial.</h3>
+        <p>Tell us about your facility and we'll message you on WhatsApp within 24 hours to schedule your trial.</p>
       </div>
       <div class="panel">
         <form id="trial" novalidate>
@@ -305,7 +305,7 @@ img,video{max-width:100%;display:block}
               <input id="tType" name="type" placeholder="e.g. sports business, medical, real estate" required>
             </div>
           </div>
-          <button class="btn" type="submit">Book free trial and view pricing</button>
+          <button class="btn" type="submit">Book free trial</button>
           <p class="fine">No commitment. We never share your details.</p>
         </form>
         <div class="done">
@@ -531,7 +531,7 @@ img,video{max-width:100%;display:block}
         document.getElementById('pricing').scrollIntoView({behavior:'smooth', block:'start'});
       })
       .catch(() => {
-        btn.disabled = false; btn.textContent = 'Book free trial and view pricing';
+        btn.disabled = false; btn.textContent = 'Book free trial';
         const msg = form.querySelector('.fine');
         msg.textContent = 'Something went wrong. Please message us on WhatsApp: +974 5074 0971';
         msg.style.color = '#b3261e';
