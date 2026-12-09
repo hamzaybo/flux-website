@@ -135,7 +135,7 @@ img,video{max-width:100%;display:block}
 .work .ghost{font-size:clamp(22px,3vw,36px)}
 .work h2{font-size:clamp(40px,6.4vw,88px);margin-top:.1em}
 .work .head p{color:var(--soft);max-width:22em;margin:0;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -391,7 +391,7 @@ img,video{max-width:100%;display:block}
   const tile = w => `<div class="reel"><video muted loop playsinline preload="none" poster="${esc(w.poster)}" aria-label="${esc(w.alt)}"><source src="${esc(w.src)}" type="video/mp4"></video><div class="ph" aria-hidden="true">${playIcon}</div></div>`;
 
   document.getElementById('heroReels').innerHTML = HERO.map(i => tile(WORK[i])).join('');
-  document.getElementById('grid').innerHTML = WORK.map(tile).join('');
+  document.getElementById('grid').innerHTML = WORK.filter((_, i) => !HERO.includes(i)).map(tile).join('');
 
   // Play each reel only while it is on screen; tap a reel to turn its sound on or off.
   const reels = [...document.querySelectorAll('.reel')];
