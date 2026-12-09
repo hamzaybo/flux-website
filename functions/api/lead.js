@@ -1,8 +1,5 @@
 // Cloudflare Pages Function: POST /api/lead
-// Checks a free-trial booking, records it, and returns the package prices.
-// Prices live here, not in the public page.
-
-const PRICES = { Basic: 3500, Standard: 5500, Advanced: 9500, Premium: 13500, Elite: 19500 }; // QAR per month
+// Checks a free-trial booking and records it. Prices are never on the website; Hamza shares them in person.
 
 const clean = (v, max = 200) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 
@@ -31,7 +28,7 @@ export async function onRequestPost({ request, env }) {
   // Also visible in Cloudflare's live logs for this project.
   console.log('New free-trial booking', JSON.stringify(lead));
 
-  return json({ ok: true, prices: PRICES });
+  return json({ ok: true });
 }
 
 export function onRequest() {

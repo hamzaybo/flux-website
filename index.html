@@ -350,7 +350,7 @@ img,video{max-width:100%;display:block}
         </form>
         <div class="done">
           <h4>You're booked in.</h4>
-          <p>Prices are now showing on every package. We'll message you on WhatsApp within 24 hours. Want it sooner?</p>
+          <p>We'll message you on WhatsApp within 24 hours to schedule your trial. Want it sooner?</p>
           <a class="btn" id="waConfirm" href="https://wa.me/97450740971" target="_blank" rel="noopener">Confirm on WhatsApp</a>
         </div>
       </div>
@@ -455,7 +455,7 @@ img,video{max-width:100%;display:block}
     reels.forEach(r => io.observe(r));
   }
 
-  // Monthly packages (QAR). Contents are public; prices show only after a free-trial booking.
+  // Monthly packages. Contents are public; prices are never on the site (shared in person after the trial).
   // Prices are not in this page. They come from /api/lead after a free-trial booking.
   let PRICES = {};
   const PACKAGES = [
@@ -490,16 +490,16 @@ img,video{max-width:100%;display:block}
       <p class="tot"><b>${p.reels+p.carousels+p.ads}</b>pieces of content,<br>delivered every month</p>
       <div class="pr">${open
         ? `<div class="amt">${PRICES[p.name] ? fmt(PRICES[p.name]) : '—'}<small>QAR / month</small>${perPiece(p)}</div>`
-        : `<div class="lock">${lockIco}<span>Pricing unlocks with a <a href="#book">free trial</a></span></div>`}</div>
+        : `<div class="lock">${lockIco}<span>Pricing shared in person after your <a href="#book">free trial</a></span></div>`}</div>
     </article>`;
 
   const track = document.getElementById('track'), ladder = document.getElementById('ladder');
   const prev = document.getElementById('prev'), next = document.getElementById('next');
   const KEY = 'flux-trial';
-  let open = false, cur = 0;
+  let open = false, booked = false, cur = 0;
   const render = () => {
     track.innerHTML = PACKAGES.map((p, i) => slide(p, i, open)).join('');
-    document.getElementById('book').classList.toggle('unlocked', open);
+    document.getElementById('book').classList.toggle('unlocked', booked);
     setActive(cur, true);
   };
   ladder.innerHTML = PACKAGES.map((p, i) => `<button type="button" style="--c:${p.c}" data-i="${i}"><i></i>${esc(p.name)}</button>`).join('');
@@ -541,7 +541,7 @@ img,video{max-width:100%;display:block}
     `Hi Hamza, I'd like to book a free trial.\nName: ${d.name}\nFacility: ${d.facility} (${d.type})\nWhatsApp: ${d.phone}\nEmail: ${d.email}`);
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
-  if (saved && saved.name && saved.prices) { PRICES = saved.prices; open = true; document.getElementById('waConfirm').href = waLink(saved); }
+  if (saved && saved.name) { booked = true; document.getElementById('waConfirm').href = waLink(saved); }
   render();
   requestAnimationFrame(() => go(1)); // open on Standard
   addEventListener('resize', () => go(cur));
@@ -565,11 +565,9 @@ img,video{max-width:100%;display:block}
     fetch('/api/lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d)})
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(res => {
-        PRICES = res.prices || {};
-        try { localStorage.setItem(KEY, JSON.stringify({...d, prices: PRICES})); } catch(e) {}
+        try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {}
         document.getElementById('waConfirm').href = waLink(d);
-        open = true; render();
-        document.getElementById('pricing').scrollIntoView({behavior:'smooth', block:'start'});
+        booked = true; render();
       })
       .catch(() => {
         btn.disabled = false; btn.textContent = 'Book free trial';
