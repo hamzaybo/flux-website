@@ -64,9 +64,9 @@ img,video{max-width:100%;display:block}
     <a class="logo" href="#home" aria-label="FLUX home">FLUX</a>
     <nav class="nav" aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#approach">Approach</a>
-      <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
       <a class="btn" href="#book">Book free trial</a>
       <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
@@ -76,9 +76,9 @@ img,video{max-width:100%;display:block}
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
     <a href="#work">Work</a>
+    <a href="#services">Services</a>
     <a href="#about">About</a>
     <a href="#approach">Approach</a>
-      <a href="#services">Services</a>
     <a href="#pricing">Pricing</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -174,6 +174,25 @@ img,video{max-width:100%;display:block}
 </section>
 
 <style>
+.services{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sv-row{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(22px,3vw,34px) 0}
+.sv-row .label{margin:0}
+.sv{display:flex;gap:14px;align-items:baseline}
+.sv .n{font-weight:800;font-size:12px;letter-spacing:.12em;color:var(--soft)}
+.sv b{display:block;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.sv span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+@media(max-width:860px){.sv-row{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<section class="services wrap" id="services">
+  <div class="sv-row">
+    <p class="label">SERVICES</p>
+    <div class="sv"><span class="n">01</span><div><b>Content Creation</b><span>Reels, filming and editing</span></div></div>
+    <div class="sv"><span class="n">02</span><div><b>Advertising</b><span>Paid campaigns that bring in members</span></div></div>
+    <div class="sv"><span class="n">03</span><div><b>Website Development</b><span>Built and maintained by us</span></div></div>
+  </div>
+</section>
+
+<style>
 .about-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .portrait{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#333,#242424)}
 .portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
@@ -230,45 +249,6 @@ img,video{max-width:100%;display:block}
         <li><b>Content that sells</b><span>Every video is made to move someone from watching to walking in.</span></li>
       </ul>
     </div>
-  </div>
-</section>
-
-<style>
-.services{border-top:1px solid var(--line)}
-.services h2{font-size:clamp(40px,5.6vw,76px);margin-bottom:clamp(28px,4vw,48px)}
-.sv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-.sv{position:relative;padding:clamp(24px,2.6vw,36px);border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0));display:flex;flex-direction:column;min-height:300px;transition:border-color .3s,transform .3s}
-.sv:hover{border-color:#6a6a6a;transform:translateY(-4px)}
-.sv .n{font-weight:800;font-size:14px;letter-spacing:.12em;color:var(--soft);margin:0 0 auto}
-.sv h3{font-size:clamp(26px,2.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:48px 0 14px}
-.sv p{color:var(--soft);margin:0 0 18px;font-size:16px}
-.sv ul{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
-.sv li{font-size:15px;color:var(--ink);padding-left:18px;position:relative}
-.sv li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--soft)}
-@media(max-width:900px){.sv-grid{grid-template-columns:minmax(0,1fr)}.sv{min-height:0}.sv h3{margin-top:28px}}
-</style>
-<section class="services band wrap" id="services">
-  <p class="label">SERVICES</p>
-  <h2 class="big">What we do.</h2>
-  <div class="sv-grid">
-    <article class="sv">
-      <p class="n">01</p>
-      <h3>Content Creation</h3>
-      <p>Consistent short-form content that shows your facility, your coaches and your members at their best.</p>
-      <ul><li>Reels and short-form video</li><li>On-site filming and editing</li><li>Carousels and stills</li></ul>
-    </article>
-    <article class="sv">
-      <p class="n">02</p>
-      <h3>Advertising</h3>
-      <p>Paid campaigns that put your content in front of the right people and turn viewers into members.</p>
-      <ul><li>Meta and Instagram ads</li><li>Targeting and creative testing</li><li>Monthly performance reporting</li></ul>
-    </article>
-    <article class="sv">
-      <p class="n">03</p>
-      <h3>Website Development</h3>
-      <p>Premium websites that match the standard of your facility, built and then looked after by us long after launch.</p>
-      <ul><li>Custom design and build</li><li>Mobile-first and fast</li><li>Lead and booking forms</li><li>Ongoing maintenance and updates</li></ul>
-    </article>
   </div>
 </section>
 
@@ -416,9 +396,9 @@ img,video{max-width:100%;display:block}
     <span><a class="logo" href="#home">FLUX</a>&nbsp;&nbsp;© <span id="yr">2026</span> · Qatar</span>
     <nav aria-label="Footer">
       <a href="#work">Work</a>
+      <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#approach">Approach</a>
-      <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
     </nav>
