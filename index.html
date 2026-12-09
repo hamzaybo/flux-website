@@ -165,7 +165,7 @@ img,video{max-width:100%;display:block}
         <p class="ghost">FLUX PORTFOLIO</p>
         <h2 class="big">Some of our work</h2>
       </div>
-      <p>A selection of reels made for facilities, coaches and athletes across the GCC.<br><span class="hint"><span class="eq"><i></i><i></i><i></i><i></i></span>Tap any reel to hear it</span></p>
+      <p>A selection of reels made for facilities, coaches and athletes across the GCC.<br><span class="hint"><span class="eq"><i></i><i></i><i></i><i></i></span>Tap a reel for the full experience</span></p>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -409,7 +409,7 @@ img,video{max-width:100%;display:block}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   // For now each reel is a still thumbnail. To bring video back, swap the <img> for a <video>.
-  const tile = w => `<div class="reel"><video muted loop playsinline preload="none" poster="${esc(w.poster)}" aria-label="${esc(w.alt)}"><source src="${esc(w.src)}" type="video/mp4"></video><div class="ph" aria-hidden="true">${playIcon}</div><span class="tap" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg></span><b class="tt">Tap for sound</b></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>`;
+  const tile = w => `<div class="reel"><video muted loop playsinline preload="none" poster="${esc(w.poster)}" aria-label="${esc(w.alt)}"><source src="${esc(w.src)}" type="video/mp4"></video><div class="ph" aria-hidden="true">${playIcon}</div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>`;
 
   document.getElementById('heroReels').innerHTML = HERO.map(i => tile(WORK[i])).join('');
   document.getElementById('grid').innerHTML = WORK.filter((_, i) => !HERO.includes(i)).map(tile).join('');
