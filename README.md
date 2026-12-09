@@ -6,7 +6,7 @@ The website for FLUX, live at https://fluxmarketinghq.com.
 - `index.html`: the whole site (design, text, package details).
 - `media/`: reel thumbnails (`work-01.jpg` to `work-12.jpg`) and `hamza.jpg`.
 - `functions/api/lead.js`: receives free-trial bookings (no prices).
-- `_headers`, `robots.txt`, `sitemap.xml`, `favicon.svg`: site settings.
+- `_headers`, `robots.txt`, `sitemap.xml`, `favicon.ico` + icon PNGs (logo): site settings.
 
 ## Hosting
 Cloudflare Pages, connected to this repository. Every change pushed to `main` goes live in about a minute.
