@@ -169,7 +169,7 @@ img,video{max-width:100%;display:block}
 .grid{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
 .grid::-webkit-scrollbar{display:none}
 .grid .reel{flex:0 0 clamp(210px,24vw,300px);scroll-snap-align:center}
-@media(max-width:600px){.grid .reel{flex-basis:72vw;scroll-snap-align:center}}
+@media(max-width:600px){.grid .reel{flex-basis:62vw;scroll-snap-align:center}.rail{margin:0 calc(-1 * max(5vw,16px))}}
 .rail .nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;border-radius:50%;border:0;background:rgba(237,240,242,.92);color:#1d1a1a;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .2s}
 .grid .reel{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
 .grid .reel:not(.on){transform:scale(.9);opacity:.55}
