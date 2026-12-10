@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLUX | Packages and pricing</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Private pricing page: same look as fluxmarketinghq.com. Not linked from the site, not indexed. */
+:root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--ghost:#4a4a4a;--line:#444}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Libre Franklin",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1600px;margin:0 auto;padding:0 max(2.5vw,16px)}
+.top{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.top a.back{font-size:15px;color:var(--soft);text-decoration:none}
+.head{padding:clamp(28px,5vw,64px) 0 clamp(24px,3vw,36px);text-align:center}
+.ghost{font-weight:800;color:var(--ghost);letter-spacing:.04em;line-height:1;margin:0;font-size:clamp(22px,3vw,34px)}
+h1{font-weight:800;letter-spacing:-.045em;line-height:.95;margin:.12em 0 0;font-size:clamp(42px,6.4vw,84px)}
+.head p{color:var(--soft);margin:18px auto 0;max-width:34em}
+.switch{display:inline-flex;gap:4px;margin-top:28px;padding:5px;border-radius:999px;background:var(--deep);border:1px solid var(--line)}
+.switch button{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:700 15px "Libre Franklin",sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .25s,color .25s}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.switch em{font-style:normal;font-size:12px;font-weight:800;background:#2d6419;color:#fff;padding:4px 8px;border-radius:99px}
+.upfront{max-width:760px;margin:0 auto 28px;text-align:center;color:var(--soft);font-size:15px;min-height:24px}
+.upfront b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding-bottom:28px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.pk{--c:#902124;position:relative;display:flex;flex-direction:column;background:#f3f3f3;color:#1c1c1c;border-radius:28px;padding:26px 22px 22px}
+.pk.best{outline:3px solid var(--c);outline-offset:3px}
+.tag{align-self:flex-start;background:var(--c);color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;padding:7px 12px;border-radius:99px;margin-bottom:12px}
+.tag.blank{visibility:hidden}
+.pk h2{margin:0;font-size:34px;font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--c)}
+.pk .sub{margin:2px 0 16px;font-size:14px;color:#6a6a6a;font-weight:600}
+.pk>ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pk>ul li{display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;border-radius:99px;padding:5px 16px 5px 5px}
+.pk>ul li b{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-size:19px;font-weight:900}
+.pk>ul li span{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tot{margin:14px 0 0;font-size:14px;font-weight:600}
+.tot b{font-size:22px;font-weight:900;color:var(--c)}
+.price{margin-top:16px;padding-top:16px;border-top:1.5px solid #d6d6d6}
+.was{font-size:15px;font-weight:700;color:#8a8a8a;text-decoration:line-through;min-height:20px}
+.amt{font-size:36px;font-weight:900;letter-spacing:-.045em;line-height:1.05;color:var(--c);white-space:nowrap}
+.amt small{font-size:13px;font-weight:600;letter-spacing:0;color:#4c5054;margin-left:5px}
+.each{font-size:13px;font-weight:600;color:#4c5054;margin-top:6px}
+.each b{color:var(--c)}
+.perks{list-style:none;margin:12px 0 0;padding:0;font-size:13px;font-weight:600;color:#2a2a2a;display:grid;gap:4px}
+.perks li{display:block;background:none;color:#2a2a2a;border-radius:0;padding:0}
+.perks li::before{content:"✓ ";color:var(--c);font-weight:900}
+.perks[hidden]{display:none}
+.go{margin-top:auto;padding-top:16px}
+.go a{display:flex;justify-content:center;align-items:center;min-height:46px;border-radius:99px;background:var(--c);color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.note{color:var(--soft);font-size:14px;text-align:center;padding:4px 0 56px}
+
+/* Refined white cards */
+.pk{background:linear-gradient(180deg,#ffffff 0%,#f4f4f2 100%);border:1px solid rgba(0,0,0,.06);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 50px rgba(0,0,0,.35);padding:28px 22px 22px}
+.pk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent)}
+.pk.best{outline:2px solid var(--c);outline-offset:4px}
+.pk h2{letter-spacing:-.05em}
+.pk .sub{letter-spacing:.01em;color:#7a7a7a}
+.tag{letter-spacing:.14em;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
+.pk>ul li{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 88%,#fff) 0%,var(--c) 55%,color-mix(in srgb,var(--c) 80%,#000) 100%);box-shadow:0 6px 14px color-mix(in srgb,var(--c) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.pk>ul li b{box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.price{border-top:1px solid #e2e2e0}
+.go a{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 88%,#fff),color-mix(in srgb,var(--c) 85%,#000));box-shadow:0 8px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.pk.elite>ul li b{color:#111}
+.lock{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#4c5054;min-height:64px}
+.lock svg{flex:none;color:var(--c)}
+/* Metallic shine for Premium (silver) and Elite (gold) */
+.pk.silver{--m1:#5f676e;--m2:#e9edf0;--m3:#9aa3aa;--m4:#ffffff}
+.pk.gold{--m1:#7a5806;--m2:#f6d982;--m3:#b8860b;--m4:#fff1c2}
+.pk.metal h2{background:linear-gradient(100deg,var(--m1) 0%,var(--m3) 45%,var(--m1) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pk.metal>ul li,.pk.metal .go a,.pk.metal .tag{position:relative;overflow:hidden;background:linear-gradient(115deg,var(--m1) 0%,var(--m3) 28%,var(--m2) 46%,var(--m4) 52%,var(--m3) 68%,var(--m1) 100%);color:#1a1a1a;box-shadow:0 6px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.2)}
+.pk.metal>ul li b{color:#1a1a1a;box-shadow:inset 0 -2px 0 rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.06)}
+.pk.metal>ul li::after,.pk.metal .go a::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+.pk.metal>ul li:nth-child(2)::after{animation-delay:.15s}.pk.metal>ul li:nth-child(3)::after{animation-delay:.3s}.pk.metal .go a::after{animation-delay:.45s}
+@keyframes shine{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.pk.metal .tot b,.pk.metal .lock svg,.pk.metal .perks li::before{color:var(--m1)}
+/* Shine A: sweep across bars and buttons */
+.pk>ul li,.pk .go a{position:relative;overflow:hidden}
+.pk>ul li::after,.pk .go a::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+.pk>ul li:nth-child(2)::after{animation-delay:.15s}.pk>ul li:nth-child(3)::after{animation-delay:.3s}.pk .go a::after{animation-delay:.45s}
+.pk.metal>ul li::after,.pk.metal .go a::after{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%)}
+/* Shine B: light travelling around card edges */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.pk::before{content:"";position:absolute;inset:-5px;border-radius:33px;padding:5px;background:conic-gradient(from var(--a),transparent 0 55%,var(--c) 68%,color-mix(in srgb,var(--c) 40%,#fff) 76%,#fff 80%,color-mix(in srgb,var(--c) 40%,#fff) 84%,var(--c) 92%,transparent 100%);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 70%,#fff));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edge 4.5s linear infinite;pointer-events:none}
+.pk:nth-child(2)::before{animation-delay:-.9s}.pk:nth-child(3)::before{animation-delay:-1.8s}.pk:nth-child(4)::before{animation-delay:-2.7s}.pk:nth-child(5)::before{animation-delay:-3.6s}
+@keyframes edge{to{--a:360deg}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="logo" href="/">FLUX</a>
+  <a class="back" href="/">fluxmarketinghq.com</a>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <p class="ghost">FLUX MARKETING</p>
+    <h1>Packages and pricing</h1>
+    <p>Every package is a monthly content plan. Pay monthly, or commit to 3 months upfront and save 15%. Pricing is shared after your free trial.</p>
+    <div class="switch" role="group" aria-label="Billing">
+      <button type="button" id="mBtn" aria-pressed="false">Monthly</button>
+      <button type="button" id="qBtn" aria-pressed="true">3 months upfront <em>SAVE 15%</em></button>
+    </div>
+  </section>
+  <p class="upfront" id="upfront"></p>
+  <div class="cards" id="cards"></div>
+  <p class="note">Prices in QAR. Content counts are per month. Questions? WhatsApp <a href="https://wa.me/97450740971">+974 5074 0971</a></p>
+</main>
+
+<script>
+{
+  const DISCOUNT = 0.15;   // 3 months paid upfront
+  const PACKAGES = [
+    {name:'Basic',    c:'#141414', price:3500,  reels:4, carousels:1, ads:1, tag:'BEST TO START'},
+    {name:'Standard', c:'#a3202f', price:5500,  reels:6, carousels:2, ads:2, tag:'BEST VALUE', best:true},
+    {name:'Advanced', c:'#2e7d4f', price:9500,  reels:7, carousels:2, ads:3},
+    {name:'Premium',  c:'#848d95', price:13500, reels:8, carousels:3, ads:3},
+    {name:'Elite',    c:'#b8860b', price:19500, reels:9, carousels:3, ads:4}
+  ];
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const pieces = p => p.reels + p.carousels + p.ads;
+  const plural = (n, a, b) => n === 1 ? a : b;
+  // Prices show only with the key you send after the free trial: ...?k=_XSgXxCM
+  const SHOW = new URLSearchParams(location.search).get('k') === '_XSgXxCM';
+  let upfront = true;
+
+  const card = p => {
+    const month = upfront ? Math.round(p.price * (1 - DISCOUNT) / 10) * 10 : p.price;
+    const wa = 'https://wa.me/97450740971?text=' + encodeURIComponent(
+      SHOW ? `Hi Hamza, I'd like the ${p.name} package, ${upfront ? '3 months paid upfront (' + fmt(month * 3) + ' QAR)' : 'paid monthly (' + fmt(month) + ' QAR/month)'}.`
+           : `Hi Hamza, I'm interested in the ${p.name} package${upfront ? ' (3 months upfront)' : ''}. I'd like to book my free trial.`);
+    return `<article class="pk${p.best ? ' best' : ''}${p.name === 'Elite' ? ' elite metal gold' : ''}${p.name === 'Premium' ? ' metal silver' : ''}" style="--c:${p.c}">
+      <span class="tag${p.tag ? '' : ' blank'}">${p.tag || '.'}</span>
+      <h2>${p.name}</h2><p class="sub">Every month you get</p>
+      <ul>
+        <li><b>${p.reels}</b><span>${plural(p.reels,'Reel','Reels')}</span></li>
+        <li><b>${p.carousels}</b><span>${plural(p.carousels,'Carousel','Carousels')}</span></li>
+        <li><b>${p.ads}</b><span>${plural(p.ads,'Ad','Ads')}</span></li>
+      </ul>
+      <p class="tot"><b>${pieces(p)}</b> pieces of content a month</p>
+      <div class="price">
+        ${SHOW ? `<div class="was">${upfront ? fmt(p.price) + ' QAR' : ''}</div>
+        <div class="amt">${fmt(month)}<small>QAR / month</small></div>
+        <div class="each">${fmt(month / pieces(p))} QAR per piece</div>` : `<div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pricing shared after your free trial</div>`}
+        <ul class="perks"${upfront ? '' : ' hidden'}>
+          ${SHOW ? `<li>One payment: ${fmt(month * 3)} QAR</li>
+          <li>You save ${fmt((p.price - month) * 3)} QAR</li>` : '<li>15% off every month</li>'}
+          <li>Price locked for 3 months</li>
+          <li>Priority shoot scheduling</li>
+        </ul>
+      </div>
+      <div class="go"><a href="${wa}" target="_blank" rel="noopener">Choose ${p.name}</a></div>
+    </article>`;
+  };
+
+  const render = () => {
+    document.getElementById('cards').innerHTML = PACKAGES.map(card).join('');
+    document.getElementById('mBtn').setAttribute('aria-pressed', !upfront);
+    document.getElementById('qBtn').setAttribute('aria-pressed', upfront);
+    document.getElementById('upfront').innerHTML = upfront
+      ? '<b>3 months, paid upfront in one payment.</b> 15% off every month, your price locked, and your shoots booked first.'
+      : 'Billed every month. Switch to 3 months upfront to save 15%.';
+  };
+  document.getElementById('mBtn').addEventListener('click', () => { upfront = false; render(); });
+  document.getElementById('qBtn').addEventListener('click', () => { upfront = true; render(); });
+  render();
+}
+</script>
+</body>
+</html>

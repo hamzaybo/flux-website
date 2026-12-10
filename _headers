@@ -6,3 +6,7 @@
 
 /media/*
   Cache-Control: public, max-age=2592000
+
+/offer-295f8981/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
