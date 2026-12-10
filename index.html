@@ -651,7 +651,7 @@ img,video{max-width:100%;display:block}
 
 // Count-up for hero stats
 (()=>{const els=document.querySelectorAll('.count[data-n]');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-els.forEach(el=>{const n=+el.dataset.n,d=1100,t0=performance.now();el.style.fontVariantNumeric='tabular-nums';
+els.forEach(el=>{const n=+el.dataset.n,d=2000,t0=performance.now();el.style.fontVariantNumeric='tabular-nums';
 const f=t=>{const p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString('en-US')+'+';if(p<1)requestAnimationFrame(f)};
 el.textContent='0+';requestAnimationFrame(f)})})();
 </script>
