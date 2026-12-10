@@ -168,10 +168,9 @@ img,video{max-width:100%;display:block}
 .rail{position:relative}
 .grid{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
 .grid::-webkit-scrollbar{display:none}
-.grid .reel{flex:0 0 clamp(210px,24vw,300px);scroll-snap-align:start}
+.grid .reel{flex:0 0 clamp(210px,24vw,300px);scroll-snap-align:center}
 @media(max-width:600px){.grid .reel{flex-basis:72vw;scroll-snap-align:center}}
 .rail .nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;border-radius:50%;border:0;background:rgba(237,240,242,.92);color:#1d1a1a;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .2s}
-.rail .nav-btn:disabled{opacity:0;pointer-events:none}
 .rail .prev{left:-14px}.rail .next{right:-14px}
 @media(max-width:600px){.rail .nav-btn{display:none}}
 </style>
@@ -457,22 +456,33 @@ img,video{max-width:100%;display:block}
   const tile = w => `<div class="reel"><video muted loop playsinline preload="none" poster="${esc(w.poster)}" aria-label="${esc(w.alt)}"><source src="${esc(w.src)}" type="video/mp4"></video><div class="ph" aria-hidden="true">${playIcon}</div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="again" type="button" aria-label="Play from the start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>`;
 
   document.getElementById('heroReels').innerHTML = HERO.map(i => tile(WORK[i])).join('');
-  document.getElementById('grid').innerHTML = WORK.filter((_, i) => !HERO.includes(i)).map(tile).join('');
+  const REST = WORK.filter((_, i) => !HERO.includes(i));
+  // Three copies side by side, so the row can loop forever in both directions
+  document.getElementById('grid').innerHTML = [0,1,2].map(() => REST.map(tile).join('')).join('');
 
   // Play each reel only while it is on screen; tap a reel to turn its sound on or off.
   const reels = [...document.querySelectorAll('.reel')];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   reels.forEach(r => {
     const v = r.querySelector('video');
-    // Work videos sit in one swipeable row; arrows scroll by one screen.
+    // Work videos: one endless row. Starts on the middle copy, with a video peeking on each side,
+  // and quietly jumps back to the middle copy when you scroll into the outer ones.
   {
     const g = document.getElementById('grid'), pv = document.getElementById('gPrev'), nx = document.getElementById('gNext');
-    const step = () => Math.max(g.clientWidth * .85, 200);
-    const upd = () => { pv.disabled = g.scrollLeft < 8; nx.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 8; };
+    const n = REST.length;
+    const items = () => [...g.children];
+    const setW = () => items()[n].offsetLeft - items()[0].offsetLeft;
+    const center = i => { const el = items()[i]; return el.offsetLeft - g.offsetLeft - (g.clientWidth - el.offsetWidth) / 2; };
+    const jump = x => { g.style.scrollBehavior = 'auto'; g.style.scrollSnapType = 'none'; g.scrollLeft = x; g.offsetHeight; g.style.scrollSnapType = ''; g.style.scrollBehavior = ''; };
+    const start = () => jump(center(n) + (items()[0].offsetLeft - g.offsetLeft) * 0);
+    const wrap = () => { const w = setW(), x = g.scrollLeft, base = center(n) - center(0); if (x < base - w / 2) jump(x + w); else if (x > base + w / 2) jump(x - w); };
+    let t; g.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(wrap, 140); }, {passive:true});
+    const step = () => items()[1].offsetLeft - items()[0].offsetLeft;
     pv.addEventListener('click', () => g.scrollBy({left: -step()}));
     nx.addEventListener('click', () => g.scrollBy({left: step()}));
     g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') g.scrollBy({left: step()}); if (e.key === 'ArrowLeft') g.scrollBy({left: -step()}); });
-    g.addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd); upd();
+    requestAnimationFrame(() => jump(center(n)));
+    addEventListener('resize', () => jump(center(n)));
   }
   // Tap a new video: it restarts from the beginning with sound, every other video goes quiet.
     // Tap the same video again: mute it. The round button replays from the start.
