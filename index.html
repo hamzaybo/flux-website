@@ -162,7 +162,8 @@ img,video{max-width:100%;display:block}
 .eq i{width:3px;background:#fff;border-radius:2px;animation:eq 0.9s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
 .reel.live .eq{opacity:1}
-.hint{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-weight:700;font-size:14px;animation:hintGlow 2.4s ease-in-out infinite}
+.hint-row{display:flex;justify-content:center;margin:0 0 clamp(18px,2.5vw,28px)}
+.hint{display:inline-flex;align-items:center;gap:10px;margin-top:0;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-weight:700;font-size:14px;animation:hintGlow 2.4s ease-in-out infinite}
 .hint .eq{position:static;opacity:1;height:14px}
 @keyframes tapRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
 @keyframes tapBob{0%,100%{margin-bottom:0}50%{margin-bottom:4px}}
@@ -201,9 +202,9 @@ img,video{max-width:100%;display:block}
       <div>
         <p class="ghost">FLUX PORTFOLIO</p>
         <h2 class="big">Some of our work</h2>
-        <span class="hint"><span class="eq"><i></i><i></i><i></i><i></i></span>Tap any video to turn the sound on</span>
       </div>
     </div>
+    <div class="hint-row"><span class="hint"><span class="eq"><i></i><i></i><i></i><i></i></span>Tap any video to turn on audio</span></div>
     <div class="rail">
       <button class="nav-btn prev" id="gPrev" type="button" aria-label="Previous videos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div class="grid" id="grid" tabindex="0" aria-label="Portfolio videos, swipe for more"></div>
