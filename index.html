@@ -171,6 +171,17 @@ img,video{max-width:100%;display:block}
 .grid .reel{flex:0 0 clamp(210px,24vw,300px);scroll-snap-align:center}
 @media(max-width:600px){.grid .reel{flex-basis:72vw;scroll-snap-align:center}}
 .rail .nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;border-radius:50%;border:0;background:rgba(237,240,242,.92);color:#1d1a1a;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .2s}
+.grid .reel{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.grid .reel:not(.on){transform:scale(.9);opacity:.55}
+.prog{display:flex;align-items:center;gap:16px;max-width:420px;margin:22px auto 0;padding:0}
+.prog .ptrack{position:relative;flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog .thumb{position:absolute;top:0;left:0;height:100%;border-radius:3px;background:var(--ink);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.prog .count{font-size:14px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.drag-cur{position:fixed;left:0;top:0;z-index:30;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(237,240,242,.95);color:#1d1a1a;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:800;pointer-events:none;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s}
+.drag-cur.show{opacity:1;transform:scale(1)}
+.drag-cur.down{transform:scale(.85)}
+@media (hover:hover) and (pointer:fine){.grid.cur{cursor:none}.grid.cur .again{cursor:pointer}}
+.grid.dragging{scroll-snap-type:none;scroll-behavior:auto}
 .rail .prev{left:-14px}.rail .next{right:-14px}
 @media(max-width:600px){.rail .nav-btn{display:none}}
 </style>
@@ -188,6 +199,8 @@ img,video{max-width:100%;display:block}
       <div class="grid" id="grid" tabindex="0" aria-label="Portfolio videos, swipe for more"></div>
       <button class="nav-btn next" id="gNext" type="button" aria-label="Next videos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
     </div>
+    <div class="prog" aria-hidden="true"><div class="ptrack"><div class="thumb" id="gThumb"></div></div><span class="count" id="gCount"></span></div>
+    <div class="drag-cur" id="dragCur" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Drag<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
   </div>
 </section>
 
@@ -476,18 +489,42 @@ img,video{max-width:100%;display:block}
     const jump = x => { g.style.scrollBehavior = 'auto'; g.style.scrollSnapType = 'none'; g.scrollLeft = x; g.offsetHeight; g.style.scrollSnapType = ''; g.style.scrollBehavior = ''; };
     const start = () => jump(center(n) + (items()[0].offsetLeft - g.offsetLeft) * 0);
     const wrap = () => { const w = setW(), x = g.scrollLeft, base = center(n) - center(0); if (x < base - w / 2) jump(x + w); else if (x > base + w / 2) jump(x - w); };
-    let t; g.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(wrap, 140); }, {passive:true});
+    // Which video is in the middle: it grows, the bar under the row slides to it
+    const thumb = document.getElementById('gThumb'), count = document.getElementById('gCount');
+    thumb.style.width = (100 / n) + '%';
+    let curI = -1;
+    const mark = () => {
+      const mid = g.scrollLeft + g.clientWidth / 2 + g.offsetLeft; let best = 0, d = Infinity;
+      items().forEach((el, k) => { const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = k; } });
+      if (best === curI) return; curI = best;
+      items().forEach((el, k) => el.classList.toggle('on', k === best));
+      const i = best % n; thumb.style.transform = `translateX(${i * 100}%)`; count.textContent = `${i + 1} of ${n}`;
+    };
+    let t, raf; g.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); clearTimeout(t); t = setTimeout(() => { wrap(); mark(); }, 140); }, {passive:true});
+
+    // On computers: a round "Drag" cursor follows the mouse, and you can drag the row
+    const cur = document.getElementById('dragCur');
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      g.classList.add('cur');
+      g.addEventListener('pointermove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; cur.classList.toggle('show', !e.target.closest('.again')); });
+      g.addEventListener('pointerleave', () => cur.classList.remove('show'));
+      let down = false, sx = 0, sl = 0;
+      g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('.again')) return; down = true; g.moved = false; sx = e.clientX; sl = g.scrollLeft; cur.classList.add('down'); });
+      addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 6) { g.moved = true; g.classList.add('dragging'); } if (g.moved) g.scrollLeft = sl - dx; });
+      addEventListener('pointerup', () => { if (!down) return; down = false; cur.classList.remove('down'); if (g.moved) { g.classList.remove('dragging'); const s0 = g.scrollLeft; g.scrollLeft = s0; mark(); const el = items()[curI]; if (el) g.scrollTo({left: center(curI)}); setTimeout(() => { g.moved = false; }, 50); } });
+    }
     const step = () => items()[1].offsetLeft - items()[0].offsetLeft;
     pv.addEventListener('click', () => g.scrollBy({left: -step()}));
     nx.addEventListener('click', () => g.scrollBy({left: step()}));
     g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') g.scrollBy({left: step()}); if (e.key === 'ArrowLeft') g.scrollBy({left: -step()}); });
-    requestAnimationFrame(() => jump(center(n)));
+    requestAnimationFrame(() => { jump(center(n)); mark(); });
     addEventListener('resize', () => jump(center(n)));
   }
   // Tap a new video: it restarts from the beginning with sound, every other video goes quiet.
     // Tap the same video again: mute it. The round button replays from the start.
     r.addEventListener('click', e => {
       if (e.target.closest('.again')) return;
+      if (document.getElementById('grid').moved) return;
       if (r.classList.contains('live')) { v.muted = true; r.classList.remove('live'); return; }
       reels.forEach(o => { o.querySelector('video').muted = true; o.classList.remove('live'); });
       v.currentTime = 0; v.muted = false; r.classList.add('live'); v.play().catch(()=>{});
