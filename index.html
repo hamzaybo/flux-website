@@ -100,10 +100,21 @@ img,video{max-width:100%;display:block}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);align-items:end}
 .reels .reel:nth-child(2){transform:translateY(-28px)}
+.dbr{display:none}
+@media(min-width:861px){
+.dbr{display:inline}
+.hero{padding-top:clamp(14px,2.6vh,36px)}
+.hero h1{font-size:min(6.6vw,10.5vh);text-wrap:nowrap;margin-top:0}
+.hero-row{margin-top:clamp(14px,3vh,36px);row-gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+.stats{margin-bottom:22px}
+.reels{--rh:max(220px,calc(100svh - 2*min(6.6vw,10.5vh)*.95 - 205px));width:min(100%,calc(var(--rh)*.5625*3 + 2*clamp(8px,1.2vw,16px)));justify-self:end}
+.hero-row>.brands{padding-top:clamp(14px,2.4vh,28px)}
+.hero-row>.brands p{margin-bottom:10px}
+}
 @media(max-width:860px){.hero-row{grid-template-columns:minmax(0,1fr)}.reels{order:-2}.hero-row>.brands{order:-1;padding-top:8px}.reels .reel:nth-child(2){transform:translateY(-16px)}}
 </style>
 <section class="hero wrap" id="home">
-  <h1 class="big">Content for premium businesses only.</h1>
+  <h1 class="big">Content for premium<br class="dbr"> businesses only.</h1>
   <div class="hero-row">
     <div>
       <ul class="stats">
