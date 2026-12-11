@@ -43,7 +43,7 @@ img,video{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<script>try{history.scrollRestoration='manual'}catch(e){}addEventListener('load',()=>{if(!location.hash)scrollTo(0,0)});</script>
+<script>try{history.scrollRestoration='manual'}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname+location.search);const toTop=()=>scrollTo({top:0,left:0,behavior:'instant'});toTop();addEventListener('DOMContentLoaded',toTop);addEventListener('load',toTop);addEventListener('pageshow',toTop);</script>
 </head>
 <body>
 
