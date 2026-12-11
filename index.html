@@ -44,6 +44,21 @@ img,video{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>try{history.scrollRestoration='manual'}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname+location.search);const toTop=()=>scrollTo({top:0,left:0,behavior:'instant'});toTop();addEventListener('DOMContentLoaded',toTop);addEventListener('load',toTop);addEventListener('pageshow',toTop);</script>
+<script>
+const AR=()=>document.documentElement.lang==='ar';
+(()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('flux-lang')}catch(e){}
+if(q==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}})();
+function loadArFont(){if(document.getElementById('arFont'))return;const l=document.createElement('link');l.id='arFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700;800;900&display=swap';document.head.appendChild(l)}
+if(AR())loadArFont();
+function applyLang(){const ar=AR();if(ar)loadArFont();
+document.querySelectorAll('[data-ar]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=ar?el.dataset.ar:el.dataset.en});
+document.querySelectorAll('[data-ar-href]').forEach(el=>{if(el.dataset.enHref==null)el.dataset.enHref=el.getAttribute('href');el.setAttribute('href',ar?el.dataset.arHref:el.dataset.enHref)});
+const b=document.getElementById('langBtn');if(b){b.textContent=ar?'EN':'عربي';b.lang=ar?'en':'ar';b.setAttribute('aria-label',ar?'Switch to English':'التبديل إلى العربية')}
+const gc=document.getElementById('gCount');if(gc)gc.textContent=ar?gc.textContent.replace(' of ',' من '):gc.textContent.replace(' من ',' of ');document.title=ar?'FLUX | محتوى للأعمال الراقية':'FLUX | Content for premium businesses';
+(window.LANG_HOOKS||[]).forEach(f=>{try{f()}catch(e){}})}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('flux-lang',l)}catch(e){}applyLang()}
+addEventListener('DOMContentLoaded',()=>{applyLang();const b=document.getElementById('langBtn');if(b)b.addEventListener('click',()=>setLang(AR()?'en':'ar'))});
+</script>
 </head>
 <body>
 
@@ -68,22 +83,23 @@ img,video{max-width:100%;display:block}
   <div class="wrap">
     <a class="logo" href="#home" aria-label="FLUX home">FLUX</a>
     <nav class="nav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#pricing">Pricing</a>
-      <a class="btn" href="#book">Book free trial</a>
+      <a href="#work" data-ar="أعمالنا">Work</a>
+      <a href="#services" data-ar="خدماتنا">Services</a>
+      <a href="#about" data-ar="من أنا">About</a>
+      <a href="#pricing" data-ar="الباقات">Pricing</a>
+      <button class="lang" id="langBtn" type="button" lang="ar" aria-label="Switch to Arabic">عربي</button>
+      <a class="btn" href="#book" data-ar="تجربة مجانية">Book free trial</a>
       <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
-    <a href="#work">Work</a>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#book">Free trial</a>
+    <a href="#work" data-ar="أعمالنا">Work</a>
+    <a href="#services" data-ar="خدماتنا">Services</a>
+    <a href="#about" data-ar="من أنا">About</a>
+    <a href="#pricing" data-ar="الباقات">Pricing</a>
+    <a href="#book" data-ar="تجربة مجانية">Free trial</a>
   </nav>
 </header>
 
@@ -113,22 +129,39 @@ img,video{max-width:100%;display:block}
 }
 @media(max-width:860px){.hero-row{grid-template-columns:minmax(0,1fr)}.reels{order:-2}.hero-row>.brands{order:-1;padding-top:8px}.reels .reel:nth-child(2){transform:translateY(-16px)}}
 </style>
+<style>
+.lang{min-height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);font:700 14px/1 'Noto Kufi Arabic','Libre Franklin',system-ui,sans-serif;cursor:pointer;transition:border-color .2s}
+.lang:hover{border-color:var(--ink)}
+.lang:lang(en){font-family:'Libre Franklin',system-ui,sans-serif;letter-spacing:.06em}
+@media(max-width:720px){.lang{min-height:36px;padding:0 11px;font-size:13px}.nav{gap:10px}}
+html[lang=ar] body{font-family:'Noto Kufi Arabic','Libre Franklin',system-ui,sans-serif}
+html[lang=ar] .big,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.25}
+html[lang=ar] .logo,html[lang=ar] .ghost,html[lang=ar] .brands .wm{font-family:'Libre Franklin',system-ui,sans-serif}
+html[lang=ar] .label,html[lang=ar] .brands p,html[lang=ar] .svc-n,html[lang=ar] .pk .tag{letter-spacing:0}
+html[lang=ar] .grid,html[lang=ar] .track,html[lang=ar] .svc-rail,html[lang=ar] .marquee,html[lang=ar] .reels,html[lang=ar] .ladder,html[lang=ar] .prog{direction:ltr}
+html[lang=ar] .pk,html[lang=ar] .svc,html[lang=ar] .ladder button{direction:rtl}
+html[lang=ar] .pk .tag{right:auto;left:14px}
+html[lang=ar] .stats b{direction:ltr;unicode-bidi:isolate}
+html[lang=ar] .hero .reels{justify-self:start}
+@media(min-width:861px){html[lang=ar] .hero h1{font-size:min(5.6vw,8.4vh);line-height:1.12}}
+@media(max-width:600px){html[lang=ar] .pk .tag{left:12px}}
+</style>
 <section class="hero wrap" id="home">
-  <h1 class="big">Content for premium<br class="dbr"> businesses only.</h1>
+  <h1 class="big" data-ar="محتوى يليق&lt;br class=&quot;dbr&quot;&gt; بالأعمال الراقية فقط.">Content for premium<br class="dbr"> businesses only.</h1>
   <div class="hero-row">
     <div>
       <ul class="stats">
-        <li><b class="count" data-n="100">100+</b><span>companies across the GCC</span></li>
-        <li><b class="count" data-n="1000">1,000+</b><span>videos created</span></li>
+        <li><b class="count" data-n="100">100+</b><span data-ar="شركة في الخليج">companies across the GCC</span></li>
+        <li><b class="count" data-n="1000">1,000+</b><span data-ar="فيديو من إنتاجنا">videos created</span></li>
       </ul>
       <div class="ctas">
-        <a class="btn" href="#book">Book a free trial</a>
-        <a class="btn line" href="#work">See the work</a>
+        <a class="btn" href="#book" data-ar="احجز تجربتك المجانية">Book a free trial</a>
+        <a class="btn line" href="#work" data-ar="شوف أعمالنا">See the work</a>
       </div>
     </div>
     <div class="reels" id="heroReels"></div>
     <div class="brands" aria-label="Brands we have worked with">
-  <p>BRANDS WE'VE WORKED WITH</p>
+  <p data-ar="علامات تجارية اشتغلنا معها">BRANDS WE'VE WORKED WITH</p>
   <div class="marquee">
     <ul><li><span class="wm rb" aria-label="Red Bull">RED BULL</span></li><li><svg viewBox="-0.30 5.93 24.60 12.14" role="img" aria-label="New Balance"><path d="M12.169 10.306l1.111-1.937 3.774-.242.132-.236-3.488-.242.82-1.414h6.47c1.99 0 3.46.715 2.887 2.8-.17.638-.979 2.233-3.356 2.899.507.06 1.76.616 1.54 2.057-.384 2.558-3.69 3.774-5.533 3.774l-7.641.006-.38-1.48 4.005-.28.137-.237-4.346-.264-.467-1.755 6.178-.363.137-.231-11.096-.693.534-.925 11.948-.775.138-.231-3.504-.231m5 .385l1.1-.006c.738-.005 1.502-.34 1.783-1.018.259-.632-.088-1.171-.55-1.166h-1.067l-1.266 2.19zm-1.27 2.195l-1.326 2.305h1.265c.589 0 1.64-.292 1.964-1.128.302-.781-.253-1.177-.638-1.177h-1.266zM6.26 16.445l-.77 1.315L0 17.77l.534-.923 5.726-.402zm.385-10.216l4.417.006.336 1.248-5.276-.33.523-.924zm5 2.245l.484 1.832-7.542-.495.528-.92 6.53-.417zm-3.84 5.281l-.957 1.661-5.32-.302.534-.924 5.743-.435z"/></svg></li><li><svg viewBox="-0.30 8.45 24.60 7.11" role="img" aria-label="Garmin"><path d="M6.265 12.024a.289.289 0 0 0-.236-.146h-.182a.289.289 0 0 0-.234.146l-1.449 3.025c-.041.079.004.138.094.138h.335c.132 0 .193-.061.228-.134.037-.073.116-.234.13-.266.02-.045.083-.071.175-.071h1.559c.089 0 .148.016.175.071.018.035.098.179.136.256a.24.24 0 0 0 .234.142h.486c.089 0 .13-.069.098-.132-.034-.061-1.549-3.029-1.549-3.029zm-.914 2.224c-.089 0-.132-.067-.094-.148l.571-1.222c.039-.081.1-.081.136 0l.555 1.222c.037.081-.006.148-.096.148H5.351zm12.105-2.201v3.001c0 .083.073.138.163.138h.396c.089 0 .163-.057.163-.146v-2.998c0-.089-.059-.163-.148-.163h-.411c-.09-.001-.163.054-.163.168zm-6.631 1.88c-.051-.073-.022-.154.063-.181 0 0 .342-.102.506-.25.165-.146.246-.36.246-.636a1 1 0 0 0-.096-.457.787.787 0 0 0-.27-.303 1.276 1.276 0 0 0-.423-.171c-.165-.035-.386-.047-.386-.047a8.81 8.81 0 0 0-.325-.008H8.495a.164.164 0 0 0-.163.163v2.998c0 .089.073.146.163.146h.388c.089 0 .163-.057.163-.146v-1.193s.002 0 .002-.002l.738-.002c.089 0 .205.061.258.134l.766 1.077c.071.096.138.132.228.132h.508c.089 0 .104-.085.073-.128-.032-.038-.794-1.126-.794-1.126zm-.311-.61a1.57 1.57 0 0 1-.213.028 8.807 8.807 0 0 1-.325.006h-.763a.164.164 0 0 1-.163-.163v-.608c0-.089.073-.163.163-.163h.762c.089 0 .236.004.325.006 0 0 .114.004.213.028a.629.629 0 0 1 .24.098.358.358 0 0 1 .126.148.473.473 0 0 1 0 .374.352.352 0 0 1-.126.148.617.617 0 0 1-.239.098zm11.803-1.439c-.089 0-.163.059-.163.146v1.919c0 .089-.051.11-.114.047l-1.921-1.992a.376.376 0 0 0-.276-.118h-.362c-.114 0-.163.061-.163.122v3.068c0 .061.059.12.148.12h.362c.089 0 .152-.049.152-.132l.002-2.021c0-.089.051-.11.114-.045l2.004 2.082a.36.36 0 0 0 .279.116h.272a.164.164 0 0 0 .163-.163v-2.986a.164.164 0 0 0-.163-.163h-.334zm-7.835 1.87c-.043.079-.116.077-.159 0l-.939-1.724a.262.262 0 0 0-.236-.146h-.51a.164.164 0 0 0-.163.163v2.996c0 .089.059.15.163.15h.317c.089 0 .154-.057.154-.142 0-.041.002-2.179.004-2.179.004 0 1.173 2.177 1.173 2.177a.105.105 0 0 0 .189 0s1.179-2.173 1.181-2.173c.004 0 .002 2.11.002 2.173 0 .087.069.142.159.142h.364c.089 0 .163-.045.163-.163V12.04a.164.164 0 0 0-.163-.163h-.488a.265.265 0 0 0-.244.142l-.967 1.729zM0 13.529c0 1.616 1.653 1.697 1.984 1.697 1.098 0 1.561-.297 1.58-.309a.29.29 0 0 0 .152-.264v-1.116a.186.186 0 0 0-.187-.187H2.151c-.104 0-.171.083-.171.187v.116c0 .104.067.187.171.187h.797a.14.14 0 0 1 .14.14v.52c-.157.065-.874.274-1.451.136-.836-.199-.901-.89-.901-1.096 0-.173.053-1.043 1.079-1.13.831-.071 1.378.264 1.384.268.098.051.199.014.254-.089l.104-.209c.043-.085.028-.175-.077-.246-.006-.004-.59-.319-1.494-.319C.055 11.813 0 13.354 0 13.529zm22.134-2.478h-2.165c-.079 0-.148-.039-.187-.108s-.039-.146 0-.215l1.084-1.874a.21.21 0 0 1 .187-.108.21.21 0 0 1 .187.108l1.084 1.874a.203.203 0 0 1 0 .215.22.22 0 0 1-.19.108zm1.488 3.447c.207 0 .378.169.378.378a.379.379 0 0 1-.378.378.379.379 0 0 1-.378-.378.38.38 0 0 1 .378-.378zm.002.7c.173 0 .305-.14.305-.321s-.13-.321-.305-.321-.307.14-.307.321c0 .18.13.321.307.321zm-.146-.543h.169c.102 0 .152.041.152.124 0 .071-.045.122-.114.122l.126.195h-.077l-.124-.195h-.061v.195h-.073v-.441h.002zm.073.189h.085c.055 0 .091-.012.091-.069 0-.051-.045-.065-.091-.065h-.085v.134z"/></svg></li><li><span class="wm" aria-label="Hilton">HILTON</span></li><li><svg viewBox="-0.30 7.54 24.60 8.91" role="img" aria-label="UFC"><path d="M6.308 7.843h2.797s-1.86 6.639-1.951 6.998c-.177.69-.353 1.316-2.043 1.316-2.037 0-3.22-.007-3.777 0-.698.007-1.521-.633-1.296-1.464l1.91-6.85H4.8S3.2 13.553 3.166 13.7c-.029.148-.19.557.698.564.64.014.69-.155.803-.564.268-.922 1.64-5.857 1.64-5.857zm10.272 0l-.507 1.824H9.986l.507-1.824zm-8.404 8.314l1.459-5.244h6.086l-.507 1.823h-3.262l-.95 3.421zm11.47-5.385c-.26.957-.493 1.774-.754 2.738-.05.17-.162.416-.127.57.078.367 1.29.226 1.726.226h1.945c-.155.612-.33 1.21-.5 1.81h-4.63c-.676-.064-1.557-.353-1.472-1.226.028-.274.156-.584.24-.887a1189.7 1189.7 0 001.24-4.463c.176-.648.317-1.197.83-1.457.333-.17.861-.218 1.255-.24H24c-.162.606-.331 1.211-.5 1.81h-2.643c-.317 0-.669-.036-.845.084-.19.141-.295.775-.366 1.035z"/></svg></li><li><span class="wm" aria-label="Strive">STRIVE</span></li><li><span class="wm" aria-label="Q.W.F">Q.W.F</span></li><li><span class="wm" aria-label="Venom">VENOM</span></li><li><span class="wm" aria-label="WBC">WBC</span></li></ul>
     <ul aria-hidden="true"><li><span class="wm rb" aria-label="Red Bull">RED BULL</span></li><li><svg viewBox="-0.30 5.93 24.60 12.14" role="img" aria-label="New Balance"><path d="M12.169 10.306l1.111-1.937 3.774-.242.132-.236-3.488-.242.82-1.414h6.47c1.99 0 3.46.715 2.887 2.8-.17.638-.979 2.233-3.356 2.899.507.06 1.76.616 1.54 2.057-.384 2.558-3.69 3.774-5.533 3.774l-7.641.006-.38-1.48 4.005-.28.137-.237-4.346-.264-.467-1.755 6.178-.363.137-.231-11.096-.693.534-.925 11.948-.775.138-.231-3.504-.231m5 .385l1.1-.006c.738-.005 1.502-.34 1.783-1.018.259-.632-.088-1.171-.55-1.166h-1.067l-1.266 2.19zm-1.27 2.195l-1.326 2.305h1.265c.589 0 1.64-.292 1.964-1.128.302-.781-.253-1.177-.638-1.177h-1.266zM6.26 16.445l-.77 1.315L0 17.77l.534-.923 5.726-.402zm.385-10.216l4.417.006.336 1.248-5.276-.33.523-.924zm5 2.245l.484 1.832-7.542-.495.528-.92 6.53-.417zm-3.84 5.281l-.957 1.661-5.32-.302.534-.924 5.743-.435z"/></svg></li><li><svg viewBox="-0.30 8.45 24.60 7.11" role="img" aria-label="Garmin"><path d="M6.265 12.024a.289.289 0 0 0-.236-.146h-.182a.289.289 0 0 0-.234.146l-1.449 3.025c-.041.079.004.138.094.138h.335c.132 0 .193-.061.228-.134.037-.073.116-.234.13-.266.02-.045.083-.071.175-.071h1.559c.089 0 .148.016.175.071.018.035.098.179.136.256a.24.24 0 0 0 .234.142h.486c.089 0 .13-.069.098-.132-.034-.061-1.549-3.029-1.549-3.029zm-.914 2.224c-.089 0-.132-.067-.094-.148l.571-1.222c.039-.081.1-.081.136 0l.555 1.222c.037.081-.006.148-.096.148H5.351zm12.105-2.201v3.001c0 .083.073.138.163.138h.396c.089 0 .163-.057.163-.146v-2.998c0-.089-.059-.163-.148-.163h-.411c-.09-.001-.163.054-.163.168zm-6.631 1.88c-.051-.073-.022-.154.063-.181 0 0 .342-.102.506-.25.165-.146.246-.36.246-.636a1 1 0 0 0-.096-.457.787.787 0 0 0-.27-.303 1.276 1.276 0 0 0-.423-.171c-.165-.035-.386-.047-.386-.047a8.81 8.81 0 0 0-.325-.008H8.495a.164.164 0 0 0-.163.163v2.998c0 .089.073.146.163.146h.388c.089 0 .163-.057.163-.146v-1.193s.002 0 .002-.002l.738-.002c.089 0 .205.061.258.134l.766 1.077c.071.096.138.132.228.132h.508c.089 0 .104-.085.073-.128-.032-.038-.794-1.126-.794-1.126zm-.311-.61a1.57 1.57 0 0 1-.213.028 8.807 8.807 0 0 1-.325.006h-.763a.164.164 0 0 1-.163-.163v-.608c0-.089.073-.163.163-.163h.762c.089 0 .236.004.325.006 0 0 .114.004.213.028a.629.629 0 0 1 .24.098.358.358 0 0 1 .126.148.473.473 0 0 1 0 .374.352.352 0 0 1-.126.148.617.617 0 0 1-.239.098zm11.803-1.439c-.089 0-.163.059-.163.146v1.919c0 .089-.051.11-.114.047l-1.921-1.992a.376.376 0 0 0-.276-.118h-.362c-.114 0-.163.061-.163.122v3.068c0 .061.059.12.148.12h.362c.089 0 .152-.049.152-.132l.002-2.021c0-.089.051-.11.114-.045l2.004 2.082a.36.36 0 0 0 .279.116h.272a.164.164 0 0 0 .163-.163v-2.986a.164.164 0 0 0-.163-.163h-.334zm-7.835 1.87c-.043.079-.116.077-.159 0l-.939-1.724a.262.262 0 0 0-.236-.146h-.51a.164.164 0 0 0-.163.163v2.996c0 .089.059.15.163.15h.317c.089 0 .154-.057.154-.142 0-.041.002-2.179.004-2.179.004 0 1.173 2.177 1.173 2.177a.105.105 0 0 0 .189 0s1.179-2.173 1.181-2.173c.004 0 .002 2.11.002 2.173 0 .087.069.142.159.142h.364c.089 0 .163-.045.163-.163V12.04a.164.164 0 0 0-.163-.163h-.488a.265.265 0 0 0-.244.142l-.967 1.729zM0 13.529c0 1.616 1.653 1.697 1.984 1.697 1.098 0 1.561-.297 1.58-.309a.29.29 0 0 0 .152-.264v-1.116a.186.186 0 0 0-.187-.187H2.151c-.104 0-.171.083-.171.187v.116c0 .104.067.187.171.187h.797a.14.14 0 0 1 .14.14v.52c-.157.065-.874.274-1.451.136-.836-.199-.901-.89-.901-1.096 0-.173.053-1.043 1.079-1.13.831-.071 1.378.264 1.384.268.098.051.199.014.254-.089l.104-.209c.043-.085.028-.175-.077-.246-.006-.004-.59-.319-1.494-.319C.055 11.813 0 13.354 0 13.529zm22.134-2.478h-2.165c-.079 0-.148-.039-.187-.108s-.039-.146 0-.215l1.084-1.874a.21.21 0 0 1 .187-.108.21.21 0 0 1 .187.108l1.084 1.874a.203.203 0 0 1 0 .215.22.22 0 0 1-.19.108zm1.488 3.447c.207 0 .378.169.378.378a.379.379 0 0 1-.378.378.379.379 0 0 1-.378-.378.38.38 0 0 1 .378-.378zm.002.7c.173 0 .305-.14.305-.321s-.13-.321-.305-.321-.307.14-.307.321c0 .18.13.321.307.321zm-.146-.543h.169c.102 0 .152.041.152.124 0 .071-.045.122-.114.122l.126.195h-.077l-.124-.195h-.061v.195h-.073v-.441h.002zm.073.189h.085c.055 0 .091-.012.091-.069 0-.051-.045-.065-.091-.065h-.085v.134z"/></svg></li><li><span class="wm" aria-label="Hilton">HILTON</span></li><li><svg viewBox="-0.30 7.54 24.60 8.91" role="img" aria-label="UFC"><path d="M6.308 7.843h2.797s-1.86 6.639-1.951 6.998c-.177.69-.353 1.316-2.043 1.316-2.037 0-3.22-.007-3.777 0-.698.007-1.521-.633-1.296-1.464l1.91-6.85H4.8S3.2 13.553 3.166 13.7c-.029.148-.19.557.698.564.64.014.69-.155.803-.564.268-.922 1.64-5.857 1.64-5.857zm10.272 0l-.507 1.824H9.986l.507-1.824zm-8.404 8.314l1.459-5.244h6.086l-.507 1.823h-3.262l-.95 3.421zm11.47-5.385c-.26.957-.493 1.774-.754 2.738-.05.17-.162.416-.127.57.078.367 1.29.226 1.726.226h1.945c-.155.612-.33 1.21-.5 1.81h-4.63c-.676-.064-1.557-.353-1.472-1.226.028-.274.156-.584.24-.887a1189.7 1189.7 0 001.24-4.463c.176-.648.317-1.197.83-1.457.333-.17.861-.218 1.255-.24H24c-.162.606-.331 1.211-.5 1.81h-2.643c-.317 0-.669-.036-.845.084-.19.141-.295.775-.366 1.035z"/></svg></li><li><span class="wm" aria-label="Strive">STRIVE</span></li><li><span class="wm" aria-label="Q.W.F">Q.W.F</span></li><li><span class="wm" aria-label="Venom">VENOM</span></li><li><span class="wm" aria-label="WBC">WBC</span></li></ul>
@@ -230,10 +263,10 @@ img,video{max-width:100%;display:block}
     <div class="head">
       <div>
         <p class="ghost">FLUX PORTFOLIO</p>
-        <h2 class="big">Some of our work</h2>
+        <h2 class="big" data-ar="من أعمالنا">Some of our work</h2>
       </div>
     </div>
-    <div class="hint-row"><span class="hint"><span class="eq"><i></i><i></i><i></i><i></i></span>Tap any video to turn on audio</span></div>
+    <div class="hint-row"><span class="hint" data-ar="&lt;span class=&quot;eq&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;اضغط على أي فيديو عشان تشغّل الصوت"><span class="eq"><i></i><i></i><i></i><i></i></span>Tap any video to turn on audio</span></div>
     <div class="rail">
       <button class="nav-btn prev" id="gPrev" type="button" aria-label="Previous videos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div class="grid" id="grid" tabindex="0" aria-label="Portfolio videos, swipe for more"></div>
@@ -268,27 +301,27 @@ img,video{max-width:100%;display:block}
 <section class="services band wrap" id="services">
   <div class="sv-head">
     <div>
-      <p class="label">SERVICES</p>
-      <h2 class="big">What we do</h2>
+      <p class="label" data-ar="خدماتنا">SERVICES</p>
+      <h2 class="big" data-ar="وش نقدّم">What we do</h2>
     </div>
-    <span class="sv-swipe">Swipe for more →</span>
+    <span class="sv-swipe" data-ar="اسحب للمزيد ←">Swipe for more →</span>
   </div>
   <div class="svc-rail">
       <article class="svc">
-        <span class="svc-n">Service 1</span>
-        <h3>Content<br>Creation</h3>
+        <span class="svc-n" data-ar="خدمة 1">Service 1</span>
+        <h3 data-ar="صناعة&lt;br&gt;المحتوى">Content<br>Creation</h3>
       </article>
       <article class="svc">
-        <span class="svc-n">Service 2</span>
-        <h3>Social Media<br>Advertising</h3>
+        <span class="svc-n" data-ar="خدمة 2">Service 2</span>
+        <h3 data-ar="إعلانات&lt;br&gt;السوشال ميديا">Social Media<br>Advertising</h3>
       </article>
       <article class="svc">
-        <span class="svc-n">Service 3</span>
-        <h3>Website<br>Creation</h3>
+        <span class="svc-n" data-ar="خدمة 3">Service 3</span>
+        <h3 data-ar="تصميم&lt;br&gt;المواقع">Website<br>Creation</h3>
       </article>
       <article class="svc">
-        <span class="svc-n">Service 4</span>
-        <h3>Event<br>Coverage</h3>
+        <span class="svc-n" data-ar="خدمة 4">Service 4</span>
+        <h3 data-ar="تغطية&lt;br&gt;الفعاليات">Event<br>Coverage</h3>
       </article>
   </div>
 </section>
@@ -314,10 +347,10 @@ img,video{max-width:100%;display:block}
       <div class="ph" aria-hidden="true"><svg viewBox="0 0 100 100" fill="#fff"><circle cx="50" cy="36" r="20"/><path d="M12 100c0-24 17-38 38-38s38 14 38 38z"/></svg></div>
     </div>
     <div>
-      <h2 class="big">About me</h2>
-      <p class="label">BIO</p>
-      <p>Hi, I'm Hamza Philips, founder of <b>FLUX</b>, a marketing agency tailor-made for <b>premium businesses only</b>.</p>
-      <p>I've worked with <b>100+ companies</b> across the GCC and created over <b>1,000 videos</b> that help businesses get noticed and grow. I know what makes people stop scrolling, pay attention and, most importantly, <b>walk through your doors.</b></p>
+      <h2 class="big" data-ar="من أنا">About me</h2>
+      <p class="label" data-ar="نبذة">BIO</p>
+      <p data-ar="هلا، أنا حمزة فيليبس، مؤسس &lt;b&gt;FLUX&lt;/b&gt;، وكالة تسويق مصممة خصيصًا &lt;b&gt;للأعمال الراقية فقط&lt;/b&gt;.">Hi, I'm Hamza Philips, founder of <b>FLUX</b>, a marketing agency tailor-made for <b>premium businesses only</b>.</p>
+      <p data-ar="اشتغلت مع &lt;b&gt;أكثر من 100 شركة&lt;/b&gt; في الخليج، وسوّيت أكثر من &lt;b&gt;1,000 فيديو&lt;/b&gt; تساعد الأعمال إنها تنشاف وتكبر. أعرف وش اللي يخلّي الناس يوقفون عن التمرير، ينتبهون، والأهم &lt;b&gt;يجونك لين باب محلك.&lt;/b&gt;">I've worked with <b>100+ companies</b> across the GCC and created over <b>1,000 videos</b> that help businesses get noticed and grow. I know what makes people stop scrolling, pay attention and, most importantly, <b>walk through your doors.</b></p>
     </div>
   </div>
 </section>
@@ -396,7 +429,7 @@ img,video{max-width:100%;display:block}
     <div class="pr-head">
       <div>
         <p class="ghost">FLUX MARKETING</p>
-        <h2 class="big">Monthly packages</h2>
+        <h2 class="big" data-ar="الباقات الشهرية">Monthly packages</h2>
       </div>
       <div class="arrows">
         <button class="arw" id="prev" type="button" aria-label="Previous package"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -421,10 +454,10 @@ img,video{max-width:100%;display:block}
 </style>
 <section class="trial band" id="book">
   <div class="wrap">
-    <p class="ghost">FREE TRIAL</p>
-    <h2 class="big">Book your free trial.</h2>
-    <p class="sub">Message us on WhatsApp and we'll set it up with you.</p>
-    <a class="btn" href="https://wa.me/97450740971?text=Hi%20Hamza%2C%20I%27d%20like%20to%20book%20a%20free%20trial." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Message us on WhatsApp</a>
+    <p class="ghost" data-ar="تجربة مجانية">FREE TRIAL</p>
+    <h2 class="big" data-ar="احجز تجربتك المجانية.">Book your free trial.</h2>
+    <p class="sub" data-ar="راسلنا على واتساب ونرتّبها معك.">Message us on WhatsApp and we'll set it up with you.</p>
+    <a class="btn" href="https://wa.me/97450740971?text=Hi%20Hamza%2C%20I%27d%20like%20to%20book%20a%20free%20trial." data-ar-href="https://wa.me/97450740971?text=%D9%87%D9%84%D8%A7%20%D8%AD%D9%85%D8%B2%D8%A9%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-ar="راسلنا على واتساب">Message us on WhatsApp</span></a>
   </div>
 </section>
 
@@ -438,13 +471,13 @@ img,video{max-width:100%;display:block}
 </style>
 <footer class="foot">
   <div class="wrap">
-    <span><a class="logo" href="#home">FLUX</a>&nbsp;&nbsp;© <span id="yr">2026</span> · Qatar</span>
+    <span><a class="logo" href="#home">FLUX</a>&nbsp;&nbsp;© <span id="yr">2026</span> · <span data-ar="قطر">Qatar</span></span>
     <nav aria-label="Footer">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#book">Free trial</a>
+      <a href="#work" data-ar="أعمالنا">Work</a>
+      <a href="#services" data-ar="خدماتنا">Services</a>
+      <a href="#about" data-ar="من أنا">About</a>
+      <a href="#pricing" data-ar="الباقات">Pricing</a>
+      <a href="#book" data-ar="تجربة مجانية">Free trial</a>
     </nav>
   </div>
 </footer>
@@ -454,7 +487,7 @@ img,video{max-width:100%;display:block}
 .wa:hover{transform:scale(1.07)}
 .wa svg{width:32px;height:32px;fill:#fff}
 </style>
-<a class="wa" href="https://wa.me/97450740971?text=Hi%20Hamza%2C%20I%27d%20like%20to%20talk%20about%20content%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat with FLUX on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<a class="wa" href="https://wa.me/97450740971?text=Hi%20Hamza%2C%20I%27d%20like%20to%20talk%20about%20content%20for%20my%20business." data-ar-href="https://wa.me/97450740971?text=%D9%87%D9%84%D8%A7%20%D8%AD%D9%85%D8%B2%D8%A9%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D9%84%D8%A8%D8%B2%D9%86%D8%B3%D9%8A." target="_blank" rel="noopener" aria-label="Chat with FLUX on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <script>
 {
@@ -507,7 +540,7 @@ img,video{max-width:100%;display:block}
       items().forEach((el, k) => { const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = k; } });
       if (best === curI) return; curI = best;
       items().forEach((el, k) => el.classList.toggle('on', k === best));
-      const i = best % n; thumb.style.transform = `translateX(${i * 100}%)`; count.textContent = `${i + 1} of ${n}`;
+      const i = best % n; thumb.style.transform = `translateX(${i * 100}%)`; count.textContent = AR() ? `${i + 1} من ${n}` : `${i + 1} of ${n}`;
     };
     let t, raf; g.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); clearTimeout(t); t = setTimeout(() => { wrap(); mark(); }, 140); }, {passive:true});
 
@@ -571,11 +604,11 @@ img,video{max-width:100%;display:block}
   // Prices are not in this page. They come from /api/lead after a free-trial booking.
   let PRICES = {};
   const PACKAGES = [
-    {name:'Basic',    c:'#141414', tag:'BEST TO START', reels:4, carousels:1, ads:1},
-    {name:'Standard', c:'#a3202f', reels:6, carousels:2, ads:2, best:true},
-    {name:'Advanced', c:'#2e7d4f', reels:7, carousels:2, ads:3},
-    {name:'Premium',  c:'#848d95', reels:8, carousels:3, ads:3},
-    {name:'Elite',    c:'#b8860b', reels:9, carousels:3, ads:4}
+    {name:'Basic', ar:'الأساسية', c:'#141414', tag:'BEST TO START', reels:4, carousels:1, ads:1},
+    {name:'Standard', ar:'القياسية', c:'#a3202f', reels:6, carousels:2, ads:2, best:true},
+    {name:'Advanced', ar:'المتقدمة', c:'#2e7d4f', reels:7, carousels:2, ads:3},
+    {name:'Premium', ar:'البريميوم', c:'#848d95', reels:8, carousels:3, ads:3},
+    {name:'Elite', ar:'النخبة', c:'#b8860b', reels:9, carousels:3, ads:4}
   ];
   const fmt = n => n.toLocaleString('en-US');
   const pieces = p => p.reels + p.carousels + p.ads;
@@ -590,19 +623,19 @@ img,video{max-width:100%;display:block}
   const row = (n, one, many, sub, short) => `<li><b>${n}</b><span><strong><span class="full">${n===1?one:many}</span>${short ? `<span class="short">${short}</span>` : ''}</strong><small>${sub}</small></span></li>`;
   const lockIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   const slide = (p, i, open) => `<article class="pk" style="--c:${p.c}" aria-label="${esc(p.name)} monthly package">
-      ${p.best?'<span class="tag">BEST VALUE</span>':p.tag?`<span class="tag">${p.tag}</span>`:''}
-      <p class="lvl">Package ${i+1} of ${PACKAGES.length}</p>
-      <h3>${esc(p.name.toUpperCase())} <span>MONTHLY</span></h3>
-      <p class="sub">Every month you get</p>
+      ${p.best?`<span class="tag">${AR()?'الأفضل قيمة':'BEST VALUE'}</span>`:p.tag?`<span class="tag">${AR()?'الأفضل للبداية':p.tag}</span>`:''}
+      <p class="lvl">${AR()?`الباقة ${i+1} من ${PACKAGES.length}`:`Package ${i+1} of ${PACKAGES.length}`}</p>
+      <h3>${AR()?`${p.ar} <span>الشهرية</span>`:`${esc(p.name.toUpperCase())} <span>MONTHLY</span>`}</h3>
+      <p class="sub">${AR()?'كل شهر تحصل على':'Every month you get'}</p>
       <ul>
-        ${row(p.reels,'Reel','Reels','Short-form vertical videos')}
-        ${row(p.carousels,'Carousel','Carousels','Swipeable multi-slide posts')}
-        ${row(p.ads,'Advertisement','Advertisements','Ad creatives for paid campaigns', p.ads===1?'Ad':'Ads')}
+        ${AR()?row(p.reels,'ريل','ريلز','فيديوهات عمودية قصيرة'):row(p.reels,'Reel','Reels','Short-form vertical videos')}
+        ${AR()?row(p.carousels,'كاروسيل','كاروسيل','بوستات بأكثر من شريحة'):row(p.carousels,'Carousel','Carousels','Swipeable multi-slide posts')}
+        ${AR()?row(p.ads,'إعلان','إعلانات','تصاميم إعلانية للحملات المدفوعة'):row(p.ads,'Advertisement','Advertisements','Ad creatives for paid campaigns', p.ads===1?'Ad':'Ads')}
       </ul>
-      <p class="tot"><b>${p.reels+p.carousels+p.ads}</b>pieces of content,<br>delivered every month</p>
+      <p class="tot"><b>${p.reels+p.carousels+p.ads}</b>${AR()?'قطعة محتوى،<br>توصلك كل شهر':'pieces of content,<br>delivered every month'}</p>
       <div class="pr">${open
         ? `<div class="amt">${PRICES[p.name] ? fmt(PRICES[p.name]) : '—'}<small>QAR / month</small>${perPiece(p)}</div>`
-        : `<div class="lock">${lockIco}<span>Pricing shared in person after your <a href="#book">free trial</a></span></div>`}</div>
+        : `<div class="lock">${lockIco}<span>${AR()?'نشارك الأسعار معك شخصيًا بعد <a href="#book">تجربتك المجانية</a>':'Pricing shared in person after your <a href="#book">free trial</a>'}</span></div>`}</div>
     </article>`;
 
   const track = document.getElementById('track'), ladder = document.getElementById('ladder');
@@ -612,7 +645,8 @@ img,video{max-width:100%;display:block}
     track.innerHTML = PACKAGES.map((p, i) => slide(p, i, open)).join('');
     setActive(cur, true);
   };
-  ladder.innerHTML = PACKAGES.map((p, i) => `<button type="button" style="--c:${p.c}" data-i="${i}"><i></i>${esc(p.name)}</button>`).join('');
+  const lad = () => { ladder.innerHTML = PACKAGES.map((p, i) => `<button type="button" style="--c:${p.c}" data-i="${i}"><i></i>${AR()?p.ar:esc(p.name)}</button>`).join(''); };
+  lad(); (window.LANG_HOOKS = window.LANG_HOOKS || []).push(() => { lad(); render(); });
   const slides = () => [...track.children];
   function setActive(i, force){
     if (i === cur && !force) return;
