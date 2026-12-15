@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Persevere | FLUX client page</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444;--up:#8fd19e;--down:#e59a8f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+.label{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mute);margin:0 0 10px}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 28px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(34,34,34,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.bar img{height:22px;display:block}
+.bar nav{display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;font-weight:700;overflow-x:auto}
+@media(max-width:440px){.bar nav a.mm{display:none}}
+.bar nav a{text-decoration:none;color:var(--soft);white-space:nowrap}.bar nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{background:var(--deep);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.logo{width:clamp(96px,14vw,150px);aspect-ratio:1;border-radius:50%;background:#111;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.logo span{font-weight:900;font-size:clamp(34px,5vw,54px);letter-spacing:-.04em}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:.95;font-weight:900;letter-spacing:-.03em;margin:4px 0 12px}
+.hero p{color:var(--soft);margin:0;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--soft)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="https://fluxmarketinghq.com" aria-label="FLUX home"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Ctext x='0' y='25' font-family='Arial Black,Arial' font-weight='900' font-size='29' fill='%23edf0f2' letter-spacing='-1'%3EFLUX%3C/text%3E%3C/svg%3E" alt="FLUX"></a>
+    <nav><a href="#results">Results</a><a class="mm" href="#months">Month by month</a><a href="#plan">6-month plan</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="logo" id="logo"><span>P</span></div>
+    <div>
+      <p class="label">CLIENT</p>
+      <h1 id="cName">Persevere</h1>
+      <p id="cSub">Your private FLUX page: our plan for the next six months and the numbers behind every month we've worked together.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.note{margin-top:16px;border:1px dashed #6a6a6a;border-radius:8px;padding:10px 14px;color:var(--soft);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.kpi .k{font-size:13px;color:var(--mute);font-weight:700}
+.kpi .v{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px;white-space:nowrap}
+.kpi .d{font-size:13px;font-weight:700;white-space:nowrap}.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 2px;font-size:17px;font-weight:800}.card .s{color:var(--mute);font-size:13px;margin:0 0 10px}
+.fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="results">
+  <div class="wrap">
+    <p class="label">RESULTS</p>
+    <h2 id="resTitle">Latest month</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="charts">
+      <div class="card"><h3>Views</h3><p class="s">Total views across all posts, per month</p><div class="fig"><svg id="cViews"></svg></div></div>
+      <div class="card"><h3>Engagement</h3><p class="s">Likes, comments and shares, per month</p><div class="fig"><svg id="cEng"></svg></div></div>
+      <div class="card"><h3>Ad spend and leads</h3><p class="s">Bars: ad spend (QAR). Line: leads and messages from ads</p><div class="fig"><svg id="cAds"></svg></div></div>
+      <div class="card"><h3>Followers gained</h3><p class="s">New Instagram followers, per month</p><div class="fig"><svg id="cFol"></svg></div></div>
+    </div>
+    <div class="note" id="sampleNote" hidden>Sample numbers for layout only. Real figures will replace these at the next update.</div>
+  </div>
+</section>
+
+<style>
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;letter-spacing:.1em;color:var(--mute);font-weight:700;background:var(--deep)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:800}
+th:first-child{background:var(--deep)}
+tr:last-child td{border-bottom:0}
+</style>
+<section class="band" id="months" style="padding-top:0">
+  <div class="wrap">
+    <p class="label">MONTH BY MONTH</p>
+    <h2>Every month, in numbers.</h2>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+</section>
+
+<style>
+.plan{background:var(--deep);border-top:1px solid var(--line)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mo{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+.mo.now{border-color:var(--ink)}
+.mo .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.mo h3{margin:0;font-size:22px;font-weight:800}
+.mo .t{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.mo .now-tag{color:var(--ink)}
+.mo ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mo li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
+.mo li i{font-style:normal;color:var(--mute);font-weight:700;font-size:13px;padding-top:1px}
+.mo li small{display:block;color:var(--mute);font-size:13px}
+.mo .goal{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.extra{margin-top:18px;color:var(--soft);font-size:15px}
+@media(max-width:900px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.months{grid-template-columns:minmax(0,1fr)}}
+.foot{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band plan" id="plan">
+  <div class="wrap">
+    <p class="label">6-MONTH PLAN</p>
+    <h2>What's coming next.</h2>
+    <div class="months" id="planGrid"></div>
+    <p class="extra" id="planExtra"></p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar</span><span id="updated"></span></div>
+</footer>
+
+<script>
+{
+/* ===== CLIENT DATA: update this block every month ===== */
+const C = {
+  name: 'Persevere',
+  sub: "Your private FLUX page: our plan for the next six months and the numbers behind every month we've worked together.",
+  logo: '',                       // e.g. 'logo.png' once uploaded next to this page
+  chips: ['Jiu-jitsu', 'Instagram @perseverebjj', 'Learn Rise Repeat'],
+  updated: '15 Dec 2026',
+  sample: true,                   // set to false once real numbers are in
+  // one row per finished month: uploads, views, likes, comments, shares, followers gained, reach, ad spend (QAR), leads/messages
+  months: [
+    {m:'Sep 2026', up:4, views:18400, likes:1120, com:64,  sh:38, fol:96,  reach:12100, spend:1500, leads:21},
+    {m:'Oct 2026', up:5, views:24900, likes:1480, com:81,  sh:52, fol:134, reach:16800, spend:1500, leads:27},
+    {m:'Nov 2026', up:5, views:31700, likes:1910, com:102, sh:71, fol:172, reach:21400, spend:2000, leads:36},
+  ],
+  // 6 months ahead
+  plan: [
+    {m:'Dec 2026', goal:'Close the year strong: show the community and the kids program.', posts:[
+      ['Designed photo carousel','Quarterly highlight, 3 to 10 photos'],['People of Persevere','Black-and-white portraits of new members'],
+      ['Persevere in Motion','Adults, 3 clips per slide'],['Kids jiu-jitsu video','Tiny Tornadoes'],['Moments at Persevere','Colour photos of the good vibes']]},
+    {m:'Jan 2027', goal:'New-year sign-ups: training clips that make people want to start.', posts:[
+      ['Adults jiu-jitsu video',''],['People of Persevere',''],['Moments at Persevere',''],['Persevere in Motion','Kids'],['Kids jiu-jitsu video','']]},
+    {m:'Feb 2027', goal:'Keep momentum: more faces from the mat.', posts:[
+      ['People of Persevere',''],['Adults jiu-jitsu video',''],['Persevere in Motion','Adults'],['Moments at Persevere',''],['Kids jiu-jitsu video','']]},
+    {m:'Mar 2027', goal:'Quarterly highlight and kids focus.', posts:[
+      ['Designed photo carousel','Quarterly highlight'],['Kids jiu-jitsu video',''],['Persevere in Motion','Kids'],['People of Persevere',''],['Adults jiu-jitsu video','']]},
+    {m:'Apr 2027', goal:'Community and culture.', posts:[
+      ['Moments at Persevere',''],['Adults jiu-jitsu video',''],['People of Persevere',''],['Persevere in Motion','Adults'],['Kids jiu-jitsu video','']]},
+    {m:'May 2027', goal:'Build into summer programs.', posts:[
+      ['People of Persevere',''],['Persevere in Motion','Kids'],['Adults jiu-jitsu video',''],['Moments at Persevere',''],['Kids jiu-jitsu video','']]},
+  ],
+  extra: 'Added as they happen, on top of the plan: seminars, events and competitions, belt promotions and celebrations.',
+};
+/* ===== end of client data ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n >= 10000 ? (n/1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/,'') + 'K' : n.toLocaleString('en-US');
+
+$('cName').textContent = C.name; $('cSub').textContent = C.sub;
+$('chips').innerHTML = C.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('');
+if (C.logo) $('logo').innerHTML = `<img src="${esc(C.logo)}" alt="${esc(C.name)} logo">`;
+else $('logo').firstElementChild.textContent = C.name[0];
+$('updated').textContent = 'Last updated ' + C.updated;
+$('sampleNote').hidden = !C.sample;
+
+const M = C.months, last = M[M.length-1], prev = M[M.length-2];
+const eng = r => r.likes + r.com + r.sh;
+$('resTitle').textContent = last ? last.m : 'Results start after the first month';
+const delta = (a, b) => { if (!b) return '<span class="flat">First month</span>'; const p = (a-b)/b*100; const c = p > 0.5 ? 'up' : p < -0.5 ? 'down' : 'flat'; return `<span class="${c}">${p>0?'+':''}${p.toFixed(0)}% vs ${esc(prev.m.split(' ')[0])}</span>`; };
+const K = [['Uploads','up'],['Views','views'],['Engagement',eng],['Followers gained','fol'],['Reach','reach'],['Ad spend','spend','QAR '],['Leads and messages','leads'],['Cost per lead',r=>r.leads?Math.round(r.spend/r.leads):0,'QAR ',true]];
+const val = (r, f) => typeof f === 'function' ? f(r) : r[f];
+if (last) $('kpis').innerHTML = K.map(([k,f,pre='',inv]) => {
+  const a = val(last,f), b = prev ? val(prev,f) : 0;
+  let d = delta(a,b); if (inv && prev) d = d.replace('class="up"','class="tmp"').replace('class="down"','class="up"').replace('class="tmp"','class="down"');
+  return `<div class="kpi"><div class="k">${k}</div><div class="v">${pre}${fmt(a)}</div><div class="d">${d}</div></div>`;
+}).join('');
+
+// table
+const cols = [['Month',r=>r.m],['Uploads',r=>r.up],['Views',r=>fmt(r.views)],['Likes',r=>fmt(r.likes)],['Comments',r=>r.com],['Shares',r=>r.sh],['Followers',r=>'+'+r.fol],['Reach',r=>fmt(r.reach)],['Ad spend',r=>'QAR '+r.spend.toLocaleString('en-US')],['Leads',r=>r.leads],['Cost / lead',r=>r.leads?'QAR '+Math.round(r.spend/r.leads):'–']];
+$('tbl').innerHTML = `<thead><tr>${cols.map(c=>`<th>${c[0].toUpperCase()}</th>`).join('')}</tr></thead><tbody>${M.slice().reverse().map(r=>`<tr>${cols.map(c=>`<td>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+// plan
+const nowKey = new Date().toLocaleString('en-US',{month:'short'}) + ' ' + new Date().getFullYear();
+$('planGrid').innerHTML = C.plan.map(p => `<article class="mo${p.m===nowKey?' now':''}"><div class="h"><h3>${esc(p.m)}</h3><span class="t${p.m===nowKey?' now-tag':''}">${p.m===nowKey?'This month · ':''}${p.posts.length} posts</span></div>
+  <ol>${p.posts.map((x,i)=>`<li><i>${i+1}</i><span>${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:''}</span></li>`).join('')}</ol>
+  ${p.goal?`<p class="goal">${esc(p.goal)}</p>`:''}</article>`).join('');
+$('planExtra').textContent = C.extra;
+
+// charts
+const ink='#edf0f2', soft='#8a8d90', line='#444';
+function chart(svg, opts){
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+    const pl = 46, pr = opts.right ? 40 : 10, pt = 12, pb = 26, iw = W-pl-pr, ih = H-pt-pb, n = M.length;
+    const bmax = Math.max(...M.map(opts.bar||(()=>0)),1)*1.15, lmax = Math.max(...M.map(opts.line||(()=>0)),1)*1.15;
+    const x = i => pl + iw*(i+.5)/n, yb = v => pt+ih-ih*v/bmax, yl = v => pt+ih-ih*v/lmax;
+    let s = '';
+    for (let g=0; g<=3; g++){ const y = pt+ih*g/3; s += `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${line}" stroke-width="1"/>`;
+      const v = (opts.bar?bmax:lmax)*(1-g/3); s += `<text x="${pl-8}" y="${y+4}" fill="${soft}" font-size="11" text-anchor="end">${fmt(Math.round(v))}</text>`;
+      if (opts.right && opts.bar){ s += `<text x="${W-pr+8}" y="${y+4}" fill="${soft}" font-size="11">${fmt(Math.round(lmax*(1-g/3)))}</text>`; } }
+    M.forEach((r,i) => { s += `<text x="${x(i)}" y="${H-6}" fill="${soft}" font-size="11" text-anchor="middle">${esc(W<420?r.m.split(' ')[0]:r.m)}</text>`; });
+    if (opts.bar){ const bw = Math.min(46, iw/n*.55); M.forEach((r,i)=>{ const v=opts.bar(r), y=yb(v); s += `<rect x="${x(i)-bw/2}" y="${y}" width="${bw}" height="${pt+ih-y}" rx="3" fill="${opts.line?'#5a5a5a':ink}"/>`; if(!opts.line) s += `<text x="${x(i)}" y="${y-6}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
+    if (opts.line){ const pts = M.map((r,i)=>`${x(i)},${yl(opts.line(r))}`).join(' ');
+      s += `<polyline points="${pts}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      M.forEach((r,i)=>{ const v=opts.line(r); s += `<circle cx="${x(i)}" cy="${yl(v)}" r="4" fill="${ink}"/><text x="${x(i)}" y="${yl(v)-10}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
+    svg.innerHTML = s;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg); draw();
+}
+if (M.length){
+  chart($('cViews'), {line: r=>r.views});
+  chart($('cEng'), {bar: eng});
+  chart($('cAds'), {bar: r=>r.spend, line: r=>r.leads, right: true});
+  chart($('cFol'), {bar: r=>r.fol});
+}
+}
+</script>
+</body>
+</html>
