@@ -51,6 +51,8 @@ details[open]>summary::after{content:"\2013"}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:700 14px/1 "Libre Franklin",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;border:0;background:var(--ink);color:#1c1c1c}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #5f5f5f}
+.all{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-bottom:24px}
+.all span{color:var(--soft);font-size:14px}
 .state{color:var(--soft);margin:0;padding:24px 0 40px;max-width:none}
 .empty{border-top:1px solid var(--line)}
 dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:rgba(10,10,10,.96);color:var(--ink)}
@@ -111,6 +113,30 @@ if (C.photo) $('who').innerHTML = `<img class="who" src="${esc(C.photo)}" alt=""
 const list = $('list');
 if (!C.deliveries.length) list.innerHTML = '<p class="state empty">Your first delivery will appear here.</p>';
 
+// "Download all": computers get every file one after another; phones allow one download per tap, so the button steps through them.
+const phone = matchMedia('(pointer:coarse)').matches;
+const save = f => { const a = document.createElement('a'); a.href = dl(f); a.download = `${C.name} - ${f.title}${ext(f.name)}`; document.body.append(a); a.click(); a.remove(); };
+const allBar = F => {
+  const bar = document.createElement('div'), b = document.createElement('button'), note = document.createElement('span');
+  bar.className = 'all'; b.className = 'btn'; b.type = 'button'; note.setAttribute('role', 'status');
+  const first = `Download all (${F.length})`;
+  b.textContent = first; bar.append(b, note);
+  let n = 0;
+  b.onclick = async () => {
+    if (phone) {
+      save(F[n]); n++;
+      if (n < F.length) { b.textContent = `Download next (${n + 1} of ${F.length})`; note.textContent = `${F[n - 1].title} started. Tap again for the next one.`; }
+      else { n = 0; b.textContent = first; note.textContent = 'All downloads started.'; }
+      return;
+    }
+    b.disabled = true;
+    note.textContent = 'Starting your downloads. If your browser asks, choose Allow.';
+    for (const f of F) { save(f); await new Promise(r => setTimeout(r, 1500)); }
+    b.disabled = false; note.textContent = 'All downloads started. Keep this page open until they finish.';
+  };
+  return bar;
+};
+
 const show = f => {
   const v = f.type === 'video';
   $('dt').textContent = f.title;
@@ -146,7 +172,7 @@ C.deliveries.forEach((d, n) => {
         if (o) show(F[+o.dataset.i]);
         if (c) { try { await navigator.clipboard.writeText(cap(F[+c.dataset.c])); c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy caption'; }, 1600); } catch { prompt('Copy this caption:', cap(F[+c.dataset.c])); } }
       };
-      st.replaceWith(g);
+      st.replaceWith(...(F.length > 1 ? [allBar(F), g] : [g]));
     } catch { started = false; st.textContent = 'Your files could not load right now. Please refresh the page, or message us on WhatsApp.'; }
   };
   el.addEventListener('toggle', () => { if (el.open) load(); });
