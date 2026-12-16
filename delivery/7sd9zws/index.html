@@ -42,6 +42,7 @@ h1{font-size:clamp(40px,6vw,76px);line-height:.98;font-weight:900;letter-spacing
 .gal{max-width:1120px;width:100%;margin:0 auto;padding:0 clamp(18px,5vw,56px) 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,40vw),1fr));gap:12px}
 .gal button{all:unset;cursor:zoom-in;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;background:#1a1a1a}
 .gal button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gal.tall button{aspect-ratio:9/16}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
 .gal img.ok{opacity:1}
 .gal button:hover img{transform:scale(1.03)}
@@ -102,8 +103,8 @@ footer{padding:22px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:
 {
 /* ===== DELIVERY DETAILS: edit this block for each delivery ===== */
 const D = {
-  client: '',                   // e.g. 'Persevere' (leave empty to hide)
-  project: 'Photo delivery',
+  client: 'Persevere',
+  project: 'People of Persevere',
   delivered: '16 Dec 2026',
   folder: '156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7',
 };
@@ -150,6 +151,7 @@ fetch(`/api/drive?folder=${encodeURIComponent(D.folder)}`)
     $('kicker').textContent = 'FINAL DELIVERY · ' + [ph ? `${ph} PHOTO${ph > 1 ? 'S' : ''}` : '', vd ? `${vd} VIDEO${vd > 1 ? 'S' : ''}` : ''].filter(Boolean).join(' · ');
     if (!ph) $('title').textContent = vd > 1 ? 'Your videos are ready.' : 'Your video is ready.';
     else if (vd) $('title').textContent = 'Your content is ready.';
+    if (F.filter(f => f.h > f.w * 1.5).length > F.length / 2) gal.classList.add('tall');
     gal.innerHTML = F.map((f, i) => `<button type="button" data-i="${i}" aria-label="Open ${esc(f.name)}"><img src="/api/file?id=${encodeURIComponent(f.id)}&w=700" alt="${esc(f.name)}" loading="lazy" onload="this.classList.add('ok')" onerror="this.closest('button').classList.add('sk')">${f.type === 'video' ? play : ''}<span class="num">${two(i + 1)}</span></button>`).join('');
   })
   .catch(() => { gal.innerHTML = ''; $('state').hidden = false; $('state').innerHTML = 'The gallery could not load right now. <a href="' + $('all').href + '" target="_blank" rel="noopener">Open your files here</a>.'; });

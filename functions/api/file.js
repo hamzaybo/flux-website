@@ -25,6 +25,12 @@ export async function onRequestGet({ request, env }) {
 
   const w = Math.min(Math.max(parseInt(p.get('w') || '1200', 10) || 1200, 200), 2400);
   const r = await fetch(`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`, { redirect: 'follow', cf: { cacheTtl: 86400, cacheEverything: true } });
-  if (!r.ok || !(r.headers.get('content-type') || '').startsWith('image/')) return new Response('Preview unavailable', { status: 404 });
+  if (!r.ok || !(r.headers.get('content-type') || '').startsWith('image/')) {
+    // Fallback: serve the original image through the Drive API
+    if (!env.GOOGLE_API_KEY) return new Response('Preview unavailable', { status: 404 });
+    const o = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${env.GOOGLE_API_KEY}`, { cf: { cacheTtl: 86400, cacheEverything: true } });
+    if (!o.ok) return new Response('Preview unavailable', { status: 404 });
+    return new Response(o.body, { headers: { 'Content-Type': o.headers.get('content-type') || 'image/jpeg', 'Cache-Control': 'public, max-age=86400' } });
+  }
   return new Response(r.body, { headers: { 'Content-Type': r.headers.get('content-type'), 'Cache-Control': 'public, max-age=86400' } });
 }
