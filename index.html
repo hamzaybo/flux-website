@@ -605,7 +605,7 @@ html[lang=ar] .hero .reels{justify-self:start}
   let PRICES = {};
   // Full Growth (content + advertising) monthly packages
   const FULL = [
-    {name:'Basic', ar:'الأساسية', c:'#141414', tag:'BEST TO START', reels:4, carousels:1, ads:1},
+    {name:'Basic', ar:'الأساسية', c:'#141414', reels:4, carousels:1, ads:1},
     {name:'Standard', ar:'القياسية', c:'#a3202f', reels:6, carousels:2, ads:2, best:true},
     {name:'Advanced', ar:'المتقدمة', c:'#2e7d4f', reels:7, carousels:2, ads:3},
     {name:'Premium', ar:'البريميوم', c:'#848d95', reels:8, carousels:3, ads:3},
@@ -638,7 +638,7 @@ html[lang=ar] .hero .reels{justify-self:start}
   const row = (n, one, many, sub, short) => `<li><b>${n}</b><span><strong><span class="full">${n===1?one:many}</span>${short ? `<span class="short">${short}</span>` : ''}</strong><small>${sub}</small></span></li>`;
   const lockIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   const slide = (p, i, open) => `<article class="pk" style="--c:${p.c}" aria-label="${esc(p.name)} package">
-      ${p.best?`<span class="tag">${AR()?'الأفضل قيمة':'BEST VALUE'}</span>`:p.tag?`<span class="tag">${AR()?'الأفضل للبداية':p.tag}</span>`:''}
+      ${p.best?`<span class="tag">${AR()?'الأكثر طلبًا':'MOST CHOSEN'}</span>`:(i===0&&!p.soon)?`<span class="tag">${AR()?'بداية سهلة':'EASY START'}</span>`:''}
       <p class="lvl">${AR()?`الباقة ${i+1} من ${PACKAGES.length}`:`Package ${i+1} of ${PACKAGES.length}`}</p>
       <h3>${p.soon ? (AR()?esc(p.ar):esc(p.name.toUpperCase())) : AR()?`${p.ar} <span>الشهرية</span>`:`${esc(p.name.toUpperCase())} <span>MONTHLY</span>`}</h3>
       ${p.vids ? `<p class="sub">${AR()?'كل شهر تحصل على':'Every month you get'}</p>
