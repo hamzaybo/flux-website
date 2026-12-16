@@ -18,3 +18,7 @@
 /delivery/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+/proposal/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
