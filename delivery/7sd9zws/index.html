@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your photos | FLUX</title>
+<meta property="og:title" content="Your photos from FLUX">
+<meta property="og:description" content="Your final photos are ready to view and download.">
+<meta property="og:image" content="https://fluxmarketinghq.com/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b2b2b;--deep:#1f1f1f;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;background:radial-gradient(120% 60% at 80% 0%,#363636 0%,var(--bg) 40%,var(--deep) 100%);color:var(--ink);font:16px/1.55 "Libre Franklin",Helvetica,Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,5vw,56px)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.top span{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mute)}
+.label{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(40px,6vw,76px);line-height:.98;font-weight:900;letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+.lead{color:var(--soft);font-size:17px;margin:0;max-width:34em}
+.hero{max-width:1120px;width:100%;margin:0 auto;padding:clamp(12px,3vw,40px) clamp(18px,5vw,56px) 28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 28px;margin:0 0 20px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.meta dt{color:var(--mute);font-weight:600}.meta dd{margin:0;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .2s,background .2s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--ink);color:#1c1c1c}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #5a5a5a}
+.btn svg{width:18px;height:18px}
+.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.gal{max-width:1120px;width:100%;margin:0 auto;padding:0 clamp(18px,5vw,56px) 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,40vw),1fr));gap:12px}
+.gal button{all:unset;cursor:zoom-in;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;background:#1a1a1a}
+.gal button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.gal img.ok{opacity:1}
+.gal button:hover img{transform:scale(1.03)}
+.gal .num{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:800;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:99px}
+.gal .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.gal .play svg{width:22px;height:22px;margin-left:3px}
+.sk{background:linear-gradient(100deg,#1a1a1a 30%,#262626 50%,#1a1a1a 70%);background-size:200% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.state{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px) 64px;color:var(--soft)}
+
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.95);display:none;align-items:center;justify-content:center;z-index:9;padding:56px 12px 92px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
+.lb iframe{width:min(420px,92vw);aspect-ratio:9/16;max-height:100%;border:0;border-radius:14px;background:#111}
+.lb .bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:16px;padding:18px}
+.lb .cnt{color:var(--mute);font-size:14px;font-weight:700}
+.lb .x,.lb .nav{all:unset;cursor:pointer;color:var(--ink);position:absolute}
+.lb .x{top:10px;right:14px;font-size:34px;line-height:1;padding:8px 12px}
+.lb .nav{top:50%;transform:translateY(-50%);font-size:40px;padding:16px;line-height:1}
+.lb .prev{left:4px}.lb .next{right:4px}
+footer{padding:22px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="https://fluxmarketinghq.com">FLUX</a>
+  <span>DELIVERY</span>
+</header>
+
+<section class="hero">
+  <div class="in">
+    <p class="label" id="kicker">FINAL DELIVERY</p>
+    <h1 id="title">Your photos are ready.</h1>
+    <p class="lead">Tap any photo to view it full screen. Download them one by one, or all at once.</p>
+  </div>
+  <div class="in">
+    <dl class="meta" id="meta"></dl>
+    <div class="btns">
+      <a class="btn main" id="all" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>Download all</a>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="gal" aria-label="Photos"></section>
+<p class="state" id="state" hidden></p>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" id="lx" aria-label="Close">×</button>
+  <button class="nav prev" id="lp" aria-label="Previous">‹</button>
+  <img id="li" alt=""><iframe id="lv" title="Video" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
+  <button class="nav next" id="ln" aria-label="Next">›</button>
+  <div class="bar"><span class="cnt" id="lc"></span><a class="btn main" id="ld" href="#">Download</a></div>
+</div>
+
+<footer><span>FLUX Marketing · Doha, Qatar · <a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></span><span>fluxmarketinghq.com</span></footer>
+
+<script>
+{
+/* ===== DELIVERY DETAILS: edit this block for each delivery ===== */
+const D = {
+  client: '',                   // e.g. 'Persevere' (leave empty to hide)
+  project: 'Photo delivery',
+  delivered: '16 Dec 2026',
+  folder: '156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7',
+};
+/* ===== end ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two = n => String(n).padStart(2, '0');
+if (D.client) document.title = `${D.client} photos | FLUX`;
+$('all').href = `https://drive.google.com/drive/folders/${encodeURIComponent(D.folder)}`;
+const meta = rows => { $('meta').innerHTML = rows.filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join(''); };
+meta([['Client', D.client], ['Project', D.project], ['Delivered', D.delivered], ['Format', 'High-resolution originals']]);
+
+const gal = $('gal');
+gal.innerHTML = Array.from({length: 8}, () => '<button class="sk" type="button" tabindex="-1" aria-hidden="true"></button>').join('');
+
+let F = [], cur = 0;
+const lb = $('lb'), li = $('li'), lv = $('lv');
+const open = i => {
+  cur = (i + F.length) % F.length; const f = F[cur];
+  const vid = f.type === 'video';
+  li.hidden = vid; lv.hidden = !vid;
+  if (vid) { li.removeAttribute('src'); lv.src = `https://drive.google.com/file/d/${encodeURIComponent(f.id)}/preview`; }
+  else { lv.removeAttribute('src'); li.src = `/api/file?id=${encodeURIComponent(f.id)}&w=2000`; li.alt = f.name; }
+  $('ld').href = `/api/file?id=${encodeURIComponent(f.id)}&dl=1`;
+  $('ld').textContent = vid ? 'Download this video' : 'Download this photo';
+  $('lc').textContent = `${two(cur + 1)} / ${two(F.length)}`;
+  lb.classList.add('on'); document.body.style.overflow = 'hidden';
+};
+const close = () => { lb.classList.remove('on'); lv.removeAttribute('src'); document.body.style.overflow = ''; };
+$('lx').onclick = close; $('lp').onclick = () => open(cur - 1); $('ln').onclick = () => open(cur + 1);
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); });
+let sx = 0; lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
+lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) open(cur + (dx < 0 ? 1 : -1)); }, {passive: true});
+
+const play = '<span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>';
+fetch(`/api/drive?folder=${encodeURIComponent(D.folder)}`)
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(d => {
+    F = d.files || [];
+    if (!F.length) { gal.innerHTML = ''; $('state').hidden = false; $('state').textContent = 'Your files are being added. Please check back shortly.'; return; }
+    const ph = F.filter(f => f.type === 'image').length, vd = F.length - ph;
+    $('kicker').textContent = 'FINAL DELIVERY · ' + [ph ? `${ph} PHOTO${ph > 1 ? 'S' : ''}` : '', vd ? `${vd} VIDEO${vd > 1 ? 'S' : ''}` : ''].filter(Boolean).join(' · ');
+    if (!ph) $('title').textContent = vd > 1 ? 'Your videos are ready.' : 'Your video is ready.';
+    else if (vd) $('title').textContent = 'Your content is ready.';
+    gal.innerHTML = F.map((f, i) => `<button type="button" data-i="${i}" aria-label="Open ${esc(f.name)}"><img src="/api/file?id=${encodeURIComponent(f.id)}&w=700" alt="${esc(f.name)}" loading="lazy" onload="this.classList.add('ok')" onerror="this.closest('button').classList.add('sk')">${f.type === 'video' ? play : ''}<span class="num">${two(i + 1)}</span></button>`).join('');
+  })
+  .catch(() => { gal.innerHTML = ''; $('state').hidden = false; $('state').innerHTML = 'The gallery could not load right now. <a href="' + $('all').href + '" target="_blank" rel="noopener">Open your files here</a>.'; });
+gal.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) open(+b.dataset.i); });
+}
+</script>
+</body>
+</html>
