@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your delivery | FLUX</title>
+<meta property="og:title" content="Your delivery from FLUX">
+<meta property="og:description" content="Your final content is ready to watch and download.">
+<meta property="og:image" content="https://fluxmarketinghq.com/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b2b2b;--deep:#1f1f1f;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;background:radial-gradient(120% 80% at 80% 0%,#363636 0%,var(--bg) 45%,var(--deep) 100%);color:var(--ink);font:16px/1.55 "Libre Franklin",Helvetica,Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,5vw,56px)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.top span{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mute)}
+
+main{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;max-width:1120px;width:100%;margin:0 auto;padding:clamp(12px,3vw,40px) clamp(18px,5vw,56px) 56px}
+.player{width:min(360px,80vw);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#111;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.55);animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.label{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(40px,6vw,76px);line-height:.98;font-weight:900;letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+.lead{color:var(--soft);font-size:17px;margin:0 0 28px;max-width:34em}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 28px;margin:0 0 32px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.meta dt{color:var(--mute);font-weight:600}.meta dd{margin:0;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--ink);color:#1c1c1c}
+.btn.ghost{border:1.5px solid #5a5a5a}.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+.help{margin:22px 0 0;color:var(--mute);font-size:14px}
+.files{display:grid;gap:8px;margin:0 0 28px}
+.files button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:15px}
+.files button[aria-current=true]{border-color:var(--ink);background:rgba(255,255,255,.05)}
+.files button span{color:var(--mute);font-weight:600}
+.in{animation:rise .9s .12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+footer{padding:22px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:left}.player{width:min(320px,78vw)}.info{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="https://fluxmarketinghq.com">FLUX</a>
+  <span>DELIVERY</span>
+</header>
+
+<main>
+  <div class="player"><iframe id="frame" title="Your video" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe></div>
+  <div class="info in">
+    <p class="label" id="kicker">FINAL DELIVERY</p>
+    <h1 id="title">Your reel is ready.</h1>
+    <p class="lead" id="lead">Watch it here, then download the full-quality file. It's ready to post.</p>
+    <div class="files" id="files" hidden></div>
+    <dl class="meta" id="meta"></dl>
+    <div class="btns">
+      <a class="btn main" id="dl" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>Download full quality</a>
+      <a class="btn ghost" id="open" href="#" target="_blank" rel="noopener">Open in Google Drive</a>
+    </div>
+    <p class="help">Need a change? <a href="https://wa.me/97450740971?text=Hi%20FLUX%2C%20about%20my%20delivery%3A%20" target="_blank" rel="noopener">Message us on WhatsApp</a>, +974 5074 0971.</p>
+  </div>
+</main>
+
+<footer><span>FLUX Marketing · Doha, Qatar</span><span>fluxmarketinghq.com</span></footer>
+
+<script>
+{
+/* ===== DELIVERY DETAILS: edit this block for each delivery ===== */
+const D = {
+  client: '',                 // e.g. 'IOU Australia' (leave empty to hide)
+  project: 'Final reel',
+  delivered: '16 Dec 2026',
+  format: 'Vertical 9:16 · MP4',
+  files: [
+    {title: 'Final reel', id: '1nSPLx4Ll4abc41d2bt5w1aYkSVHtmOBG'},
+  ],
+};
+/* ===== end ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n = D.files.length;
+if (n > 1) { $('title').textContent = `Your ${n} videos are ready.`; $('kicker').textContent = 'FINAL DELIVERY · ' + n + ' FILES'; }
+if (D.client) document.title = `${D.client} delivery | FLUX`;
+$('meta').innerHTML = [['Client', D.client], ['Project', D.project], ['Delivered', D.delivered], ['Format', D.format]]
+  .filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+
+const show = i => {
+  const f = D.files[i];
+  $('frame').src = `https://drive.google.com/file/d/${encodeURIComponent(f.id)}/preview`;
+  $('dl').href = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(f.id)}`;
+  $('open').href = `https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view`;
+  [...$('files').children].forEach((b, j) => b.setAttribute('aria-current', j === i));
+};
+if (n > 1) {
+  $('files').hidden = false;
+  $('files').innerHTML = D.files.map((f, i) => `<button type="button"><b>${esc(f.title)}</b><span>${String(i + 1).padStart(2, '0')}</span></button>`).join('');
+  [...$('files').children].forEach((b, i) => b.addEventListener('click', () => show(i)));
+}
+show(0);
+}
+</script>
+</body>
+</html>

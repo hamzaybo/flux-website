@@ -14,3 +14,7 @@
 /client/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+/delivery/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
