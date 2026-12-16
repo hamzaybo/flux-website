@@ -643,7 +643,7 @@ html[lang=ar] .hero .reels{justify-self:start}
       <h3>${p.soon ? (AR()?esc(p.ar):esc(p.name.toUpperCase())) : AR()?`${p.ar} <span>الشهرية</span>`:`${esc(p.name.toUpperCase())} <span>MONTHLY</span>`}</h3>
       ${p.vids ? `<p class="sub">${AR()?'كل شهر تحصل على':'Every month you get'}</p>
       <ul>${AR()?row(p.vids,'بوست شهريًا','بوستات شهريًا','فيديو مصوّر، معدّل ومنشور لك'):row(p.vids,'Post monthly','Posts monthly','Video filmed, edited and posted for you')}</ul>
-      <p class="inc">${AR()?'يشمل: تخطيط المحتوى، كتابة الأفكار، يوم تصوير عندك، المونتاج، والنشر على حسابك.':'Includes: content planning, scripted ideas, a filming day at your location, editing, and posting to your page.'}</p>` : p.soon ? `<p class="soon">${AR()?'تفاصيل الباقة قريبًا.':'Package details coming soon.'}</p>` : `<p class="sub">${AR()?'كل شهر تحصل على':'Every month you get'}</p>
+      <p class="inc">${AR()?'يشمل: تخطيط المحتوى، كتابة الأفكار، جلسة تصوير عندك، المونتاج، والنشر على حسابك.':'Includes: content planning, scripted ideas, a filming session at your location, editing, and posting to your page.'}</p>` : p.soon ? `<p class="soon">${AR()?'تفاصيل الباقة قريبًا.':'Package details coming soon.'}</p>` : `<p class="sub">${AR()?'كل شهر تحصل على':'Every month you get'}</p>
       <ul>
         ${AR()?row(p.reels,'ريل','ريلز','فيديوهات عمودية قصيرة'):row(p.reels,'Reel','Reels','Short-form vertical videos')}
         ${AR()?row(p.carousels,'كاروسيل','كاروسيل','بوستات بأكثر من شريحة'):row(p.carousels,'Carousel','Carousels','Swipeable multi-slide posts')}
