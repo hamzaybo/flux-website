@@ -90,6 +90,12 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 .card h3{margin:0 0 2px;font-size:17px;font-weight:800}.card p{color:var(--mute);font-size:13px;margin:0 0 10px}
 .fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.base{margin-bottom:12px}.base .charts{margin-bottom:0}
+.rows{margin:12px 0 0;font-size:15px;font-variant-numeric:tabular-nums}
+.rows div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-top:1px solid var(--line)}
+.rows dt{color:var(--soft)}.rows dd{margin:0;font-weight:700;white-space:nowrap}
+.split{display:flex;gap:2px;height:14px;margin:16px 0 4px;border-radius:4px;overflow:hidden}
+.split i{background:#6b6e71}.split i.hi{background:var(--ink)}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:15px;min-width:680px;font-variant-numeric:tabular-nums}
 th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -120,6 +126,7 @@ footer{padding:22px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:
 </div></section>
 <section class="sec" id="results"><div class="wrap">
   <h2 id="resTitle"></h2><p class="sub" id="resSub"></p>
+  <div class="base" id="base"></div>
   <div id="res" hidden>
     <p class="note" id="sample" hidden>Sample numbers, for layout only.</p>
     <div class="kpis" id="kpis"></div>
@@ -178,6 +185,16 @@ const PLAN = {
     { m: 'Jun 2027', goal: 'A new Islamic year', when: 'Muharram expected in early June', posts: ['Muharram, a sacred month', 'Fasting on Ashura', 'Lessons from the Hijrah', 'How we spend our time', 'Seeking knowledge'] },
   ],
   note: 'Topics are proposals until you approve them. Islamic dates depend on the moon sighting.',
+};
+// Starting point: real Instagram Insights, from the screenshots Hamza sent on 17 Dec 2026
+const BASE = {
+  period: '16 November to 15 December 2026',
+  kpis: [['Followers', '1,043,686', ''], ['Views', '4.9M', ''], ['Viewers', '207,860', '+30.3% vs previous 30 days'], ['Interactions', '58,696', ''],
+    ['Content shared', '35', ''], ['Profile visits', '6,970', '+9.2% vs previous 30 days'], ['Views from non-followers', '21.1%', ''], ['Net follower change', '-2,839', '']],
+  formats: [['Posts', 96.2], ['Reels', 3.3]],
+  top: [['Pray for those who have passed away', '732K'], ['The lowest place in Jannah', '420K'], ['Twelve voluntary rak\'at a day', '251K'], ['Leaving what does not concern you', '224K']],
+  follow: [['New follows, 30 days', '7,517'], ['Unfollows, 30 days', '10,356'], ['Net change, 30 days', '-2,839'], ['Net change, 90 days', '-6,314']],
+  inter: [['Likes', '43,078'], ['Shares', '3,323'], ['Reposts', '1,910'], ['Saves', '1,770'], ['Comments', '331']],
 };
 // Results: add one row per finished month with REAL numbers only, e.g.
 // { m: 'Dec 2026', up: 5, views: 0, likes: 0, com: 0, sh: 0, fol: 0, reach: 0 },
@@ -295,8 +312,16 @@ function chart(svg, opts){
   };
   const ro = new ResizeObserver(draw); ro.observe(svg); draw();
 }
-$('resTitle').textContent = last ? `Results: ${long(last.m)}` : 'Results';
-$('resSub').textContent = last ? 'Instagram numbers, updated every month.' : 'Views, likes, followers and reach will appear here after the first full month.';
+const rows = a => `<dl class="rows">${a.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+if (!last) $('base').innerHTML = `<div class="kpis">${BASE.kpis.map(([k, v, d]) => `<div class="kpi"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>${d ? `<div class="d up">${esc(d)}</div>` : ''}</div>`).join('')}</div>
+  <div class="charts">
+    <div class="card"><h3>Views by format</h3><p>Share of all views</p><div class="split" aria-hidden="true">${BASE.formats.map(([k, v]) => `<i class="${k === 'Reels' ? 'hi' : ''}" style="flex:${v}"></i>`).join('')}</div>${rows(BASE.formats.map(([k, v]) => [k, v + '%']))}</div>
+    <div class="card"><h3>Followers</h3><p>New follows against unfollows</p>${rows(BASE.follow)}</div>
+    <div class="card"><h3>Most viewed</h3><p>Top content by views</p>${rows(BASE.top)}</div>
+    <div class="card"><h3>Interactions on posts</h3><p>Posts only, without reels and stories</p>${rows(BASE.inter)}</div>
+  </div>`;
+$('resTitle').textContent = last ? `Results: ${long(last.m)}` : 'Your starting point';
+$('resSub').textContent = last ? 'Instagram numbers, updated every month.' : `Instagram, ${BASE.period}: the 30 days before your December videos. We will measure every month against these numbers.`;
 if (last) {
   $('res').hidden = false; $('sample').hidden = !RESULTS.sample;
   const delta = (a, b) => { if (!prev || !b) return '<span class="flat">First month</span>'; const p = (a - b) / b * 100; return `<span class="${p > .5 ? 'up' : p < -.5 ? 'down' : 'flat'}">${p > 0 ? '+' : ''}${p.toFixed(0)}% vs ${esc(prev.m.split(' ')[0])}</span>`; };
