@@ -519,7 +519,9 @@ html[lang=ar] .hero .reels{justify-self:start}
   const tile = w => `<div class="reel"><video muted loop playsinline preload="none" poster="${esc(w.poster)}" aria-label="${esc(w.alt)}"><source src="${esc(w.src)}" type="video/mp4"></video><div class="ph" aria-hidden="true">${playIcon}</div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="big" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="ctrl"><button class="pp" type="button" aria-label="Pause"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Video position"></div></div>`;
 
   document.getElementById('heroReels').innerHTML = HERO.map(i => tile(WORK[i])).join('');
-  const REST = WORK.filter((_, i) => !HERO.includes(i));
+  // Hidden at Hamza's request until he says otherwise: the two padel videos (work-06 and work-10). Empty this list to show them again.
+  const HIDDEN = [5,9];
+  const REST = WORK.filter((_, i) => !HERO.includes(i) && !HIDDEN.includes(i));
   // Three copies side by side, so the row can loop forever in both directions
   document.getElementById('grid').innerHTML = [0,1,2].map(() => REST.map(tile).join('')).join('');
 
