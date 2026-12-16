@@ -319,7 +319,7 @@ html[lang=ar] .hero .reels{justify-self:start}
   <div class="pick" id="pick" role="tablist" aria-label="Services">
     <button class="opt" type="button" role="tab" data-s="content" aria-selected="false"><span class="n" data-ar="1">1</span><h3 data-ar="صناعة المحتوى">Content Creation</h3><p data-ar="محتوى يخلي نشاطك بأجمل صورة وحسابك دايم نشط.">Content that keeps your business looking its best and your page active.</p></button>
     <button class="opt" type="button" role="tab" data-s="ads" aria-selected="false"><span class="n" data-ar="2">2</span><h3 data-ar="الإعلانات">Advertising</h3><p data-ar="نشغّل إعلانات على فيديوك، أو فيديو نسويه لك، عشان نجيب لك عملاء.">We run ads on your video, or one we make, to bring you leads.</p></button>
-    <button class="opt main" type="button" role="tab" data-s="full" aria-selected="false"><span class="n" data-ar="3">3</span><span class="star" data-ar="الأكثر طلبًا">MOST CHOSEN</span><h3 data-ar="النمو الكامل">Full Growth</h3><p data-ar="نصنع لك المحتوى ونعلن عنه. كل شي في خدمة وحدة.">Content made for you and advertised for you. Everything in one.</p></button>
+    <button class="opt main" type="button" role="tab" data-s="full" aria-selected="false"><span class="n" data-ar="3">3</span><span class="star" data-ar="الأكثر طلبًا">MOST CHOSEN</span><h3 data-ar="النمو الكامل">Full Growth</h3><p data-ar="نصنع المحتوى، ننشره ونعلن عنه. كل شي علينا.">Content made, posted and advertised for you. We handle everything.</p></button>
     <button class="opt" type="button" role="tab" data-s="events" aria-selected="false"><span class="n" data-ar="4">4</span><h3 data-ar="تغطية الفعاليات">Event Coverage</h3><p data-ar="تصوير وتغطية لفعالياتك، وتسليم سريع.">Filming and content for your events, delivered fast.</p></button>
     <button class="opt" type="button" role="tab" data-s="web" aria-selected="false"><span class="n" data-ar="5">5</span><h3 data-ar="تصميم المواقع">Website Creation</h3><p data-ar="مواقع راقية، نبنيها ونهتم فيها.">Premium websites, built and looked after by us.</p></button>
   </div>
@@ -614,13 +614,13 @@ html[lang=ar] .hero .reels{justify-self:start}
   // Placeholder packages for the other services (details to be filled in later)
   const soon = () => [1,2,3].map((n,i) => ({name:'Package '+n, ar:'الباقة '+n, c:['#141414','#a3202f','#2e7d4f'][i], soon:true}));
   const SERVICES = {
-    content:{en:'Content Creation', ar:'صناعة المحتوى', subEn:'We plan, script, film, edit and post. Short videos that keep your business active and your brand seen.', subAr:'نخطط، نكتب، نصوّر، نعدّل وننشر. فيديوهات قصيرة تخلي نشاطك حاضر وعلامتك معروفة.', pk:[
+    content:{en:'Content Creation', ar:'صناعة المحتوى', subEn:'We plan, script, film and edit. Short videos delivered ready for you to post.', subAr:'نخطط، نكتب، نصوّر ونعدّل. فيديوهات قصيرة توصلك جاهزة للنشر.', pk:[
       {name:'Starter', ar:'البداية', c:'#141414', vids:1},
       {name:'Active', ar:'النشط', c:'#a3202f', vids:3, best:true},
       {name:'Consistent', ar:'المستمر', c:'#2e7d4f', vids:6}
     ], start:1},
     ads:{en:'Advertising', ar:'الإعلانات', subEn:'Ads on your video, or one we make, to bring in leads.', subAr:'إعلانات على فيديوك، أو فيديو نسويه لك، عشان نجيب لك عملاء.', pk:soon(), start:0},
-    full:{en:'Full Growth', ar:'النمو الكامل', subEn:'Content and advertising in one monthly package. Our main service.', subAr:'المحتوى والإعلانات في باقة شهرية وحدة. خدمتنا الأساسية.', pk:FULL, start:1},
+    full:{en:'Full Growth', ar:'النمو الكامل', subEn:'Content, advertising and full management in one monthly package. We post for you, run your ads and manage your page.', subAr:'المحتوى والإعلانات والإدارة الكاملة في باقة شهرية وحدة. ننشر عنك، نشغّل إعلاناتك وندير حسابك.', pk:FULL, start:1},
     events:{en:'Event Coverage', ar:'تغطية الفعاليات', subEn:'Filming and content for your events.', subAr:'تصوير وتغطية لفعالياتك.', pk:soon(), start:0},
     web:{en:'Website Creation', ar:'تصميم المواقع', subEn:'Premium websites, built and maintained by us.', subAr:'مواقع راقية، نبنيها ونهتم فيها.', pk:soon(), start:0},
   };
@@ -642,14 +642,15 @@ html[lang=ar] .hero .reels{justify-self:start}
       <p class="lvl">${AR()?`الباقة ${i+1} من ${PACKAGES.length}`:`Package ${i+1} of ${PACKAGES.length}`}</p>
       <h3>${p.soon ? (AR()?esc(p.ar):esc(p.name.toUpperCase())) : AR()?`${p.ar} <span>الشهرية</span>`:`${esc(p.name.toUpperCase())} <span>MONTHLY</span>`}</h3>
       ${p.vids ? `<p class="sub">${AR()?'كل شهر تحصل على':'Every month you get'}</p>
-      <ul>${AR()?row(p.vids,'بوست شهريًا','بوستات شهريًا','فيديو مصوّر، معدّل ومنشور لك'):row(p.vids,'Post monthly','Posts monthly','Video filmed, edited and posted for you')}</ul>
-      <p class="inc">${AR()?'يشمل: تخطيط المحتوى، كتابة الأفكار، جلسة تصوير عندك، المونتاج، والنشر على حسابك.':'Includes: content planning, scripted ideas, a filming session at your location, editing, and posting to your page.'}</p>` : p.soon ? `<p class="soon">${AR()?'تفاصيل الباقة قريبًا.':'Package details coming soon.'}</p>` : `<p class="sub">${AR()?'كل شهر تحصل على':'Every month you get'}</p>
+      <ul>${AR()?row(p.vids,'بوست شهريًا','بوستات شهريًا','مصوّر، معدّل ويوصلك جاهز'):row(p.vids,'Post monthly','Posts monthly','Filmed, edited and delivered to you')}</ul>
+      <p class="inc">${AR()?'يشمل: تخطيط المحتوى، كتابة الأفكار، جلسة تصوير عندك والمونتاج. الفيديوهات توصلك جاهزة تنشرها بنفسك.':'Includes: content planning, scripted ideas, a filming session at your location and editing. Videos are delivered ready for you to post.'}</p>` : p.soon ? `<p class="soon">${AR()?'تفاصيل الباقة قريبًا.':'Package details coming soon.'}</p>` : `<p class="sub">${AR()?'كل شهر تحصل على':'Every month you get'}</p>
       <ul>
         ${AR()?row(p.reels,'ريل','ريلز','فيديوهات عمودية قصيرة'):row(p.reels,'Reel','Reels','Short-form vertical videos')}
         ${AR()?row(p.carousels,'كاروسيل','كاروسيل','بوستات بأكثر من شريحة'):row(p.carousels,'Carousel','Carousels','Swipeable multi-slide posts')}
         ${AR()?row(p.ads,'إعلان','إعلانات','تصاميم إعلانية للحملات المدفوعة'):row(p.ads,'Advertisement','Advertisements','Ad creatives for paid campaigns', p.ads===1?'Ad':'Ads')}
       </ul>
-      <p class="tot"><b>${p.reels+p.carousels+p.ads}</b>${AR()?'قطعة محتوى،<br>توصلك كل شهر':'pieces of content,<br>delivered every month'}</p>`}
+      <p class="tot"><b>${p.reels+p.carousels+p.ads}</b>${AR()?'قطعة محتوى،<br>توصلك كل شهر':'pieces of content,<br>delivered every month'}</p>
+      <p class="inc">${AR()?'يشمل: النشر على حسابك، إدارة الحساب، وتشغيل وإدارة إعلاناتك.':'Includes: posting to your page, page management, and running your ads.'}</p>`}
       <div class="pr">${open
         ? `<div class="amt">${PRICES[p.name] ? fmt(PRICES[p.name]) : '—'}<small>QAR / month</small>${perPiece(p)}</div>`
         : `<div class="lock">${lockIco}<span>${AR()?'نشارك الأسعار معك شخصيًا بعد <a href="#book">تجربتك المجانية</a>':'Pricing shared in person after your <a href="#book">free trial</a>'}</span></div>`}</div>
