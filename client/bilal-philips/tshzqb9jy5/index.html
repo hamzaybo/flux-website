@@ -63,17 +63,75 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .dm video,.dm img{max-width:100%;max-height:100%;border-radius:10px;background:#000;min-height:0}
 .dm iframe{width:100%;height:100%;border:0}
 .df{display:flex;justify-content:center;gap:8px;padding:16px}
+.top nav{display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;font-weight:700}
+.top nav a{text-decoration:none;color:var(--soft);white-space:nowrap}.top nav a:hover{color:var(--ink)}
+.sec{border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0}
+.sec h2{font-size:clamp(28px,4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.sec .sub{color:var(--soft);margin:0 0 28px;max-width:60ch}
+.next{list-style:none;margin:0;padding:0}
+.next li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.next .wk{color:var(--mute);font-size:15px;padding-top:3px}
+.next h3{margin:0 0 4px;font-size:20px;line-height:1.3;font-weight:800}
+.next p{margin:0;color:var(--soft);max-width:56ch}
+@media(max-width:600px){.next li{grid-template-columns:minmax(0,1fr)}}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mo{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--deep)}
+.mo .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.mo h3{margin:0;font-size:22px;font-weight:800}.mo .t{font-size:13px;color:var(--mute);white-space:nowrap}
+.mo .goal{margin:0 0 14px;font-size:14px;color:var(--soft)}
+.mo ol{margin:0;padding-left:20px;font-size:15px;display:grid;gap:6px}.mo li::marker{color:var(--mute)}
+.mo .when{margin:14px 0 0;font-size:13px;color:var(--mute)}
+.fine{color:var(--soft);font-size:14px;margin:20px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi,.card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px}
+.kpi .k{font-size:14px;color:var(--mute);font-weight:600}
+.kpi .v{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px}
+.kpi .d{font-size:13px;font-weight:700}.up{color:#8fd19e}.down{color:#e59a8f}.flat{color:var(--mute)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.card h3{margin:0 0 2px;font-size:17px;font-weight:800}.card p{color:var(--mute);font-size:13px;margin:0 0 10px}
+.fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:680px;font-variant-numeric:tabular-nums}
+th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#262626;font-weight:800}tr:last-child td{border-bottom:0}
+.note{border:1px dashed #6a6a6a;border-radius:8px;padding:10px 14px;color:var(--soft);font-size:14px;margin:0 0 16px}
+@media(max-width:860px){.kpis,.months{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.months{grid-template-columns:minmax(0,1fr)}}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 footer{padding:22px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="https://fluxmarketinghq.com">FLUX</a><span>Private client page</span></header>
+<header class="top"><a class="logo" href="https://fluxmarketinghq.com">FLUX</a><nav aria-label="Page sections"><a href="#list">Videos</a><a href="#plan">Plan</a><a href="#results">Results</a></nav></header>
 <section class="wrap hero">
   <div id="who"></div>
   <h1 id="name"></h1>
-  <p class="lead">Your finished content, ready to post. Tap a video to watch it, then download the full-quality file.</p>
+  <p class="lead">Your private FLUX page: finished videos ready to post, what we are making next, and how every month performs.</p>
 </section>
 <main class="wrap" id="list"></main>
+<section class="sec" id="plan"><div class="wrap">
+  <h2 id="nextTitle"></h2><p class="sub" id="nextSub"></p>
+  <ol class="next" id="next"></ol>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>The next 6 months</h2><p class="sub" id="planSub"></p>
+  <div class="months" id="planGrid"></div>
+  <p class="fine" id="planNote"></p>
+</div></section>
+<section class="sec" id="results"><div class="wrap">
+  <h2 id="resTitle"></h2><p class="sub" id="resSub"></p>
+  <div id="res" hidden>
+    <p class="note" id="sample" hidden>Sample numbers, for layout only.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="charts">
+      <div class="card"><h3>Views</h3><p>Total views across all posts, per month</p><div class="fig"><svg id="cViews" role="img" aria-label="Views per month"></svg></div></div>
+      <div class="card"><h3>Engagement</h3><p>Likes, comments and shares, per month</p><div class="fig"><svg id="cEng" role="img" aria-label="Engagement per month"></svg></div></div>
+      <div class="card"><h3>Followers gained</h3><p>New Instagram followers, per month</p><div class="fig"><svg id="cFol" role="img" aria-label="Followers gained per month"></svg></div></div>
+      <div class="card"><h3>Reach</h3><p>People who saw the content, per month</p><div class="fig"><svg id="cReach" role="img" aria-label="Reach per month"></svg></div></div>
+    </div>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+</div></section>
 <footer>FLUX Marketing, Doha, Qatar. <a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></footer>
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh"><span id="dt"></span><button class="btn ghost" id="dx" type="button">Close</button></div>
@@ -99,6 +157,32 @@ const C = {
       captions: {} },     // same file names: caption to copy
   ],
 };
+
+// 6 months ahead. The first month is shown in full: [when, topic, opening line]. Others: topics only.
+const PLAN = {
+  nextSub: 'Five videos in the same "Think again" style as December, building up to Ramadan.',
+  next: [
+    ['Week 1', 'Sleeping with the right intention', 'Do you think sleep is only rest? Think again.'],
+    ['Week 2', 'A smile as charity', 'Do you think a smile is worth nothing? Think again.'],
+    ['Week 3', 'Fasting in Sha\'ban', 'Do you think fasting is only for Ramadan? Think again.'],
+    ['Week 4', 'Starting the Quran before Ramadan', 'Do you think you need perfect Arabic to open the Quran? Think again.'],
+    ['Week 4', 'Preparing for Ramadan', 'Do you think Ramadan begins on the first day of fasting? Think again.'],
+  ],
+  sub: 'Five videos a month, planned around the Islamic calendar.',
+  months: [
+    { m: 'Jan 2027', goal: 'Prepare for Ramadan', posts: ['Sleeping with the right intention', 'A smile as charity', 'Fasting in Sha\'ban', 'Starting the Quran before Ramadan', 'Preparing for Ramadan'] },
+    { m: 'Feb 2027', goal: 'Ramadan', when: 'Ramadan expected around 8 February', posts: ['The blessing in suhoor', 'Guarding the tongue while fasting', 'Feeding a fasting person', 'A daily habit with the Quran', 'Dua while fasting'] },
+    { m: 'Mar 2027', goal: 'Last ten nights, Eid and after', when: 'Eid al-Fitr expected 9 or 10 March', posts: ['The last ten nights', 'Zakat al-Fitr', 'The day of Eid', 'Six days of Shawwal', 'Keeping good habits after Ramadan'] },
+    { m: 'Apr 2027', goal: 'Character and family', posts: ['Kindness to parents', 'Rights of the neighbour', 'Honest work', 'Keeping a promise', 'Visiting the sick'] },
+    { m: 'May 2027', goal: 'Dhul Hijjah', when: 'Eid al-Adha expected 16 or 17 May', posts: ['The first ten days of Dhul Hijjah', 'The day of Arafah', 'The meaning of sacrifice', 'Remembering Allah through the day', 'Carrying on after Hajj season'] },
+    { m: 'Jun 2027', goal: 'A new Islamic year', when: 'Muharram expected in early June', posts: ['Muharram, a sacred month', 'Fasting on Ashura', 'Lessons from the Hijrah', 'How we spend our time', 'Seeking knowledge'] },
+  ],
+  note: 'Topics are proposals until you approve them. Islamic dates depend on the moon sighting.',
+};
+// Results: add one row per finished month with REAL numbers only, e.g.
+// { m: 'Dec 2026', up: 5, views: 0, likes: 0, com: 0, sh: 0, fol: 0, reach: 0 },
+const RESULTS = { sample: false, months: [
+] };
 /* ===== end ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -178,6 +262,50 @@ C.deliveries.forEach((d, n) => {
   el.addEventListener('toggle', () => { if (el.open) load(); });
   if (!n) el.open = true;
 });
+
+// Plan
+const full = { Jan:'January', Feb:'February', Mar:'March', Apr:'April', May:'May', Jun:'June', Jul:'July', Aug:'August', Sep:'September', Oct:'October', Nov:'November', Dec:'December' };
+const long = m => m.replace(/^\w+/, k => full[k] || k);
+$('nextTitle').textContent = `Next month: ${long(PLAN.months[0].m)}`;
+$('nextSub').textContent = PLAN.nextSub;
+$('next').innerHTML = PLAN.next.map(x => `<li><span class="wk">${esc(x[0])}</span><div><h3>${esc(x[1])}</h3><p>Opening line: ${esc(x[2])}</p></div></li>`).join('');
+$('planSub').textContent = PLAN.sub; $('planNote').textContent = PLAN.note;
+$('planGrid').innerHTML = PLAN.months.map(p => `<article class="mo"><div class="h"><h3>${esc(p.m)}</h3><span class="t">${p.posts.length} videos</span></div><p class="goal">${esc(p.goal)}</p><ol>${p.posts.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${p.when ? `<p class="when">${esc(p.when)}</p>` : ''}</article>`).join('');
+
+// Results
+const fmt = n => n >= 10000 ? (n/1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/,'') + 'K' : n.toLocaleString('en-US');
+const M = RESULTS.months, last = M[M.length - 1], prev = M[M.length - 2], eng = r => r.likes + r.com + r.sh;
+const ink='#edf0f2', soft='#8a8d90', line='#444';
+function chart(svg, opts){
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+    const pl = 46, pr = opts.right ? 40 : 10, pt = 12, pb = 26, iw = W-pl-pr, ih = H-pt-pb, n = M.length;
+    const bmax = Math.max(...M.map(opts.bar||(()=>0)),1)*1.15, lmax = Math.max(...M.map(opts.line||(()=>0)),1)*1.15;
+    const x = i => pl + iw*(i+.5)/n, yb = v => pt+ih-ih*v/bmax, yl = v => pt+ih-ih*v/lmax;
+    let s = '';
+    for (let g=0; g<=3; g++){ const y = pt+ih*g/3; s += `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${line}" stroke-width="1"/>`;
+      const v = (opts.bar?bmax:lmax)*(1-g/3); s += `<text x="${pl-8}" y="${y+4}" fill="${soft}" font-size="11" text-anchor="end">${fmt(Math.round(v))}</text>`;
+      if (opts.right && opts.bar){ s += `<text x="${W-pr+8}" y="${y+4}" fill="${soft}" font-size="11">${fmt(Math.round(lmax*(1-g/3)))}</text>`; } }
+    M.forEach((r,i) => { s += `<text x="${x(i)}" y="${H-6}" fill="${soft}" font-size="11" text-anchor="middle">${esc(W<420?r.m.split(' ')[0]:r.m)}</text>`; });
+    if (opts.bar){ const bw = Math.min(46, iw/n*.55); M.forEach((r,i)=>{ const v=opts.bar(r), y=yb(v); s += `<rect x="${x(i)-bw/2}" y="${y}" width="${bw}" height="${pt+ih-y}" rx="3" fill="${opts.line?'#5a5a5a':ink}"/>`; if(!opts.line) s += `<text x="${x(i)}" y="${y-6}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
+    if (opts.line){ const pts = M.map((r,i)=>`${x(i)},${yl(opts.line(r))}`).join(' ');
+      s += `<polyline points="${pts}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      M.forEach((r,i)=>{ const v=opts.line(r); s += `<circle cx="${x(i)}" cy="${yl(v)}" r="4" fill="${ink}"/><text x="${x(i)}" y="${yl(v)-10}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
+    svg.innerHTML = s;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg); draw();
+}
+$('resTitle').textContent = last ? `Results: ${long(last.m)}` : 'Results';
+$('resSub').textContent = last ? 'Instagram numbers, updated every month.' : 'Views, likes, followers and reach will appear here after the first full month.';
+if (last) {
+  $('res').hidden = false; $('sample').hidden = !RESULTS.sample;
+  const delta = (a, b) => { if (!prev || !b) return '<span class="flat">First month</span>'; const p = (a - b) / b * 100; return `<span class="${p > .5 ? 'up' : p < -.5 ? 'down' : 'flat'}">${p > 0 ? '+' : ''}${p.toFixed(0)}% vs ${esc(prev.m.split(' ')[0])}</span>`; };
+  const K = [['Videos posted', r => r.up], ['Views', r => r.views], ['Likes', r => r.likes], ['Comments', r => r.com], ['Shares', r => r.sh], ['Engagement', eng], ['Followers gained', r => r.fol], ['Reach', r => r.reach]];
+  $('kpis').innerHTML = K.map(([k, g]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${fmt(g(last))}</div><div class="d">${delta(g(last), prev && g(prev))}</div></div>`).join('');
+  const cols = [['Month', r => r.m], ...K.map(([k, g]) => [k, r => fmt(g(r))])];
+  $('tbl').innerHTML = `<thead><tr>${cols.map(c => `<th scope="col">${c[0]}</th>`).join('')}</tr></thead><tbody>${M.slice().reverse().map(r => `<tr>${cols.map(c => `<td>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  chart($('cViews'), { line: r => r.views }); chart($('cEng'), { bar: eng }); chart($('cFol'), { bar: r => r.fol }); chart($('cReach'), { line: r => r.reach });
+}
 }
 </script>
 </body>
