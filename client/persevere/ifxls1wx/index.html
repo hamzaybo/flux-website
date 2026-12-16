@@ -48,7 +48,7 @@ a{color:inherit}
 <header class="bar">
   <div class="wrap">
     <a href="https://fluxmarketinghq.com" aria-label="FLUX home"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Ctext x='0' y='25' font-family='Arial Black,Arial' font-weight='900' font-size='29' fill='%23edf0f2' letter-spacing='-1'%3EFLUX%3C/text%3E%3C/svg%3E" alt="FLUX"></a>
-    <nav><a href="#results">Results</a><a class="mm" href="#months">Month by month</a><a href="#plan">6-month plan</a></nav>
+    <nav><a href="#results">Results</a><a class="mm" id="navMonths" href="#months" hidden>Month by month</a><a href="#plan">6-month plan</a></nav>
   </div>
 </header>
 
@@ -58,7 +58,7 @@ a{color:inherit}
     <div>
       <p class="label">CLIENT</p>
       <h1 id="cName">Persevere</h1>
-      <p id="cSub">Your private FLUX page: our plan for the next six months and the numbers behind every month we've worked together.</p>
+      <p id="cSub">Your private FLUX page: our plan for the next six months and your latest Instagram numbers.</p>
       <div class="chips" id="chips"></div>
     </div>
   </div>
@@ -66,11 +66,15 @@ a{color:inherit}
 
 <style>
 .note{margin-top:16px;border:1px dashed #6a6a6a;border-radius:8px;padding:10px 14px;color:var(--soft);font-size:14px}
+.sub{font-size:19px;font-weight:800;margin:0 0 2px}.per{color:var(--mute);font-size:14px;margin:0 0 14px}
+.kpis+.sub{margin-top:36px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;font-weight:700;margin-top:12px}
+.row .b{grid-column:1/-1;height:6px;border-radius:3px;background:#3a3a3a;overflow:hidden}.row .b i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .kpi{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
 .kpi .k{font-size:13px;color:var(--mute);font-weight:700}
 .kpi .v{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px;white-space:nowrap}
-.kpi .d{font-size:13px;font-weight:700;white-space:nowrap}.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
+.kpi .d{font-size:13px;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
 .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px}
 .card h3{margin:0 0 2px;font-size:17px;font-weight:800}.card .s{color:var(--mute);font-size:13px;margin:0 0 10px}
@@ -80,15 +84,8 @@ a{color:inherit}
 <section class="band" id="results">
   <div class="wrap">
     <p class="label">RESULTS</p>
-    <h2 id="resTitle">Latest month</h2>
-    <div class="kpis" id="kpis"></div>
-    <div class="charts">
-      <div class="card"><h3>Views</h3><p class="s">Total views across all posts, per month</p><div class="fig"><svg id="cViews"></svg></div></div>
-      <div class="card"><h3>Engagement</h3><p class="s">Likes, comments and shares, per month</p><div class="fig"><svg id="cEng"></svg></div></div>
-      <div class="card"><h3>Ad spend and leads</h3><p class="s">Bars: ad spend (QAR). Line: leads and messages from ads</p><div class="fig"><svg id="cAds"></svg></div></div>
-      <div class="card"><h3>Followers gained</h3><p class="s">New Instagram followers, per month</p><div class="fig"><svg id="cFol"></svg></div></div>
-    </div>
-    <div class="note" id="sampleNote" hidden>Sample numbers for layout only. Real figures will replace these at the next update.</div>
+    <h2>Your Instagram, right now.</h2>
+    <div id="results30"></div>
   </div>
 </section>
 
@@ -101,11 +98,17 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 th:first-child{background:var(--deep)}
 tr:last-child td{border-bottom:0}
 </style>
-<section class="band" id="months" style="padding-top:0">
+<section class="band" id="months" style="padding-top:0" hidden>
   <div class="wrap">
     <p class="label">MONTH BY MONTH</p>
     <h2>Every month, in numbers.</h2>
     <div class="scroll"><table id="tbl"></table></div>
+    <div class="charts">
+      <div class="card"><h3>Views</h3><p class="s">Total views across all posts, per month</p><div class="fig"><svg id="cViews"></svg></div></div>
+      <div class="card"><h3>Engagement</h3><p class="s">Likes, comments and shares, per month</p><div class="fig"><svg id="cEng"></svg></div></div>
+      <div class="card"><h3>Ad spend and leads</h3><p class="s">Bars: ad spend (QAR). Line: leads and messages from ads</p><div class="fig"><svg id="cAds"></svg></div></div>
+      <div class="card"><h3>Followers gained</h3><p class="s">New Instagram followers, per month</p><div class="fig"><svg id="cFol"></svg></div></div>
+    </div>
   </div>
 </section>
 
@@ -119,7 +122,7 @@ tr:last-child td{border-bottom:0}
 .mo .t{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
 .mo .now-tag{color:var(--ink)}
 .mo ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.mo li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
+.mo li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;font-size:15px}
 .mo li i{font-style:normal;color:var(--mute);font-weight:700;font-size:13px;padding-top:1px}
 .mo li small{display:block;color:var(--mute);font-size:13px}
 .mo .goal{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
@@ -147,34 +150,53 @@ tr:last-child td{border-bottom:0}
 /* ===== CLIENT DATA: update this block every month ===== */
 const C = {
   name: 'Persevere',
-  sub: "Your private FLUX page: our plan for the next six months and the numbers behind every month we've worked together.",
+  sub: "Your private FLUX page: our plan for the next six months and your latest Instagram numbers.",
   logo: 'logo.svg',               // file next to this page
   chips: ['Jiu-jitsu', 'Instagram @perseverebjj', 'Learn Rise Repeat'],
-  updated: '15 Dec 2026',
-  sample: true,                   // set to false once real numbers are in
+  updated: '17 Dec 2026',
   // one row per finished month: uploads, views, likes, comments, shares, followers gained, reach, ad spend (QAR), leads/messages
-  months: [
-    {m:'Sep 2026', up:4, views:18400, likes:1120, com:64,  sh:38, fol:96,  reach:12100, spend:1500, leads:21},
-    {m:'Oct 2026', up:5, views:24900, likes:1480, com:81,  sh:52, fol:134, reach:16800, spend:1500, leads:27},
-    {m:'Nov 2026', up:5, views:31700, likes:1910, com:102, sh:71, fol:172, reach:21400, spend:2000, leads:36},
+  // The "Month by month" section stays hidden until the first row is added here.
+  months: [],
+  // Real Instagram Insights, from the screenshots Hamza sent on 17 Dec 2026
+  insights: [
+    {t:'Last 30 days', p:'16 November to 15 December 2026', k:[
+      ['Views','103,654',''],['Viewers','19,892','+114% vs previous 30 days'],
+      ['Interactions','1,510',''],['Followers','2,062','+1.5% in 30 days']]},
+    {t:'Last 90 days', p:'17 September to 15 December 2026', k:[
+      ['Views','289,986',''],['Viewers','30,468','+82% vs previous 90 days'],
+      ['Profile visits','5,347','+45% vs previous 90 days'],['Link taps','409','+29% vs previous 90 days']]},
+  ],
+  bars: [
+    {t:'Where your views come from', p:'Share of views, last 90 days', r:[['Stories',67.9],['Reels',25.7],['Posts',6.4]]},
+    {t:'What people interact with', p:'Share of interactions, last 30 days', r:[['Stories',51.5],['Reels',28.6],['Posts',19.8]]},
+    {t:'Who sees you', p:'Share of views, last 30 days', r:[['People who don\'t follow you yet',54.4],['Followers',45.6]]},
+    {t:'Who interacts', p:'Share of people who interacted, last 30 days', r:[['Men',73.2],['Women',26.8]]},
+    {t:'Your followers by age', p:'Largest age groups', r:[['35 to 44',35.4],['25 to 34',32.7],['18 to 24',15.9]]},
+    {t:'Where interactions come from', p:'Top countries, last 30 days', r:[['Qatar',63.1],['Brazil',22.4],['United States',3.4]]},
   ],
   // 6 months ahead
+  // each post: [date, what, focus]
   plan: [
-    {m:'Dec 2026', goal:'Close the year strong: show the community and the kids program.', posts:[
-      ['Designed photo carousel','Quarterly highlight, 3 to 10 photos'],['People of Persevere','Black-and-white portraits of new members'],
-      ['Persevere in Motion','Adults, 3 clips per slide'],['Kids jiu-jitsu video','Tiny Tornadoes'],['Moments at Persevere','Colour photos of the good vibes']]},
-    {m:'Jan 2027', goal:'New-year sign-ups: training clips that make people want to start.', posts:[
-      ['Adults jiu-jitsu video',''],['People of Persevere',''],['Moments at Persevere',''],['Persevere in Motion','Kids'],['Kids jiu-jitsu video','']]},
-    {m:'Feb 2027', goal:'Keep momentum: more faces from the mat.', posts:[
-      ['People of Persevere',''],['Adults jiu-jitsu video',''],['Persevere in Motion','Adults'],['Moments at Persevere',''],['Kids jiu-jitsu video','']]},
-    {m:'Mar 2027', goal:'Quarterly highlight and kids focus.', posts:[
-      ['Designed photo carousel','Quarterly highlight'],['Kids jiu-jitsu video',''],['Persevere in Motion','Kids'],['People of Persevere',''],['Adults jiu-jitsu video','']]},
-    {m:'Apr 2027', goal:'Community and culture.', posts:[
-      ['Moments at Persevere',''],['Adults jiu-jitsu video',''],['People of Persevere',''],['Persevere in Motion','Adults'],['Kids jiu-jitsu video','']]},
-    {m:'May 2027', goal:'Build into summer programs.', posts:[
-      ['People of Persevere',''],['Persevere in Motion','Kids'],['Adults jiu-jitsu video',''],['Moments at Persevere',''],['Kids jiu-jitsu video','']]},
+    {m:'Dec 2026', goal:'This is Persevere', posts:[
+      ['18 Dec','Moments at Persevere','Kids: Qatar National Day'],['20 Dec','Adults Jiu-Jitsu video','One full round, with the skyline behind'],
+      ['23 Dec','People of Persevere','The newest members of 2026'],['27 Dec','Digital design carousel','Guide to your first class'],['30 Dec','Kids Jiu-Jitsu video','Meet the class']]},
+    {m:'Jan 2027', goal:'The first class', posts:[
+      ['3 Jan','Adults Jiu-Jitsu video','Inside a beginners class'],['10 Jan','People of Persevere','First-time beginners'],
+      ['17 Jan','Persevere in Motion','Kids: crawls, rolls and games'],['24 Jan','Moments at Persevere','Adults: the 12 PM class crew'],['31 Jan','Kids Jiu-Jitsu video','Learning to tie the belt']]},
+    {m:'Feb 2027', goal:'Discipline. Ramadan is expected around 8 February.', posts:[
+      ['3 Feb','Adults Jiu-Jitsu video','Fast No-Gi rounds'],['9 Feb','Persevere in Motion','Kids: National Sport Day drills'],
+      ['14 Feb','People of Persevere','Professionals who train after work'],['21 Feb','Moments at Persevere','Adults: Ramadan evenings'],['28 Feb','Kids Jiu-Jitsu video','Respect and listening']]},
+    {m:'Mar 2027', goal:'Family. Eid al-Fitr is expected on 9 or 10 March.', posts:[
+      ['3 Mar','Adults Jiu-Jitsu video','One technique, no music'],['8 Mar','People of Persevere','Women of Persevere'],
+      ['14 Mar','Persevere in Motion','Adults: takedowns after Eid'],['21 Mar','Moments at Persevere','Kids: Mother\'s Day'],['28 Mar','Digital design carousel','The belt system explained']]},
+    {m:'Apr 2027', goal:'Behind the mat', posts:[
+      ['4 Apr','Kids Jiu-Jitsu video','A day with a Tiny Tornado'],['11 Apr','Moments at Persevere','Adults: between rounds'],
+      ['18 Apr','Persevere in Motion','Kids: live rounds and escapes'],['21 Apr','People of Persevere','Families and siblings'],['28 Apr','Adults Jiu-Jitsu video','A coach\'s favorite submission']]},
+    {m:'May 2027', goal:'Look how far. Eid al-Adha is expected around 16 May.', posts:[
+      ['2 May','Persevere in Motion','Adults: No-Gi in slow motion'],['9 May','Adults Jiu-Jitsu video','Same move, every belt'],
+      ['12 May','People of Persevere','Parents who started after their kids'],['23 May','Moments at Persevere','Kids: high fives with the coaches'],['30 May','Kids Jiu-Jitsu video','December vs now']]},
   ],
-  extra: 'Added as they happen, on top of the plan: seminars, events and competitions, belt promotions and celebrations.',
+  extra: 'Added as they happen, on top of the plan: seminars, events and competitions, celebrations and promotions.',
 };
 /* ===== end of client data ===== */
 
@@ -187,19 +209,14 @@ $('chips').innerHTML = C.chips.map(c => `<span class="chip">${esc(c)}</span>`).j
 if (C.logo) $('logo').innerHTML = `<img src="${esc(C.logo)}" alt="${esc(C.name)} logo">`;
 else $('logo').firstElementChild.textContent = C.name[0];
 $('updated').textContent = 'Last updated ' + C.updated;
-$('sampleNote').hidden = !C.sample;
 
 const M = C.months, last = M[M.length-1], prev = M[M.length-2];
 const eng = r => r.likes + r.com + r.sh;
-$('resTitle').textContent = last ? last.m : 'Results start after the first month';
-const delta = (a, b) => { if (!b) return '<span class="flat">First month</span>'; const p = (a-b)/b*100; const c = p > 0.5 ? 'up' : p < -0.5 ? 'down' : 'flat'; return `<span class="${c}">${p>0?'+':''}${p.toFixed(0)}% vs ${esc(prev.m.split(' ')[0])}</span>`; };
-const K = [['Uploads','up'],['Views','views'],['Engagement',eng],['Followers gained','fol'],['Reach','reach'],['Ad spend','spend','QAR '],['Leads and messages','leads'],['Cost per lead',r=>r.leads?Math.round(r.spend/r.leads):0,'QAR ',true]];
-const val = (r, f) => typeof f === 'function' ? f(r) : r[f];
-if (last) $('kpis').innerHTML = K.map(([k,f,pre='',inv]) => {
-  const a = val(last,f), b = prev ? val(prev,f) : 0;
-  let d = delta(a,b); if (inv && prev) d = d.replace('class="up"','class="tmp"').replace('class="down"','class="up"').replace('class="tmp"','class="down"');
-  return `<div class="kpi"><div class="k">${k}</div><div class="v">${pre}${fmt(a)}</div><div class="d">${d}</div></div>`;
-}).join('');
+$('results30').innerHTML = C.insights.map(b => `<p class="sub">${b.t}</p><p class="per">${b.p}</p><div class="kpis"${b===C.insights[0]?' style="margin-bottom:36px"':''}>${b.k.map(([k,v,d]) =>
+  `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d up">${d||'&nbsp;'}</div></div>`).join('')}</div>`).join('')
+  + `<div class="charts">${C.bars.map(b => `<div class="card"><h3>${esc(b.t)}</h3><p class="s">${esc(b.p)}</p>${b.r.map(([k,v]) =>
+  `<div class="row"><span>${esc(k)}</span><span>${v.toFixed(1)}%</span><div class="b"><i style="width:${v}%"></i></div></div>`).join('')}</div>`).join('')}</div>`;
+$('months').hidden = $('navMonths').hidden = !M.length;
 
 // table
 const cols = [['Month',r=>r.m],['Uploads',r=>r.up],['Views',r=>fmt(r.views)],['Likes',r=>fmt(r.likes)],['Comments',r=>r.com],['Shares',r=>r.sh],['Followers',r=>'+'+r.fol],['Reach',r=>fmt(r.reach)],['Ad spend',r=>'QAR '+r.spend.toLocaleString('en-US')],['Leads',r=>r.leads],['Cost / lead',r=>r.leads?'QAR '+Math.round(r.spend/r.leads):'–']];
@@ -208,7 +225,7 @@ $('tbl').innerHTML = `<thead><tr>${cols.map(c=>`<th>${c[0].toUpperCase()}</th>`)
 // plan
 const nowKey = new Date().toLocaleString('en-US',{month:'short'}) + ' ' + new Date().getFullYear();
 $('planGrid').innerHTML = C.plan.map(p => `<article class="mo${p.m===nowKey?' now':''}"><div class="h"><h3>${esc(p.m)}</h3><span class="t${p.m===nowKey?' now-tag':''}">${p.m===nowKey?'This month · ':''}${p.posts.length} posts</span></div>
-  <ol>${p.posts.map((x,i)=>`<li><i>${i+1}</i><span>${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:''}</span></li>`).join('')}</ol>
+  <ol>${p.posts.map(x=>`<li><i>${esc(x[0])}</i><span>${esc(x[1])}<small>${esc(x[2])}</small></span></li>`).join('')}</ol>
   ${p.goal?`<p class="goal">${esc(p.goal)}</p>`:''}</article>`).join('');
 $('planExtra').textContent = C.extra;
 
