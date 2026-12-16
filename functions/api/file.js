@@ -1,11 +1,23 @@
 // GET /api/file?id=FILE_ID&w=1200   -> resized preview image (served through our domain, cached)
-// GET /api/file?id=FILE_ID&dl=1     -> original file as a download (client never sees Google Drive)
+// GET /api/file?id=FILE_ID&play=1   -> video stream for our own player (supports seeking)
+// GET /api/file?id=FILE_ID&dl=1     -> original file as a download (client never sees Google Drive); optional &name= sets the file name
 const ID = /^[A-Za-z0-9_-]{10,100}$/;
 
 export async function onRequestGet({ request, env }) {
   const p = new URL(request.url).searchParams;
   const id = p.get('id') || '';
   if (!ID.test(id)) return new Response('Bad id', { status: 400 });
+
+  if (p.get('play')) {
+    if (!env.GOOGLE_API_KEY) return new Response('Missing key', { status: 500 });
+    const range = request.headers.get('Range');
+    const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${env.GOOGLE_API_KEY}`, { headers: range ? { Range: range } : {} });
+    const type = r.headers.get('content-type') || '';
+    if (!r.ok || !type.startsWith('video/')) return new Response('Video unavailable', { status: 502 });
+    const h = new Headers({ 'Content-Type': type === 'video/quicktime' ? 'video/mp4' : type, 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600' });
+    for (const k of ['content-length', 'content-range']) if (r.headers.get(k)) h.set(k, r.headers.get(k));
+    return new Response(r.body, { status: r.status, headers: h });
+  }
 
   if (p.get('dl')) {
     if (!env.GOOGLE_API_KEY) return new Response('Missing key', { status: 500 });
@@ -15,7 +27,7 @@ export async function onRequestGet({ request, env }) {
     const { name, mimeType } = await meta.json();
     const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${key}`);
     if (!r.ok) return new Response('Download failed', { status: 502 });
-    const safe = String(name || 'file').replace(/[^\w.\- ]+/g, '_');
+    const safe = String(p.get('name') || name || 'file').slice(0, 120).replace(/[^\w.\- ]+/g, '_');
     return new Response(r.body, { headers: {
       'Content-Type': mimeType || 'application/octet-stream',
       'Content-Disposition': `attachment; filename="${safe}"`,
