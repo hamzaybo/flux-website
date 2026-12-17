@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Persevere | National Day digital design concepts</title>
 <meta property="og:title" content="Persevere: National Day digital design concepts">
-<meta property="og:description" content="Six design concepts from FLUX, ready to review.">
+<meta property="og:description" content="Nine design concepts from FLUX, ready to review.">
 <meta property="og:image" content="concept-1.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -91,7 +91,7 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 <section class="band" id="concepts"><div class="wrap">
   <p class="label">DELIVERY · 18 DECEMBER 2026</p>
   <h2>National Day digital design concepts</h2>
-  <p class="intro">Six concepts for Qatar National Day. Choose the one you like and we'll prepare it for posting.</p>
+  <p class="intro">Nine concepts for Qatar National Day. Choose the one you like and we'll prepare it for posting.</p>
   <div class="gal" id="gal"></div>
 </div></section>
 
@@ -112,7 +112,7 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 
 <script>
 {
-const D = ['The Belt','The Coaches','Flag Poster','Flag Logo','Standing As One','One Mat. One Family.'];
+const D = ['The Belt','The Coaches','Flag Poster','Flag Logo','Standing As One','One Mat. One Family.','The Wall','Eighteen','The Mat'];
 const I = {
   k90: [['Views','289,986'],['Viewers','30,468','+82% vs previous 90 days'],['Profile visits','5,347','+45% vs previous 90 days'],['Link taps','409','+29% vs previous 90 days']],
   k30: [['Views','103,654'],['Viewers','19,892','+114% vs previous 30 days'],['Interactions','1,510'],['Followers','2,062','+1.5% in 30 days']],
@@ -124,12 +124,12 @@ const I = {
   ]};
 const $ = id => document.getElementById(id);
 $('gal').innerHTML = D.map((n,i)=>`<figure class="c"><button data-i="${i}" aria-label="View ${n}"><img src="concept-${i+1}.jpg" alt="Concept ${i+1}: ${n}" loading="${i<3?'eager':'lazy'}" width="1080" height="1350"></button>
-  <figcaption><span><i>0${i+1}</i><b>${n}</b></span><a href="concept-${i+1}.jpg" download="Persevere National Day ${i+1} ${n.replace(/\./g,'')}.jpg">Download</a></figcaption></figure>`).join('');
+  <figcaption><span><i>${String(i+1).padStart(2,'0')}</i><b>${n}</b></span><a href="concept-${i+1}.jpg" download="Persevere National Day ${i+1} ${n.replace(/\./g,'')}.jpg">Download</a></figcaption></figure>`).join('');
 const kp = (t,p,a) => `<p class="sub">${t}</p><p class="per">${p}</p><div class="kpis">${a.map(([k,v,d])=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d||'&nbsp;'}</div></div>`).join('')}</div>`;
 $('ins').innerHTML = kp('Last 90 days','17 September to 15 December 2026',I.k90) + kp('Last 30 days','16 November to 15 December 2026',I.k30)
   + `<div class="cards">${I.bars.map(([t,s,r])=>`<div class="card"><h3>${t}</h3><p class="s">${s}</p>${r.map(([k,v])=>`<div class="row"><span>${k}</span><span>${v.toFixed(1)}%</span><div class="b"><i style="width:${v}%"></i></div></div>`).join('')}</div>`).join('')}</div>`;
 let cur = 0;
-const show = i => { cur = (i+D.length)%D.length; $('lbi').src = `concept-${cur+1}.jpg`; $('lbi').alt = D[cur]; $('lbt').textContent = `0${cur+1}  ${D[cur]}`;
+const show = i => { cur = (i+D.length)%D.length; $('lbi').src = `concept-${cur+1}.jpg`; $('lbi').alt = D[cur]; $('lbt').textContent = `${String(cur+1).padStart(2,'0')}  ${D[cur]}`;
   $('lbd').href = `concept-${cur+1}.jpg`; $('lbd').download = `Persevere National Day ${cur+1} ${D[cur].replace(/\./g,'')}.jpg`; };
 const open = i => { show(i); $('lb').classList.add('on'); document.body.style.overflow='hidden'; $('lbx').focus(); };
 const close = () => { $('lb').classList.remove('on'); document.body.style.overflow=''; };
