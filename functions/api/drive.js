@@ -41,7 +41,10 @@ export async function onRequestGet({ request, env }) {
     pageToken = d.nextPageToken;
   }
   if (own) {
-    const isOpen = f => own.open === 'all' || own.open.includes(f.name.replace(/\.[a-z0-9]{2,4}$/i, ''));
+    const base = f => f.name.replace(/\.[a-z0-9]{2,4}$/i, '');
+    const isOpen = f => own.open === 'all' || own.open.includes(base(f));
+    const pos = f => { const i = (own.order || []).indexOf(base(f)); return i < 0 ? 1e6 : i; };
+    files.sort((a, b) => pos(a) - pos(b));
     return json({ files: files.map((f, i) => {
       const title = `${f.type === 'image' ? 'Photo' : 'Video'} ${i + 1}`;
       return isOpen(f) ? { ...f, title } : { locked: true, title, type: f.type, w: f.w, h: f.h };
