@@ -42,6 +42,9 @@ details[open]>summary::after{content:"\2013"}
 .item{display:flex;flex-direction:column}
 .cover{all:unset;cursor:pointer;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;background:#171717}
 .wide .cover{aspect-ratio:16/9}.wide{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.cover.locked{cursor:default;display:grid;place-items:center;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.locked svg{width:36px;height:36px}
+.lk{margin:0;color:var(--mute);font-size:14px}
 .cover:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .cover:hover img{transform:scale(1.03)}
@@ -88,6 +91,8 @@ const C = {
   photo: '',            // e.g. 'photo.jpg' once uploaded next to this page
   // { title: 'January deliveries', date: '5 January 2027', folder: 'DRIVE_FOLDER_ID', titles: { 'file name without extension': 'Video 1' }, captions: {} },
   deliveries: [
+    // Locked videos are set in functions/api/_deliveries.js under this key
+    { title: 'December deliveries', date: '17 December 2026', key: 'hassan-dec-2026' },
   ],
 };
 
@@ -102,6 +107,7 @@ const nice = n => base(n).replace(/^\d+[\s._-]+(?=\D)/, '').replace(/_/g, ' ').t
 const icon = '<span class="play"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>';
 $('name').textContent = C.name;
 if (C.photo) $('who').innerHTML = `<img class="who" src="${esc(C.photo)}" alt="">`;
+const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
 const list = $('list');
 if (!C.deliveries.length) list.innerHTML = '<p class="state empty">Your first delivery will appear here.</p>';
 
@@ -134,8 +140,8 @@ const show = f => {
   $('dt').textContent = f.title;
   $('dd').href = dl(f);
   $('dm').innerHTML = v ? `<video controls autoplay playsinline poster="${src(f, 'w=1200')}" src="${src(f, 'play=1')}"></video>` : `<img src="${src(f, 'w=2000')}" alt="${esc(f.title)}">`;
-  // If our player can't play the file, fall back to the Drive preview
-  if (v) $('dm').firstChild.onerror = () => { if ($('dlg').open) $('dm').innerHTML = `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/preview" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe>`; };
+  // No Drive preview here: it would point to the folder that holds the locked videos
+  if (v) $('dm').firstChild.onerror = () => { if ($('dlg').open) $('dm').innerHTML = '<p>This video could not play here. Please use the Download button.</p>'; };
   $('dlg').showModal();
 };
 $('dlg').addEventListener('close', () => { const v = $('dm').querySelector('video'); if (v) { v.onerror = null; v.pause(); } $('dm').innerHTML = ''; });
@@ -150,21 +156,22 @@ C.deliveries.forEach((d, n) => {
     if (started) return; started = true;
     const st = el.querySelector('.state');
     try {
-      const r = await fetch(`/api/drive?folder=${encodeURIComponent(d.folder)}`);
+      const r = await fetch(d.key ? `/api/drive?d=${encodeURIComponent(d.key)}` : `/api/drive?folder=${encodeURIComponent(d.folder)}`);
       if (!r.ok) throw r.status;
       const F = (await r.json()).files || [];
-      F.forEach(f => { f.title = (d.titles || {})[base(f.name)] || nice(f.name); });
+      F.forEach(f => { if (!f.title) f.title = (d.titles || {})[base(f.name)] || nice(f.name); });
       if (!F.length) { st.textContent = 'Your files are being added. Please check back shortly.'; started = false; return; }
+      const open = F.filter(f => !f.locked);
       const cap = f => (d.captions || {})[base(f.name)];
       const g = document.createElement('div');
       g.className = 'grid' + (F.filter(f => f.w > f.h).length > F.length / 2 ? ' wide' : '');
-      g.innerHTML = F.map((f, i) => `<article class="item"><button class="cover" type="button" data-i="${i}" aria-label="Open ${esc(f.title)}"><img src="${src(f, 'w=700')}" alt="" loading="lazy" onerror="this.remove()">${f.type === 'video' ? icon : ''}</button><h3 dir="auto">${esc(f.title)}</h3><div class="acts"><a class="btn" href="${dl(f)}">Download</a>${cap(f) ? `<button class="btn ghost" type="button" data-c="${i}">Copy caption</button>` : ''}</div></article>`).join('');
+      g.innerHTML = F.map((f, i) => f.locked ? `<article class="item"><div class="cover locked">${lock}</div><h3 dir="auto">${esc(f.title)}</h3><p class="lk">Locked</p></article>` : `<article class="item"><button class="cover" type="button" data-i="${i}" aria-label="Open ${esc(f.title)}"><img src="${src(f, 'w=700')}" alt="" loading="lazy" onerror="this.remove()">${f.type === 'video' ? icon : ''}</button><h3 dir="auto">${esc(f.title)}</h3><div class="acts"><a class="btn" href="${dl(f)}">Download</a>${cap(f) ? `<button class="btn ghost" type="button" data-c="${i}">Copy caption</button>` : ''}</div></article>`).join('');
       g.onclick = async e => {
         const o = e.target.closest('[data-i]'), c = e.target.closest('[data-c]');
         if (o) show(F[+o.dataset.i]);
         if (c) { try { await navigator.clipboard.writeText(cap(F[+c.dataset.c])); c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy caption'; }, 1600); } catch { prompt('Copy this caption:', cap(F[+c.dataset.c])); } }
       };
-      st.replaceWith(...(F.length > 1 ? [allBar(F), g] : [g]));
+      st.replaceWith(...(open.length > 1 ? [allBar(open), g] : [g]));
     } catch { started = false; st.textContent = 'Your files could not load right now. Please refresh the page, or message us on WhatsApp.'; }
   };
   el.addEventListener('toggle', () => { if (el.open) load(); });

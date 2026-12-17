@@ -1,10 +1,19 @@
+import { DELIVERIES } from './_deliveries.js';
+
 // GET /api/drive?folder=FOLDER_ID
+// GET /api/drive?d=KEY   -> a delivery from _deliveries.js; locked videos come back without id or name
 // Lists the photos and videos in a Google Drive folder shared as "Anyone with the link".
 // Uses the GOOGLE_API_KEY secret (Cloudflare > flux-website > Settings > Variables and secrets).
 const ID = /^[A-Za-z0-9_-]{10,100}$/;
 
 export async function onRequestGet({ request, env }) {
-  const folder = new URL(request.url).searchParams.get('folder') || '';
+  const p = new URL(request.url).searchParams;
+  const key = p.get('d');
+  const own = key && Object.hasOwn(DELIVERIES, key) ? DELIVERIES[key] : null;
+  if (key && !own) return json({ error: 'Unknown delivery' }, 404);
+  const folder = own ? own.folder : p.get('folder') || '';
+  // A folder with locked videos can only be listed through its key
+  if (!own && Object.values(DELIVERIES).some(x => x.folder === folder)) return json({ error: 'Not available' }, 403);
   if (!ID.test(folder)) return json({ error: 'Bad folder id' }, 400);
   if (!env.GOOGLE_API_KEY) return json({ error: 'Missing GOOGLE_API_KEY' }, 500);
 
@@ -30,6 +39,13 @@ export async function onRequestGet({ request, env }) {
     }
     if (!d.nextPageToken) break;
     pageToken = d.nextPageToken;
+  }
+  if (own) {
+    const isOpen = f => own.open === 'all' || own.open.includes(f.name.replace(/\.[a-z0-9]{2,4}$/i, ''));
+    return json({ files: files.map((f, i) => {
+      const title = `${f.type === 'image' ? 'Photo' : 'Video'} ${i + 1}`;
+      return isOpen(f) ? { ...f, title } : { locked: true, title, type: f.type, w: f.w, h: f.h };
+    }) });
   }
   return json({ files }, 200, 'public, max-age=300');
 }
