@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Persevere | National Day digital design concepts</title>
+<meta property="og:title" content="Persevere: National Day digital design concepts">
+<meta property="og:description" content="Six design concepts from FLUX, ready to review.">
+<meta property="og:image" content="concept-1.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444;--up:#8fd19e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+.label{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mute);margin:0 0 10px}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 12px}
+.intro{color:var(--soft);margin:0 0 28px;max-width:60ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.bar{position:sticky;top:0;z-index:5;background:rgba(34,34,34,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.bar .fl{font-weight:900;font-size:24px;letter-spacing:-.04em;text-decoration:none}
+.bar nav{display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;font-weight:700}
+.bar nav a{text-decoration:none;color:var(--soft)}.bar nav a:hover{color:var(--ink)}
+.hero{background:var(--deep);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.logo{width:clamp(96px,14vw,150px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);overflow:hidden}
+.logo img{width:100%;height:100%;display:block}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:.95;font-weight:900;letter-spacing:-.03em;margin:4px 0 12px}
+.hero p{color:var(--soft);margin:0;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--soft)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}}
+.c{margin:0}
+.c button{all:unset;cursor:zoom-in;display:block;width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#1a1a1a;border:1px solid var(--line)}
+.c button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.c img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.c button:hover img{transform:scale(1.025)}
+.c figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 2px 0}
+.c b{font-size:17px;font-weight:800}.c i{font-style:normal;color:var(--mute);font-weight:700;font-size:13px;margin-right:8px}
+.c a{font-size:13px;font-weight:700;color:var(--soft);text-decoration:none;white-space:nowrap}.c a:hover{color:var(--ink)}
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.95);display:none;align-items:center;justify-content:center;z-index:9;padding:56px 12px 92px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
+.lb .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:12px;padding:18px}
+.lb .ctl button,.lb .ctl a{all:unset;cursor:pointer;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #5a5a5a;font-weight:800;font-size:14px;display:inline-flex;align-items:center}
+.lb .ctl a{background:var(--ink);color:#1c1c1c;border-color:var(--ink)}
+.lb .x{all:unset;cursor:pointer;position:absolute;top:14px;right:18px;font-size:30px;line-height:1;padding:6px}
+.lb .t{position:absolute;top:18px;left:20px;font-weight:800}
+.stats{background:var(--deep);border-top:1px solid var(--line)}
+.sub{font-size:19px;font-weight:800;margin:0 0 2px}.per{color:var(--mute);font-size:14px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.kpi .k{font-size:13px;color:var(--mute);font-weight:700}
+.kpi .v{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px;white-space:nowrap}
+.kpi .d{font-size:13px;font-weight:700;color:var(--up)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 2px;font-size:17px;font-weight:800}.card .s{color:var(--mute);font-size:13px;margin:0 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;font-weight:700;margin-top:12px}
+.row .b{grid-column:1/-1;height:6px;border-radius:3px;background:#3a3a3a;overflow:hidden}.row .b i{display:block;height:100%;background:var(--ink);border-radius:3px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
+.foot{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="fl" href="https://fluxmarketinghq.com">FLUX</a><nav><a href="#concepts">Concepts</a><a href="#analytics">Analytics</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="logo"><img src="logo.svg" alt="Persevere logo"></div>
+  <div>
+    <p class="label">CLIENT</p>
+    <h1>Persevere</h1>
+    <p>National Day digital design concepts, prepared by FLUX. Tap any design to view it full size.</p>
+    <div class="chips"><span class="chip">Jiu-jitsu</span><span class="chip">Instagram @perseverebjj</span><span class="chip">Learn Rise Repeat</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="concepts"><div class="wrap">
+  <p class="label">DELIVERY · 18 DECEMBER 2026</p>
+  <h2>National Day digital design concepts</h2>
+  <p class="intro">Six concepts for Qatar National Day. Choose the one you like and we'll prepare it for posting.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band stats" id="analytics"><div class="wrap">
+  <p class="label">ANALYTICS</p>
+  <h2>Your last three months on Instagram.</h2>
+  <p class="intro">From Instagram Insights, 17 September to 15 December 2026.</p>
+  <div id="ins"></div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar</span><span>Delivered 18 Dec 2026</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Design preview">
+  <span class="t" id="lbt"></span><button class="x" id="lbx" aria-label="Close">×</button>
+  <img id="lbi" alt="">
+  <div class="ctl"><button id="lbp" aria-label="Previous">‹ Prev</button><a id="lbd" download>Download</a><button id="lbn" aria-label="Next">Next ›</button></div>
+</div>
+
+<script>
+{
+const D = ['The Belt','The Coaches','Flag Poster','Flag Logo','Standing As One','One Mat. One Family.'];
+const I = {
+  k90: [['Views','289,986'],['Viewers','30,468','+82% vs previous 90 days'],['Profile visits','5,347','+45% vs previous 90 days'],['Link taps','409','+29% vs previous 90 days']],
+  k30: [['Views','103,654'],['Viewers','19,892','+114% vs previous 30 days'],['Interactions','1,510'],['Followers','2,062','+1.5% in 30 days']],
+  bars: [
+    ['Where your views come from','Share of views, last 90 days',[['Stories',67.9],['Reels',25.7],['Posts',6.4]]],
+    ['What people interact with','Share of interactions, last 30 days',[['Stories',51.5],['Reels',28.6],['Posts',19.8]]],
+    ['Who sees you','Share of views, last 30 days',[['People who don\'t follow you yet',54.4],['Followers',45.6]]],
+    ['Your followers by age','Largest age groups',[['35 to 44',35.4],['25 to 34',32.7],['18 to 24',15.9]]],
+  ]};
+const $ = id => document.getElementById(id);
+$('gal').innerHTML = D.map((n,i)=>`<figure class="c"><button data-i="${i}" aria-label="View ${n}"><img src="concept-${i+1}.jpg" alt="Concept ${i+1}: ${n}" loading="${i<3?'eager':'lazy'}" width="1080" height="1350"></button>
+  <figcaption><span><i>0${i+1}</i><b>${n}</b></span><a href="concept-${i+1}.jpg" download="Persevere National Day ${i+1} ${n.replace(/\./g,'')}.jpg">Download</a></figcaption></figure>`).join('');
+const kp = (t,p,a) => `<p class="sub">${t}</p><p class="per">${p}</p><div class="kpis">${a.map(([k,v,d])=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d||'&nbsp;'}</div></div>`).join('')}</div>`;
+$('ins').innerHTML = kp('Last 90 days','17 September to 15 December 2026',I.k90) + kp('Last 30 days','16 November to 15 December 2026',I.k30)
+  + `<div class="cards">${I.bars.map(([t,s,r])=>`<div class="card"><h3>${t}</h3><p class="s">${s}</p>${r.map(([k,v])=>`<div class="row"><span>${k}</span><span>${v.toFixed(1)}%</span><div class="b"><i style="width:${v}%"></i></div></div>`).join('')}</div>`).join('')}</div>`;
+let cur = 0;
+const show = i => { cur = (i+D.length)%D.length; $('lbi').src = `concept-${cur+1}.jpg`; $('lbi').alt = D[cur]; $('lbt').textContent = `0${cur+1}  ${D[cur]}`;
+  $('lbd').href = `concept-${cur+1}.jpg`; $('lbd').download = `Persevere National Day ${cur+1} ${D[cur].replace(/\./g,'')}.jpg`; };
+const open = i => { show(i); $('lb').classList.add('on'); document.body.style.overflow='hidden'; $('lbx').focus(); };
+const close = () => { $('lb').classList.remove('on'); document.body.style.overflow=''; };
+$('gal').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) open(+b.dataset.i); });
+$('lbx').onclick = close; $('lbp').onclick = () => show(cur-1); $('lbn').onclick = () => show(cur+1);
+$('lb').addEventListener('click', e => { if (e.target.id === 'lb') close(); });
+document.addEventListener('keydown', e => { if (!$('lb').classList.contains('on')) return; if (e.key==='Escape') close(); if (e.key==='ArrowLeft') show(cur-1); if (e.key==='ArrowRight') show(cur+1); });
+let sx = null; $('lb').addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+$('lb').addEventListener('touchend', e => { if (sx===null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx<0?1:-1)); sx = null; });
+}
+</script>
+</body>
+</html>
