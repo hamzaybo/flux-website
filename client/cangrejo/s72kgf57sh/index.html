@@ -151,20 +151,11 @@ const SETUP = { id: 'setup', title: 'Before you start', groups: [
   ] },
 ] };
 const BUTTONS = { title: 'The 3 buttons', note: 'When you see **"3 buttons"**, film the same shot 3 times:', rules: ['Tap **0.5** and film.', 'Tap **1** and film.', 'Tap **3** and film.'] };
-const TALK_SETUP = { title: 'Setup', items: [
-  ['ts1', 'Phone on a **tripod**, at eye level, standing up.'],
-  ['ts2', 'Tap **1**. Never 0.5 for talking.'],
-  ['ts3', 'The speaker faces the light or a window, never with their back to it.'],
-  ['ts4', 'Plug in a **mic**. Turn off the air conditioning and music.'],
-  ['ts5', 'The speaker looks into the **lens**, not at the screen.'],
-  ['ts6', 'Clap once, then start talking.'],
-  ['ts7', 'Say each script **3 times**.'],
-] };
 
 const PLANS = {
   maya: {
     hi: 'Hi Maya',
-    intro: 'You film the gym. 6 days, and 1 day is 1 thing to film. Tap the circle when a shot is done.',
+    intro: 'You film the gym and Samuel while he works. 5 days, and 1 day is 1 thing to film. Nobody talks to the camera. Tap the circle when a shot is done.',
     days: [
       { ...SETUP, groups: [...SETUP.groups, BUTTONS] },
       { id: 'd1', title: 'Day 1 — Outside', when: '**When:** in the morning. **Before:** open the shutter and turn the gym lights on.', folder: '01_Exterior', groups: [{ items: [
@@ -204,19 +195,19 @@ const PLANS = {
           ['m2s', 'Samuel tying his belt, close on the hands. Tap **3**.'],
         ] },
       ] },
-      { id: 'd3', title: 'Day 3 — Film Coach Samuel', when: '**When:** during Samuel\'s class. **Tell Samuel:** just teach and don\'t look at the camera.', folder: '06_Coach_Samuel', groups: [{ items: [
+      { id: 'd3', title: 'Day 3 — Film Coach Samuel', when: '**When:** across Samuel\'s classes this week: gi, no-gi, MMA, striking and self-defense. Film each shot in the class it fits. **Tell Samuel:** just teach and don\'t look at the camera.', folder: '06_Coach_Samuel', groups: [{ items: [
         ['m3a', 'Samuel walking in with his bag. Tap **0.5**.'],
-        ['m3b', 'Samuel tying his belt. Tap **3** on his hands.'],
-        ['m3c', 'Samuel explaining to the class. Tap **1**.'],
-        ['m3d', 'Samuel fixing a student\'s position. Tap **3**.'],
-        ['m3e', 'Samuel showing a move on a partner. Phone on the mat, tap **0.5**.'],
-        ['m3f', 'Samuel rolling or sparring. Tap **1**, then once more in **Slo-Mo**.'],
-        ['m3g', 'Samuel watching the class with a serious face. Tap **3** from far away.'],
-        ['m3h', 'Samuel laughing with students. Tap **3**.'],
-        ['m3i', 'Samuel giving a fist bump. Tap **1**.'],
-        ['m3j', 'Samuel standing still and looking at the camera, then a small nod. Tap **1**.'],
+        ['m3b', '**Gi class:** Samuel tying his belt. Tap **3** on his hands.'],
+        ['m3c', '**Gi class:** Samuel showing a move on a partner. Phone on the mat, tap **0.5**.'],
+        ['m3d', '**No-gi class:** Samuel rolling with a student. Tap **1**, then once more in **Slo-Mo**.'],
+        ['m3e', '**MMA class:** Samuel holding pads while a student hits. Tap **3**, then once more in **Slo-Mo**.'],
+        ['m3f', '**Striking class:** Samuel showing a punch or kick combo. Tap **1**.'],
+        ['m3g', '**Self-defense class:** Samuel showing how to escape a grab. Tap **1**.'],
+        ['m3h', 'Samuel fixing a student\'s position. Tap **3**.'],
+        ['m3i', 'Samuel watching the class with a serious face. Tap **3** from far away.'],
+        ['m3j', 'Samuel laughing or fist-bumping a student. Tap **3**.'],
       ] }] },
-      { id: 'd4', title: 'Day 4 — Students', when: '**When:** the busiest adult class of the week, while Samuel teaches. **Rule:** only film people who said yes.', folder: '08_Students_Adults', groups: [
+      { id: 'd4', title: 'Day 4 — Students', when: '**When:** the busiest adult class of the week (pick a gi, no-gi or MMA class). **Rule:** only film people who said yes.', folder: '08_Students_Adults', groups: [
         { title: 'Hard training', items: [
           ['m4a', 'Everyone warming up. Tap **0.5** from a corner.'],
           ['m4b', 'Pairs practicing. Walk slowly past them. Tap **1**.'],
@@ -240,7 +231,7 @@ const PLANS = {
           ['m4r', 'People leaving happy with their bags.'],
         ] },
       ] },
-      { id: 'd5', title: 'Day 5 — Kids', when: '**When:** a kids class, while Samuel teaches. **Rule:** only film kids whose parents said yes **in writing**. Only happy and proud moments.', folder: '09_Kids', groups: [{ items: [
+      { id: 'd5', title: 'Day 5 — Kids', when: '**When:** a kids class for ages 6 and up. **Rule:** only film kids whose parents said yes **in writing**. Only happy and proud moments.', folder: '09_Kids', groups: [{ items: [
         ['m5a', 'Kids running onto the mat. Phone low, tap **0.5**.'],
         ['m5b', 'Kids playing warm-up games. Tap **1**.'],
         ['m5c', 'The coach teaching while the kids watch. Tap **1**.'],
@@ -252,68 +243,39 @@ const PLANS = {
         ['m5i', 'The kids lining up and bowing at the end. Tap **0.5**.'],
         ['m5j', 'A kid running to a parent after class. Tap **1**.'],
       ] }] },
-      { id: 'd6', title: 'Day 6 — Talking day (with Samuel)', when: 'FLUX sends the words to say before this day. Do this day together with Samuel.', folder: '10_A-Roll', groups: [
-        TALK_SETUP,
-        { title: 'You film Samuel saying', items: [
-          ['m6a', 'Who I am'],
-          ['m6b', 'Your first class'],
-          ['m6c', 'Why self-defense matters'],
-        ] },
-        { title: 'Both of you, phone on the tripod', items: [
-          ['m6d', 'Come try a free class'],
-          ['m6e', 'You and Samuel talking or laughing together on the mat (no script, 8 seconds)'],
-        ] },
-      ] },
     ],
   },
   samuel: {
     hi: 'Hi Samuel',
-    intro: 'You film Maya, and you are the main voice of the videos. 2 days. Tap the circle when a shot is done.',
+    intro: 'You film Maya while she teaches. 2 days. She just works, you catch the moments. Nobody talks to the camera. Tap the circle when a shot is done.',
     days: [
       SETUP,
-      { id: 'd1', title: 'Day 1 — Film Coach Maya', when: '**When:** during Maya\'s class. **Tell Maya:** just teach and don\'t look at the camera.', folder: '07_Coach_Maya', groups: [{ items: [
-        ['s1a', 'Maya walking in or setting up. Tap **0.5**.'],
-        ['s1b', 'Maya getting ready: belt, hands or hair. Tap **3**.'],
-        ['s1c', 'Maya saying hi to students at the door. Tap **1**.'],
-        ['s1d', 'Maya teaching the class. Tap **1**.'],
-        ['s1e', 'Maya fixing a student\'s position. Tap **3**.'],
-        ['s1f', 'Maya training herself. Tap **1**, then once more in **Slo-Mo**.'],
-        ['s1g', 'Maya watching the class. Tap **3** from far away.'],
-        ['s1h', 'Maya laughing with students. Tap **3**.'],
-        ['s1i', 'Maya walking around the mat while students train. Walk slowly behind her, tap **0.5**.'],
-        ['s1j', 'Maya standing still and looking at the camera. Tap **1**.'],
+      { id: 'd1', title: 'Day 1 — Maya\'s kids class (ages 2–5)', when: '**When:** during Maya\'s kids jiu-jitsu class. **Rule:** only film kids whose parents said yes **in writing**. Only happy moments.', folder: '07_Coach_Maya', groups: [{ items: [
+        ['s1a', 'Maya welcoming the kids at the door. Tap **1**.'],
+        ['s1b', 'Kids running onto the mat. Phone low, tap **0.5**.'],
+        ['s1c', 'Maya playing a warm-up game with the kids. Tap **1**.'],
+        ['s1d', 'Maya kneeling, showing a move to a small kid. Tap **3**.'],
+        ['s1e', 'Maya helping a kid do the move. Tap **3**.'],
+        ['s1f', 'A kid laughing with Maya. Tap **3**.'],
+        ['s1g', 'High fives with Maya. Tap **0.5**.'],
+        ['s1h', 'Maya watching the kids play. Tap **3** from far away.'],
+        ['s1i', 'The kids lining up and bowing with Maya. Tap **0.5**.'],
+        ['s1j', 'A kid running to a parent after class. Tap **1**.'],
       ] }] },
-      { id: 'd2', title: 'Day 2 — Talking day (with Maya)', when: 'FLUX sends the words to say before this day. Do this day together with Maya. She sets up the tripod and mic.', folder: '10_A-Roll', groups: [
-        { title: 'When you talk (Maya films you)', items: [
-          ['s2a', 'Look into the **lens**, not at the screen.'],
-          ['s2b', 'Wait for the clap, then talk.'],
-          ['s2c', 'Say each script **3 times**.'],
-          ['s2d', 'Talk slowly and smile at the start and end.'],
-        ] },
-        { title: 'Your 3 scripts', items: [
-          ['s2e', 'Who I am'],
-          ['s2f', 'Your first class'],
-          ['s2g', 'Why self-defense matters'],
-        ] },
-        { title: 'You film Maya saying', note: 'Phone on the tripod, tap **1**, Maya facing the light.', items: [
-          ['s2h', 'Who I am'],
-          ['s2i', 'Why kids should train'],
-        ] },
-        { title: 'Both of you, phone on the tripod', items: [
-          ['s2j', 'Come try a free class'],
-        ] },
-      ] },
+      { id: 'd2', title: 'Day 2 — Maya\'s Pilates class', when: '**When:** during Maya\'s Pilates class. **Rule:** only film people who said yes.', folder: '07_Coach_Maya', groups: [{ items: [
+        ['s2a', 'Maya laying out the mats before class. Tap **0.5**.'],
+        ['s2b', 'The whole class moving together. Tap **0.5** from a corner.'],
+        ['s2c', 'Maya showing a move at the front. Tap **1**.'],
+        ['s2d', 'Maya fixing someone\'s position. Tap **3**.'],
+        ['s2e', 'Maya\'s hands guiding someone, filmed close. Tap **3**.'],
+        ['s2f', 'One slow, smooth move. Tap **1** in **Slo-Mo**.'],
+        ['s2g', 'Phone on the floor, looking across the mats. Tap **0.5**.'],
+        ['s2h', 'Maya smiling and talking with a client. Tap **3**.'],
+        ['s2i', 'The calm stretch at the end of class. Tap **1**.'],
+        ['s2j', 'People saying thank you and leaving happy. Tap **1**.'],
+      ] }] },
     ],
   },
-};
-
-/* ===== METRICS: update the latest numbers, and add one row per finished month ===== */
-const METRICS = {
-  asOf: '18 December 2026',
-  start: { followers: 292, posts: 25 },          // where we started, before FLUX
-  latest: { followers: 292, posts: 25, views: null, likes: null },   // null = not connected yet
-  // { m: 'January 2027', posts: 6, followers: 40, views: 12000, likes: 800, comments: 60, shares: 30, reach: 9000 }
-  months: [],
 };
 /* ===== end ===== */
 
