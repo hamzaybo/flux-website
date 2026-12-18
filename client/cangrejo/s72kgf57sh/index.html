@@ -277,6 +277,14 @@ const PLANS = {
     ],
   },
 };
+/* ===== METRICS: update the latest numbers, and add one row per finished month ===== */
+const METRICS = {
+  asOf: '18 December 2026',
+  start: { followers: 292, posts: 25 },          // where we started, before FLUX
+  latest: { followers: 292, posts: 25, views: null, likes: null },   // null = not connected yet
+  // { m: 'January 2027', posts: 6, followers: 40, views: 12000, likes: 800, comments: 60, shares: 30, reach: 9000 }
+  months: [],
+};
 /* ===== end ===== */
 
 const $ = id => document.getElementById(id);
