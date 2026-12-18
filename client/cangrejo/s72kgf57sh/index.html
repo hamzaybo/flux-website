@@ -67,6 +67,22 @@ ol li{padding:4px 0}
 .up span{flex:1 1 200px;color:var(--soft);font-size:15px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:700 14px/1 "Libre Franklin",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;border:0;background:var(--ink);color:#1c1c1c}
 .sync{color:var(--mute);font-size:13px;margin:0;min-height:20px}
+.mx{padding-top:48px;padding-bottom:64px}
+.mx .label{color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.mx h2{font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:900;letter-spacing:-.03em;margin:0 0 6px}
+.mx .sub{color:var(--soft);margin:0 0 22px;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{padding:18px;border-radius:14px;background:#262626;box-shadow:inset 0 0 0 1px var(--line)}
+.kpi span{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.kpi b{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi i{display:block;font-style:normal;color:var(--ok);font-size:13px;margin-top:4px;min-height:18px}
+.kpi.na b{color:var(--mute);font-size:20px}
+.tbl{overflow-x:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid #383838;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 footer{padding:22px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -87,6 +103,13 @@ footer{padding:22px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:
   <p class="sync" id="sync" role="status"></p>
 </section>
 <main class="wrap" id="plan"></main>
+<section class="wrap mx" id="metrics">
+  <p class="label">Your Instagram</p>
+  <h2>@cangrejommalaga</h2>
+  <p class="sub" id="mxSub"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="tbl" id="tbl"></div>
+</section>
 <footer>FLUX Marketing, Doha, Qatar. <a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></footer>
 <script>
 {
@@ -264,6 +287,15 @@ const PLANS = {
     ],
   },
 };
+
+/* ===== METRICS: update the latest numbers, and add one row per finished month ===== */
+const METRICS = {
+  asOf: '18 December 2026',
+  start: { followers: 292, posts: 25 },          // where we started, before FLUX
+  latest: { followers: 292, posts: 25, views: null, likes: null },   // null = not connected yet
+  // { m: 'January 2027', posts: 6, followers: 40, views: 12000, likes: 800, comments: 60, shares: 30, reach: 9000 }
+  months: [],
+};
 /* ===== end ===== */
 
 const $ = id => document.getElementById(id);
@@ -338,6 +370,19 @@ document.querySelector('.tabs').addEventListener('click', e => {
   if (!b || b.dataset.p === who) return;
   who = b.dataset.p; ls.set('cg-who', who); render();
 });
+
+const fmt = n => n == null ? '–' : Number(n).toLocaleString('en-US');
+(() => {
+  const L = METRICS.latest, S = METRICS.start;
+  $('mxSub').textContent = `Updated ${METRICS.asOf}. Your numbers grow here as the videos go out.`;
+  const gain = (a, b) => a != null && b != null && a > b ? `+${fmt(a - b)} since we started` : '';
+  const k = [['Followers', L.followers, gain(L.followers, S.followers)], ['Posts', L.posts, gain(L.posts, S.posts)], ['Views', L.views, ''], ['Likes', L.likes, '']];
+  $('kpis').innerHTML = k.map(([t, v, g]) => `<div class="kpi${v == null ? ' na' : ''}"><span>${t}</span><b>${v == null ? 'Coming soon' : fmt(v)}</b><i>${g}</i></div>`).join('');
+  if (METRICS.months.length) {
+    const c = [['Month', r => r.m], ['Posts', r => fmt(r.posts)], ['New followers', r => '+' + fmt(r.followers)], ['Views', r => fmt(r.views)], ['Likes', r => fmt(r.likes)], ['Comments', r => fmt(r.comments)], ['Shares', r => fmt(r.shares)], ['Reach', r => fmt(r.reach)]];
+    $('tbl').innerHTML = `<table><thead><tr>${c.map(x => `<th>${x[0]}</th>`).join('')}</tr></thead><tbody>${[...METRICS.months].reverse().map(r => `<tr>${c.map(x => `<td>${esc(x[1](r))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+})();
 
 render();
 (async () => {
