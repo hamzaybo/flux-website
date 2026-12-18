@@ -7,7 +7,7 @@ const PAGES = {
 };
 const ITEM = /^[a-z0-9-]{1,40}$/;
 
-const store = env => env.PROGRESS || env.LEADS || null;
+const store = env => env.PROGRESS || env.Progress || env.LEADS || null;
 
 export async function onRequestGet({ request, env }) {
   const k = new URL(request.url).searchParams.get('k') || '';
