@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cangrejo MMA | FLUX filming plan</title>
+<meta property="og:title" content="Your filming plan from FLUX">
+<meta property="og:description" content="What to film this month, step by step.">
+<meta property="og:image" content="https://fluxmarketinghq.com/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b2b2b;--deep:#1f1f1f;--ink:#edf0f2;--soft:#b9bcbf;--mute:#9a9da0;--line:#444;--ok:#7ad58f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--deep)}
+body{margin:0;background:radial-gradient(120% 60% at 80% 0%,#363636 0%,var(--bg) 40%,var(--deep) 100%);color:var(--ink);font:16px/1.55 "Libre Franklin",Helvetica,Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+b{font-weight:700;color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;width:100%;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,5vw,56px)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.top span{font-size:13px;color:var(--mute)}
+.hero{padding-top:clamp(20px,4vw,48px);padding-bottom:28px}
+.client{color:var(--mute);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(44px,9vw,84px);line-height:.96;font-weight:900;letter-spacing:-.04em;margin:0 0 16px}
+.lead{color:var(--soft);font-size:17px;margin:0;max-width:30em}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #4d4d4d;margin:0 0 28px}
+.tabs button{all:unset;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#1c1c1c}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.total{margin:0 0 8px;display:flex;justify-content:space-between;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:9px;background:#3a3a3a;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+#plan{flex:1;padding-bottom:64px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:22px 0}
+summary::-webkit-details-marker{display:none}
+summary h2{font-size:clamp(22px,3.6vw,30px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0;flex:1 1 0}
+summary .n{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+summary .n.all{color:var(--ok)}
+summary::after{content:"+";flex:none;font-size:26px;line-height:1;color:var(--soft);width:20px;text-align:center}
+details[open]>summary::after{content:"\2013"}
+.body{padding-bottom:26px}
+.when{color:var(--soft);margin:0 0 16px;font-size:15px}
+h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:22px 0 4px}
+.note{color:var(--soft);font-size:15px;margin:4px 0 6px}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid #383838;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row:last-child{border-bottom:0}
+.row p{margin:0;flex:1 1 0;color:var(--soft);font-size:16px;line-height:1.45;transition:opacity .25s}
+.row.done p{opacity:.42;text-decoration:line-through;text-decoration-color:#777}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #6a6a6a;display:grid;place-items:center;transition:background .2s,box-shadow .2s;cursor:pointer;border:0;padding:0;background:transparent}
+.dot svg{width:15px;height:15px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.row.done .dot{background:var(--ok);box-shadow:none}
+.row.done .dot svg{opacity:1;transform:none}
+ol{margin:6px 0 0;padding-left:22px;color:var(--soft)}
+ol li{padding:4px 0}
+.up{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;padding:16px 18px;border-radius:14px;background:#262626;box-shadow:inset 0 0 0 1px var(--line)}
+.up span{flex:1 1 200px;color:var(--soft);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:700 14px/1 "Libre Franklin",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;border:0;background:var(--ink);color:#1c1c1c}
+.sync{color:var(--mute);font-size:13px;margin:0;min-height:20px}
+footer{padding:22px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="https://fluxmarketinghq.com">FLUX</a><span>Private client page</span></header>
+<section class="wrap hero">
+  <p class="client">Cangrejo MMA · Month 1 filming plan</p>
+  <div class="tabs" role="tablist" aria-label="Choose your plan">
+    <button role="tab" id="t-maya" data-p="maya" aria-selected="false">Maya</button>
+    <button role="tab" id="t-samuel" data-p="samuel" aria-selected="false">Samuel</button>
+  </div>
+  <h1 id="hi"></h1>
+  <p class="lead" id="intro"></p>
+</section>
+<section class="wrap">
+  <p class="total"><span>Your progress</span><span id="count"></span></p>
+  <div class="bar"><i id="fill"></i></div>
+  <p class="sync" id="sync" role="status"></p>
+</section>
+<main class="wrap" id="plan"></main>
+<footer>FLUX Marketing, Doha, Qatar. <a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></footer>
+<script>
+{
+/* ===== PLAN DETAILS ===== */
+const KEY = 'cangrejo-s72kgf57sh';
+const DRIVE = 'https://drive.google.com/drive/folders/1yzI5gszue4DRXP4foYeF1XrqsD3cUEVV';
+
+const SETUP = { id: 'setup', title: 'Before you start', groups: [
+  { title: 'Set up your phone (only once)', items: [
+    ['s1', 'Open **Settings** → **Camera** → **Record Video** → tap **4K at 30 fps**.'],
+    ['s2', 'On the same screen, turn **HDR Video OFF**.'],
+    ['s3', 'Go back to **Camera** and turn **Grid ON**.'],
+  ] },
+  { title: '5 rules for every clip', rules: [
+    '**Hold the phone standing up**, not sideways.',
+    '**Clean the lens** with your shirt first.',
+    '**Count to 8** before you stop recording.',
+    '**Move slowly.** Very, very slowly.',
+    '**Lights on. No mess. No talking.**',
+  ] },
+] };
+const BUTTONS = { title: 'The 3 buttons', note: 'When you see **"3 buttons"**, film the same shot 3 times:', rules: ['Tap **0.5** and film.', 'Tap **1** and film.', 'Tap **3** and film.'] };
+const TALK_SETUP = { title: 'Setup', items: [
+  ['ts1', 'Phone on a **tripod**, at eye level, standing up.'],
+  ['ts2', 'Tap **1**. Never 0.5 for talking.'],
+  ['ts3', 'The speaker faces the light or a window, never with their back to it.'],
+  ['ts4', 'Plug in a **mic**. Turn off the air conditioning and music.'],
+  ['ts5', 'The speaker looks into the **lens**, not at the screen.'],
+  ['ts6', 'Clap once, then start talking.'],
+  ['ts7', 'Say each script **3 times**.'],
+] };
+
+const PLANS = {
+  maya: {
+    hi: 'Hi Maya',
+    intro: 'You film the gym. 6 days, and 1 day is 1 thing to film. Tap the circle when a shot is done.',
+    days: [
+      { ...SETUP, groups: [...SETUP.groups, BUTTONS] },
+      { id: 'd1', title: 'Day 1 — Outside', when: '**When:** in the morning. **Before:** open the shutter and turn the gym lights on.', folder: '01_Exterior', groups: [{ items: [
+        ['m1a', '**Front.** Stand across the street, with the door in the middle. 3 buttons.'],
+        ['m1b', '**Front, low.** Hold the phone near your knee. Walk slowly to the door. 3 buttons.'],
+        ['m1c', '**Front, side.** Put the phone flat on the wall and point it at the door. 3 buttons.'],
+        ['m1d', '**Back door.** Stand in front of it. 3 buttons.'],
+        ['m1e', '**Back door opens.** Film from inside while Samuel opens it and walks in. 3 buttons.'],
+        ['m1f', '**Walk in.** Hold the phone at your chest and walk from the street into the gym. 3 buttons.'],
+      ] }] },
+      { id: 'd2', title: 'Day 2 — Inside (empty gym)', when: '**When:** before class, with nobody inside. **Before:** all lights on, mats clean, bags hidden.', folder: '02_Reception, 03_Training_Space, 04_Bathrooms and 05_Equipment', groups: [
+        { title: 'Reception → 02_Reception', items: [
+          ['m2a', 'The whole reception, filmed from the door. 3 buttons.'],
+          ['m2b', 'Walk slowly from the door to the desk. Tap **0.5**.'],
+          ['m2c', 'The logo on the wall. 3 buttons.'],
+          ['m2d', 'Small things on the desk, filmed close. Tap **3**.'],
+        ] },
+        { title: 'Training room → 03_Training_Space', items: [
+          ['m2e', 'Stand in each corner of the room (4 corners). Tap **0.5**.'],
+          ['m2f', 'Put the phone on the mat and push it slowly forward. Tap **0.5**.'],
+          ['m2g', 'Hold the phone high above your head and look down. Tap **0.5**.'],
+          ['m2h', 'Walk slowly through the middle of the room. Tap **0.5**.'],
+          ['m2i', 'Room dark, then switch the lights on. Tap **1**.'],
+          ['m2j', 'Belts, medals and photos on the wall. Tap **3**.'],
+        ] },
+        { title: 'Bathrooms → 04_Bathrooms', note: 'Clean everything first. Don\'t show yourself in the mirror.', items: [
+          ['m2k', 'Film from the door. Tap **0.5**.'],
+          ['m2l', 'Sinks, filmed from the side. Tap **1**.'],
+          ['m2m', 'Showers or lockers. Tap **1**.'],
+          ['m2n', 'Towels and soap, close. Tap **3**.'],
+        ] },
+        { title: 'Gloves and gear → 05_Equipment', items: [
+          ['m2o', 'Gloves on the rack. 3 buttons.'],
+          ['m2p', 'Samuel\'s hand picking up gloves. Tap **3**.'],
+          ['m2q', 'Belts and gis, close. Tap **3**.'],
+          ['m2r', 'Gloves dropping on the mat. Phone on the floor, **Slo-Mo** mode.'],
+          ['m2s', 'Samuel tying his belt, close on the hands. Tap **3**.'],
+        ] },
+      ] },
+      { id: 'd3', title: 'Day 3 — Film Coach Samuel', when: '**When:** during Samuel\'s class. **Tell Samuel:** just teach and don\'t look at the camera.', folder: '06_Coach_Samuel', groups: [{ items: [
+        ['m3a', 'Samuel walking in with his bag. Tap **0.5**.'],
+        ['m3b', 'Samuel tying his belt. Tap **3** on his hands.'],
+        ['m3c', 'Samuel explaining to the class. Tap **1**.'],
+        ['m3d', 'Samuel fixing a student\'s position. Tap **3**.'],
+        ['m3e', 'Samuel showing a move on a partner. Phone on the mat, tap **0.5**.'],
+        ['m3f', 'Samuel rolling or sparring. Tap **1**, then once more in **Slo-Mo**.'],
+        ['m3g', 'Samuel watching the class with a serious face. Tap **3** from far away.'],
+        ['m3h', 'Samuel laughing with students. Tap **3**.'],
+        ['m3i', 'Samuel giving a fist bump. Tap **1**.'],
+        ['m3j', 'Samuel standing still and looking at the camera, then a small nod. Tap **1**.'],
+      ] }] },
+      { id: 'd4', title: 'Day 4 — Students', when: '**When:** the busiest adult class of the week, while Samuel teaches. **Rule:** only film people who said yes.', folder: '08_Students_Adults', groups: [
+        { title: 'Hard training', items: [
+          ['m4a', 'Everyone warming up. Tap **0.5** from a corner.'],
+          ['m4b', 'Pairs practicing. Walk slowly past them. Tap **1**.'],
+          ['m4c', 'One pair, close. Tap **3**.'],
+          ['m4d', 'Someone thrown or taken down. Phone on the floor, **Slo-Mo**.'],
+          ['m4e', 'Punches on pads. Tap **3**, then once more in **Slo-Mo**.'],
+          ['m4f', 'Hard sparring or rolling. Tap **1**.'],
+          ['m4g', 'Hands grabbing a gi. Tap **3**.'],
+          ['m4h', 'Sweaty, tired face after a round. Tap **3**.'],
+          ['m4i', 'Someone tapping out. Tap **1**.'],
+          ['m4j', 'Everyone lined up at the end. Tap **0.5**.'],
+        ] },
+        { title: 'Happy moments', items: [
+          ['m4k', 'Handshake or fist bump before a round.'],
+          ['m4l', 'Hug or high five after a round.'],
+          ['m4m', 'People laughing together.'],
+          ['m4n', 'Someone happy after getting a move right.'],
+          ['m4o', 'Water break, people talking.'],
+          ['m4p', 'People arriving and saying hi.'],
+          ['m4q', 'People putting on gloves or belts.'],
+          ['m4r', 'People leaving happy with their bags.'],
+        ] },
+      ] },
+      { id: 'd5', title: 'Day 5 — Kids', when: '**When:** a kids class, while Samuel teaches. **Rule:** only film kids whose parents said yes **in writing**. Only happy and proud moments.', folder: '09_Kids', groups: [{ items: [
+        ['m5a', 'Kids running onto the mat. Phone low, tap **0.5**.'],
+        ['m5b', 'Kids playing warm-up games. Tap **1**.'],
+        ['m5c', 'The coach teaching while the kids watch. Tap **1**.'],
+        ['m5d', 'The coach helping a small kid. Tap **3**.'],
+        ['m5e', 'Kids practicing in pairs. Tap **1**.'],
+        ['m5f', 'A kid getting a move right and smiling. Tap **3**.'],
+        ['m5g', 'High fives from the coach. Tap **0.5**.'],
+        ['m5h', 'A kid tying their own belt. Tap **3** on the hands.'],
+        ['m5i', 'The kids lining up and bowing at the end. Tap **0.5**.'],
+        ['m5j', 'A kid running to a parent after class. Tap **1**.'],
+      ] }] },
+      { id: 'd6', title: 'Day 6 — Talking day (with Samuel)', when: 'FLUX sends the words to say before this day. Do this day together with Samuel.', folder: '10_A-Roll', groups: [
+        TALK_SETUP,
+        { title: 'You film Samuel saying', items: [
+          ['m6a', 'Who I am'],
+          ['m6b', 'Your first class'],
+          ['m6c', 'Why self-defense matters'],
+        ] },
+        { title: 'Both of you, phone on the tripod', items: [
+          ['m6d', 'Come try a free class'],
+          ['m6e', 'You and Samuel talking or laughing together on the mat (no script, 8 seconds)'],
+        ] },
+      ] },
+    ],
+  },
+  samuel: {
+    hi: 'Hi Samuel',
+    intro: 'You film Maya, and you are the main voice of the videos. 2 days. Tap the circle when a shot is done.',
+    days: [
+      SETUP,
+      { id: 'd1', title: 'Day 1 — Film Coach Maya', when: '**When:** during Maya\'s class. **Tell Maya:** just teach and don\'t look at the camera.', folder: '07_Coach_Maya', groups: [{ items: [
+        ['s1a', 'Maya walking in or setting up. Tap **0.5**.'],
+        ['s1b', 'Maya getting ready: belt, hands or hair. Tap **3**.'],
+        ['s1c', 'Maya saying hi to students at the door. Tap **1**.'],
+        ['s1d', 'Maya teaching the class. Tap **1**.'],
+        ['s1e', 'Maya fixing a student\'s position. Tap **3**.'],
+        ['s1f', 'Maya training herself. Tap **1**, then once more in **Slo-Mo**.'],
+        ['s1g', 'Maya watching the class. Tap **3** from far away.'],
+        ['s1h', 'Maya laughing with students. Tap **3**.'],
+        ['s1i', 'Maya walking around the mat while students train. Walk slowly behind her, tap **0.5**.'],
+        ['s1j', 'Maya standing still and looking at the camera. Tap **1**.'],
+      ] }] },
+      { id: 'd2', title: 'Day 2 — Talking day (with Maya)', when: 'FLUX sends the words to say before this day. Do this day together with Maya. She sets up the tripod and mic.', folder: '10_A-Roll', groups: [
+        { title: 'When you talk (Maya films you)', items: [
+          ['s2a', 'Look into the **lens**, not at the screen.'],
+          ['s2b', 'Wait for the clap, then talk.'],
+          ['s2c', 'Say each script **3 times**.'],
+          ['s2d', 'Talk slowly and smile at the start and end.'],
+        ] },
+        { title: 'Your 3 scripts', items: [
+          ['s2e', 'Who I am'],
+          ['s2f', 'Your first class'],
+          ['s2g', 'Why self-defense matters'],
+        ] },
+        { title: 'You film Maya saying', note: 'Phone on the tripod, tap **1**, Maya facing the light.', items: [
+          ['s2h', 'Who I am'],
+          ['s2i', 'Why kids should train'],
+        ] },
+        { title: 'Both of you, phone on the tripod', items: [
+          ['s2j', 'Come try a free class'],
+        ] },
+      ] },
+    ],
+  },
+};
+/* ===== end ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ls = { get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let who = new URLSearchParams(location.search).get('who');
+if (!PLANS[who]) who = ls.get('cg-who') || 'maya';
+if (!PLANS[who]) who = 'maya';
+const done = { maya: ls.get('cg-done-maya') || {}, samuel: ls.get('cg-done-samuel') || {} };
+const openDays = {};
+
+const items = p => PLANS[p].days.flatMap(d => d.groups.flatMap(g => (g.items || []).map(i => (d.id === 'setup' ? 'x-' : '') + i[0])));
+
+const render = () => {
+  const P = PLANS[who];
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === who));
+  $('hi').textContent = P.hi;
+  $('intro').textContent = P.intro;
+  const D = done[who];
+  $('plan').innerHTML = P.days.map(d => {
+    const ids = d.groups.flatMap(g => (g.items || []).map(i => (d.id === 'setup' ? 'x-' : '') + i[0]));
+    const n = ids.filter(i => D[i]).length;
+    const body = d.groups.map(g => `${g.title ? `<h3>${md(g.title)}</h3>` : ''}${g.note ? `<p class="note">${md(g.note)}</p>` : ''}${g.rules ? `<ol>${g.rules.map(r => `<li>${md(r)}</li>`).join('')}</ol>` : ''}${g.items ? `<ul>${g.items.map(([id, t]) => { const k = (d.id === 'setup' ? 'x-' : '') + id; return `<li class="row${D[k] ? ' done' : ''}" data-id="${k}"><p>${md(t)}</p><button class="dot" type="button" role="checkbox" aria-checked="${!!D[k]}" aria-label="Done">${tick}</button></li>`; }).join('')}</ul>` : ''}`).join('');
+    const up = d.folder ? `<div class="up"><span>Done? Upload today's clips to <b>${esc(d.folder)}</b>.</span><a class="btn" href="${DRIVE}" target="_blank" rel="noopener">Open upload folder</a></div>` : '';
+    const isOpen = openDays[who + d.id] ?? (n < ids.length && !Object.keys(openDays).some(k => k.startsWith(who) && openDays[k]));
+    if (isOpen) openDays[who + d.id] = true;
+    return `<details data-d="${d.id}"${isOpen ? ' open' : ''}><summary><h2>${esc(d.title)}</h2><span class="n${n === ids.length ? ' all' : ''}">${n === ids.length ? 'Done ✓' : `${n} of ${ids.length}`}</span></summary><div class="body">${d.when ? `<p class="when">${md(d.when)}</p>` : ''}${body}${up}</div></details>`;
+  }).join('');
+  total();
+};
+
+const total = () => {
+  const ids = items(who), n = ids.filter(i => done[who][i]).length;
+  $('count').textContent = `${n} of ${ids.length} shots`;
+  $('fill').style.width = `${ids.length ? n / ids.length * 100 : 0}%`;
+};
+
+const timer = {};
+const save = p => {
+  ls.set('cg-done-' + p, done[p]);
+  clearTimeout(timer[p]);
+  timer[p] = setTimeout(async () => {
+    try {
+      const r = await fetch(`/api/progress?k=${KEY}&p=${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ done: done[p] }) });
+      const j = await r.json();
+      $('sync').textContent = j.saved ? 'Saved. FLUX can see your progress.' : '';
+    } catch { $('sync').textContent = 'Saved on this phone. It will sync when you are back online.'; }
+  }, 600);
+};
+
+$('plan').addEventListener('click', e => {
+  const row = e.target.closest('.row');
+  if (!row) return;
+  const id = row.dataset.id, on = !done[who][id];
+  if (on) done[who][id] = true; else delete done[who][id];
+  row.classList.toggle('done', on);
+  row.querySelector('.dot').setAttribute('aria-checked', on);
+  const det = row.closest('details'), d = PLANS[who].days.find(x => x.id === det.dataset.d);
+  const ids = d.groups.flatMap(g => (g.items || []).map(i => (d.id === 'setup' ? 'x-' : '') + i[0])), n = ids.filter(i => done[who][i]).length;
+  const s = det.querySelector('.n');
+  s.textContent = n === ids.length ? 'Done ✓' : `${n} of ${ids.length}`;
+  s.classList.toggle('all', n === ids.length);
+  total();
+  save(who);
+});
+$('plan').addEventListener('toggle', e => { if (e.target.tagName === 'DETAILS') openDays[who + e.target.dataset.d] = e.target.open; }, true);
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.dataset.p === who) return;
+  who = b.dataset.p; ls.set('cg-who', who); render();
+});
+
+render();
+(async () => {
+  try {
+    const r = await fetch(`/api/progress?k=${KEY}`);
+    const j = await r.json();
+    if (!j.storage) return;
+    for (const p of Object.keys(PLANS)) {
+      const s = j.people[p] || {}; delete s._at;
+      const local = done[p];
+      // Server is the shared copy; anything ticked on this phone but not yet sent is added on top
+      done[p] = { ...s, ...local };
+      if (Object.keys(local).some(k => !s[k])) save(p);
+      ls.set('cg-done-' + p, done[p]);
+    }
+    render();
+  } catch {}
+})();
+}
+</script>
+</body>
+</html>

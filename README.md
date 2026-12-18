@@ -6,6 +6,8 @@ The website for FLUX, live at https://fluxmarketinghq.com.
 - `index.html`: the whole site (design, text, package details).
 - `media/`: reel thumbnails (`work-01.jpg` to `work-12.jpg`) and `hamza.jpg`.
 - `functions/api/lead.js`: receives free-trial bookings (no prices).
+- `functions/api/progress.js`: saves filming-plan ticks (Cangrejo page). Needs a KV namespace bound as `PROGRESS` (or uses `LEADS`).
+- `client/cangrejo/s72kgf57sh/`: Cangrejo MMA filming plan with tick circles for Samuel and Maya. Edit `PLANS` in the page.
 - `_headers`, `robots.txt`, `sitemap.xml`, `favicon.ico` + icon PNGs (logo): site settings.
 
 ## Hosting
