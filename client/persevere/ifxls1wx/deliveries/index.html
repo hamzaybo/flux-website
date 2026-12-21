@@ -105,13 +105,13 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 <script src="/assets/fflate.js"></script>
 <script>
 {
-// To add a delivery: add one line to the right month (newest month first).
+// To add a delivery: add one line at the TOP of its month (newest month first, newest folder first).
 // drive: the Google Drive folder id (folder shared as "Anyone with the link"). Clients never see Drive.
 const MONTHS = [
   { m: 'December 2026', folders: [
-    { key: 'people-of-persevere', name: 'People of Persevere', drive: '156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7' },
-    { key: 'national-day', name: 'National Day concepts', local: Array.from({length: 9}, (_, i) => ({ url: `/delivery/0gtnb4g/concept-${i+1}.jpg`, name: `Concept ${i+1}.jpg`, type: 'image' })) },
     { key: 'persevere-moments', name: 'Persevere Moments', drive: '1xTRwqdMopUicr9-f8l2rnkJuXKHwinGI' },
+    { key: 'national-day', name: 'National Day concepts', local: Array.from({length: 9}, (_, i) => ({ url: `/delivery/0gtnb4g/concept-${i+1}.jpg`, name: `Concept ${i+1}.jpg`, type: 'image' })) },
+    { key: 'people-of-persevere', name: 'People of Persevere', drive: '156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7' },
   ]},
 ];
 const $ = id => document.getElementById(id);
@@ -119,7 +119,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#edf0f2"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c9cdd0"/></svg>';
 const dlI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
 const all = MONTHS.flatMap(mo => mo.folders.map(f => ({ ...f, month: mo.m })));
-const latest = MONTHS[0].folders[MONTHS[0].folders.length - 1];
+const latest = MONTHS[0].folders[0];
 const cache = {};
 
 $('deliveries').innerHTML = MONTHS.map(mo => `<section class="month"><p class="label">${mo.folders.length} ${mo.folders.length === 1 ? 'FOLDER' : 'FOLDERS'}</p><h2>${esc(mo.m)}</h2><div class="folders">${
