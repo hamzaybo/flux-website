@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Persevere | Deliveries</title>
+<meta property="og:title" content="Persevere: Deliveries from FLUX">
+<meta property="og:description" content="Every delivery from FLUX, in one place.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444;--up:#8fd19e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+.label{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mute);margin:0 0 10px}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 12px}
+.intro{color:var(--soft);margin:0 0 28px;max-width:60ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.bar{position:sticky;top:0;z-index:5;background:rgba(34,34,34,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.bar .fl{font-weight:900;font-size:24px;letter-spacing:-.04em;text-decoration:none}
+.bar nav{display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;font-weight:700}
+.bar nav a{text-decoration:none;color:var(--soft)}.bar nav a:hover{color:var(--ink)}
+.hero{background:var(--deep);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.logo{width:clamp(96px,14vw,150px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);overflow:hidden}
+.logo img{width:100%;height:100%;display:block}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:.95;font-weight:900;letter-spacing:-.03em;margin:4px 0 12px}
+.hero p{color:var(--soft);margin:0;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--soft)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.month{padding:clamp(36px,5vw,64px) 0 0}
+.month h2{font-size:clamp(28px,4vw,44px);margin:0 0 20px}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.f{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--deep);text-decoration:none;transition:transform .25s,border-color .25s,background .25s}
+.f:hover{transform:translateY(-3px);border-color:#6a6a6a;background:#262626}
+.f:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.f svg{width:46px;height:46px;flex:none}
+.f b{display:block;font-size:18px;font-weight:800;line-height:1.25}
+.f small{display:block;color:var(--mute);font-size:13px;font-weight:700;margin-top:3px}
+.f .go{margin-left:auto;color:var(--mute);font-size:20px;font-weight:800}
+.f .new{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.1em;background:var(--ink);color:#1c1c1c;border-radius:99px;padding:2px 8px;vertical-align:3px}
+.foot{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot a{text-decoration:none;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="fl" href="https://fluxmarketinghq.com">FLUX</a><nav><a href="../">Client page</a><a href="#deliveries" aria-current="page">Deliveries</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="logo"><img src="../logo.svg" alt="Persevere logo"></div>
+  <div>
+    <p class="label">CLIENT</p>
+    <h1>Persevere</h1>
+    <p>All your deliveries from FLUX in one place. Tap a folder to open it.</p>
+    <div class="chips"><span class="chip">Jiu-jitsu</span><span class="chip">Instagram @perseverebjj</span><span class="chip">Learn Rise Repeat</span></div>
+  </div>
+</div></section>
+
+<main class="wrap" id="deliveries"></main>
+
+<footer class="foot"><div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar</span><a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></div></footer>
+
+<script>
+{
+// To add a delivery: add one line to the right month (newest month first). The newest delivery gets "NEW" automatically.
+const MONTHS = [
+  { m: 'December 2026', folders: [
+    { name: 'People of Persevere', note: 'Photos', link: 'https://drive.google.com/drive/folders/156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7' },
+    { name: 'National Day concepts', note: '9 digital design concepts', link: '/delivery/0gtnb4g/' },
+    { name: 'Persevere Moments', note: 'Photos', link: 'https://drive.google.com/drive/folders/1xTRwqdMopUicr9-f8l2rnkJuXKHwinGI' },
+  ]},
+];
+const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#edf0f2"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c9cdd0"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const latest = MONTHS[0].folders[MONTHS[0].folders.length - 1];
+document.getElementById('deliveries').innerHTML = MONTHS.map(mo => `<section class="month"><p class="label">${mo.folders.length} ${mo.folders.length === 1 ? 'FOLDER' : 'FOLDERS'}</p><h2>${esc(mo.m)}</h2><div class="folders">${
+  mo.folders.map(f => `<a class="f" href="${esc(f.link)}" target="_blank" rel="noopener">${icon}<span><b>${esc(f.name)}${f === latest ? '<span class="new">NEW</span>' : ''}</b><small>${esc(f.note)}</small></span><span class="go" aria-hidden="true">›</span></a>`).join('')
+}</div></section>`).join('');
+}
+</script>
+</body>
+</html>
