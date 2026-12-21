@@ -126,7 +126,11 @@ body .lb{color:#fff}body .lb .btn{background:var(--brand);color:var(--ink)}body 
 {
 // To add a delivery: add one line at the TOP of its month (newest month first, newest folder first).
 // drive: the Google Drive folder id (folder shared as "Anyone with the link"). Clients never see Drive.
-const MONTHS = [];
+const MONTHS = [
+  { m: 'December 2026', folders: [
+    { key: 'chosen-photos-december', name: 'Chosen Photos December', drive: '1EOd-TNPYUhExOlAyCeYlvJeA2T2Ei3St' },
+  ]},
+];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#1d1c1a"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#f5c518"/></svg>';
