@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444;--up:#8fd19e;--down:#e59a8f}
 *{box-sizing:border-box;min-width:0}
@@ -42,28 +42,12 @@ a{color:inherit}
 .chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--soft)}
 @media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<style>
-/* Four Bites theme: colours, font and logo from fourbites.web.app. Layout stays the same as every FLUX client page. */
-:root{color-scheme:light;--bg:#f4f1e8;--deep:#fbf9f2;--ink:#1d1c1a;--soft:#4d4b45;--mute:#6b6860;--line:#dcd8c6;--up:#256b3a;--down:#a23a28;--brand:#f5c518}
-body{font-family:"Archivo",Arial,sans-serif}
-body .bar{background:rgba(244,241,232,.94)}
-body .hero h1::after{content:"";display:block;width:.9em;height:.13em;background:var(--brand);margin-top:.2em}
-body .hero h1{margin-bottom:18px}
-body .logo{background:#000;border-color:#000}
-body .chip{background:var(--bg);color:var(--ink)}body .chip:last-child{background:var(--brand);border-color:var(--brand)}
-body .co{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--mute);white-space:nowrap}
-body .co img{height:26px;width:auto;display:block}body .co a{color:var(--ink);font-weight:900;letter-spacing:-.02em;font-size:18px;text-decoration:none}
-@media(max-width:440px){body .bar nav{gap:12px;font-size:13px}body .co img{height:22px}body .co{gap:7px}body .co a{font-size:14px}}
-@media(max-width:380px){body .co span,body .co a{display:none}}
-body .row .b{background:#e4e0d0}body .row .b i{background:var(--brand)}
-body .mo.now{border-color:var(--ink);box-shadow:inset 0 5px 0 var(--brand)}
-</style>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <div class="co"><img src="wordmark.png" alt="Four Bites"><span aria-hidden="true">×</span><a href="https://fluxmarketinghq.com">FLUX</a></div>
+    <a href="https://fluxmarketinghq.com" aria-label="FLUX home"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Ctext x='0' y='25' font-family='Arial Black,Arial' font-weight='900' font-size='29' fill='%23edf0f2' letter-spacing='-1'%3EFLUX%3C/text%3E%3C/svg%3E" alt="FLUX"></a>
     <nav><a href="#results">Results</a><a class="mm" id="navMonths" href="#months" hidden>Month by month</a><a href="#plan">6-month plan</a><a href="deliveries/">Deliveries</a></nav>
   </div>
 </header>
@@ -74,7 +58,7 @@ body .mo.now{border-color:var(--ink);box-shadow:inset 0 5px 0 var(--brand)}
     <div>
       <p class="label">CLIENT</p>
       <h1 id="cName">Four Bites</h1>
-      <p id="cSub">Your brand, in one place: the plan ahead, your results and every delivery.</p>
+      <p id="cSub">Your private FLUX page: our plan for the next six months and your latest Instagram numbers.</p>
       <div class="chips" id="chips"></div>
     </div>
   </div>
@@ -158,7 +142,7 @@ tr:last-child td{border-bottom:0}
 </section>
 
 <footer class="foot">
-  <div class="wrap"><span>Made for Four Bites by FLUX Marketing · Doha, Qatar</span><span id="updated"></span></div>
+  <div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar</span><span id="updated"></span></div>
 </footer>
 
 <script>
@@ -166,7 +150,7 @@ tr:last-child td{border-bottom:0}
 /* ===== CLIENT DATA: update this block every month ===== */
 const C = {
   name: 'Four Bites',
-  sub: "Your brand, in one place: the plan ahead, your results and every delivery.",
+  sub: "Your private FLUX page: our plan for the next six months and your latest Instagram numbers.",
   logo: 'logo.png',               // file next to this page
   chips: ['High-protein bowls & shakes', 'Instagram @fourbites.qa', 'The 4PM Snack'],
   updated: '22 Dec 2026',
@@ -225,7 +209,7 @@ $('planGrid').innerHTML = C.plan.map(p => `<article class="mo${p.m===nowKey?' no
 $('planExtra').textContent = C.plan.length ? C.extra : 'Your six-month content plan is being prepared and will appear here.';
 
 // charts
-const ink='#1d1c1a', soft='#6b6860', line='#dcd8c6';
+const ink='#edf0f2', soft='#8a8d90', line='#444';
 function chart(svg, opts){
   const draw = () => {
     const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
@@ -237,7 +221,7 @@ function chart(svg, opts){
       const v = (opts.bar?bmax:lmax)*(1-g/3); s += `<text x="${pl-8}" y="${y+4}" fill="${soft}" font-size="11" text-anchor="end">${fmt(Math.round(v))}</text>`;
       if (opts.right && opts.bar){ s += `<text x="${W-pr+8}" y="${y+4}" fill="${soft}" font-size="11">${fmt(Math.round(lmax*(1-g/3)))}</text>`; } }
     M.forEach((r,i) => { s += `<text x="${x(i)}" y="${H-6}" fill="${soft}" font-size="11" text-anchor="middle">${esc(W<420?r.m.split(' ')[0]:r.m)}</text>`; });
-    if (opts.bar){ const bw = Math.min(46, iw/n*.55); M.forEach((r,i)=>{ const v=opts.bar(r), y=yb(v); s += `<rect x="${x(i)-bw/2}" y="${y}" width="${bw}" height="${pt+ih-y}" rx="3" fill="${opts.line?'#f5c518':ink}"/>`; if(!opts.line) s += `<text x="${x(i)}" y="${y-6}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
+    if (opts.bar){ const bw = Math.min(46, iw/n*.55); M.forEach((r,i)=>{ const v=opts.bar(r), y=yb(v); s += `<rect x="${x(i)-bw/2}" y="${y}" width="${bw}" height="${pt+ih-y}" rx="3" fill="${opts.line?'#5a5a5a':ink}"/>`; if(!opts.line) s += `<text x="${x(i)}" y="${y-6}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
     if (opts.line){ const pts = M.map((r,i)=>`${x(i)},${yl(opts.line(r))}`).join(' ');
       s += `<polyline points="${pts}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
       M.forEach((r,i)=>{ const v=opts.line(r); s += `<circle cx="${x(i)}" cy="${yl(v)}" r="4" fill="${ink}"/><text x="${x(i)}" y="${yl(v)-10}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }

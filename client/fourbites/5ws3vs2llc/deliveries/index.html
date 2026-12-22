@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444;--up:#8fd19e}
 *{box-sizing:border-box;min-width:0}
@@ -74,35 +74,16 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 .foot{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot a{text-decoration:none;color:var(--soft)}
 </style>
-<style>
-/* Four Bites theme: colours, font and logo from fourbites.web.app. Layout stays the same as every FLUX client page. */
-:root{color-scheme:light;--bg:#f4f1e8;--deep:#fbf9f2;--ink:#1d1c1a;--soft:#4d4b45;--mute:#6b6860;--line:#dcd8c6;--up:#256b3a;--down:#a23a28;--brand:#f5c518}
-body{font-family:"Archivo",Arial,sans-serif}
-body .bar{background:rgba(244,241,232,.94)}
-body .hero h1::after{content:"";display:block;width:.9em;height:.13em;background:var(--brand);margin-top:.2em}
-body .hero h1{margin-bottom:18px}
-body .logo{background:#000;border-color:#000}
-body .chip{background:var(--bg);color:var(--ink)}body .chip:last-child{background:var(--brand);border-color:var(--brand)}
-body .co{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--mute);white-space:nowrap}
-body .co img{height:26px;width:auto;display:block}body .co a{color:var(--ink);font-weight:900;letter-spacing:-.02em;font-size:18px;text-decoration:none}
-@media(max-width:440px){body .bar nav{gap:12px;font-size:13px}body .co img{height:22px}body .co{gap:7px}body .co a{font-size:14px}}
-@media(max-width:380px){body .co span,body .co a{display:none}}
-body .view{padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
-body .f:hover{background:#fff;border-color:var(--ink)}
-body .f .new{background:var(--brand);color:var(--ink)}
-body .btn{color:var(--bg)}body .it button{background:#e9e5d6}
-body .lb{color:#fff}body .lb .btn{background:var(--brand);color:var(--ink)}body .lb .btn.ghost{background:transparent;color:#fff;border-color:#8a877e}
-</style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><div class="co"><img src="../wordmark.png" alt="Four Bites"><span aria-hidden="true">×</span><a href="https://fluxmarketinghq.com">FLUX</a></div><nav><a href="../">Client page</a><a href="#deliveries" aria-current="page">Deliveries</a></nav></div></header>
+<header class="bar"><div class="wrap"><a class="fl" href="https://fluxmarketinghq.com">FLUX</a><nav><a href="../">Client page</a><a href="#deliveries" aria-current="page">Deliveries</a></nav></div></header>
 
 <section class="hero"><div class="wrap">
   <div class="logo"><img src="../logo.png" alt="Four Bites logo"></div>
   <div>
     <p class="label">CLIENT</p>
     <h1>Four Bites</h1>
-    <p>Your photos and videos, ready to post. Tap a folder to view and download.</p>
+    <p>All your deliveries from FLUX in one place. Tap a folder to view and download.</p>
     <div class="chips"><span class="chip">High-protein bowls &amp; shakes</span><span class="chip">Instagram @fourbites.qa</span><span class="chip">The 4PM Snack</span></div>
   </div>
 </div></section>
@@ -119,7 +100,7 @@ body .lb{color:#fff}body .lb .btn{background:var(--brand);color:var(--ink)}body 
   <div class="ctl"><button class="btn ghost" id="lp" type="button">‹ Prev</button><a class="btn" id="ld" href="#">Download</a><button class="btn ghost" id="ln" type="button">Next ›</button></div>
 </div>
 
-<footer class="foot"><div class="wrap"><span>Made for Four Bites by FLUX Marketing · Doha, Qatar</span><a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar</span><a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></div></footer>
 
 <script src="/assets/fflate.js"></script>
 <script>
@@ -133,7 +114,7 @@ const MONTHS = [
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#1d1c1a"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#f5c518"/></svg>';
+const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#edf0f2"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c9cdd0"/></svg>';
 const dlI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
 const all = MONTHS.flatMap(mo => mo.folders.map(f => ({ ...f, month: mo.m })));
 const latest = MONTHS[0]?.folders[0];
