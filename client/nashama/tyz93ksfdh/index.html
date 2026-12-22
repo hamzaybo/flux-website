@@ -173,19 +173,23 @@ const C = {
   // one row per finished month: uploads, views, likes, comments, shares, followers gained, reach, ad spend (QAR), leads/messages
   // The "Month by month" section stays hidden until the first row is added here.
   months: [],
-  // Public Instagram numbers read on 22 Dec 2026 (views per reel, 23 reels since 1 Nov). Add Insights (reach, profile visits, audience) when Hamza sends them.
+  // Instagram Insights screenshots from Hamza, 22 Dec 2026 (21 Nov to 20 Dec), plus the October and November recaps.
   insights: [
-    {t:'Your starting point', p:'Instagram on 22 December 2026', k:[
-      ['Followers','4,852',''],['Posts','346',''],['Reels since 1 November','23',''],['Views on those reels','231.9K','']]},
-    {t:'Last 30 days', p:'Reels posted 22 November to 22 December 2026', k:[
-      ['Reels posted','13',''],['Views','123.6K',''],['Average per reel','9.5K',''],['Best reel','33.8K','']]},
+    {t:'Your last 30 days', p:'21 November to 20 December 2026', k:[
+      ['Views','400.7K',''],['Viewers','35.6K','+15.4%'],['Interactions','13.6K',''],['Profile visits','4,210','-7.1%']]},
+    {t:'How people react to your reels', p:'21 November to 20 December 2026', k:[
+      ['Likes','7,215',''],['Comments','763',''],['Shares','708',''],['Saves','320','']]},
+    {t:'Your growth', p:'October to today', k:[
+      ['Views in October','336K',''],['Views in November','402K','+19% on October'],['November views from new people','52%','39% in October'],['Followers today','4,852','+128 in 30 days']]},
   ],
-  note: 'These are your public Instagram numbers. Reach, profile visits and audience will be added from Instagram Insights.',
+  note: 'From your Instagram Insights, read on 22 December 2026.',
   bars: [
-    {t:'Your best reels', p:'Views, since 1 November', r:[['Fight night, 7 Dec',100.0,'33.8K'],['Young champion, 14 Nov',93.5,'31.6K'],['Training, 9 Nov',49.7,'16.8K'],['Face-off, 2 Dec',49.4,'16.7K']]},
-    {t:'How your reels land', p:'23 reels since 1 November, by views', r:[['Over 10K',34.8,'8 reels'],['5K to 10K',30.4,'7 reels'],['Under 5K',34.8,'8 reels']]},
-    {t:'Views by month', p:'On reels posted that month', r:[['November (14 reels)',100.0,'129.6K'],['December so far (9 reels)',78.9,'102.3K']]},
-    {t:'Average views per reel', p:'By month', r:[['November',81.5,'9.3K'],['December so far',100.0,'11.4K']]},
+    {t:'Where your views come from', p:'Last 30 days', r:[['Reels',45.6],['Stories',45.4],['Posts and other',9.0]]},
+    {t:'Where interactions come from', p:'Last 30 days', r:[['Reels',73.2],['Stories',21.0],['Posts',5.8]]},
+    {t:'Who sees you', p:'Share of views, last 30 days', r:[['People who don\'t follow you yet',56.8],['Followers',43.2]]},
+    {t:'Your followers by age', p:'Largest groups', r:[['25 to 34',42.3],['35 to 44',26.1],['18 to 24',18.2],['45 to 54',7.3]]},
+    {t:'Your best content', p:'Views, last 30 days', r:[['Fight night, 7 Dec',100,'36K'],['Face-off, 2 Dec',66.7,'24K'],['In the cage, 6 Dec',38.9,'14K'],['Young champions, 3 Dec',36.1,'13K']]},
+    {t:'Where your viewers are', p:'Top cities, last 30 days', r:[['Doha',29.7],['Amman',3.3],['Al Rayyan',3.1],['Al Wakrah',2.8]]},
   ],
   // 6 months ahead. Each post: [date, what, focus]. While empty, the page says the plan is being prepared.
   plan: [
@@ -225,7 +229,7 @@ $('updated').textContent = 'Last updated ' + C.updated;
 const M = C.months, last = M[M.length-1], prev = M[M.length-2];
 const eng = r => r.likes + r.com + r.sh;
 $('results30').innerHTML = C.insights.map(b => `<p class="sub">${b.t}</p><p class="per">${b.p}</p><div class="kpis"${b===C.insights[0]?' style="margin-bottom:36px"':''}>${b.k.map(([k,v,d]) =>
-  `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d up">${d||'&nbsp;'}</div></div>`).join('')}</div>`).join('')
+  `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d ${d[0]==='-'?'down':'up'}">${d||'&nbsp;'}</div></div>`).join('')}</div>`).join('')
   + `<div class="charts">${C.bars.map(b => `<div class="card"><h3>${esc(b.t)}</h3><p class="s">${esc(b.p)}</p>${b.r.map(([k,v,l]) =>
   `<div class="row"><span>${esc(k)}</span><span>${l || v.toFixed(1)+'%'}</span><div class="b"><i style="width:${v}%"></i></div></div>`).join('')}</div>`).join('')}</div>`;
 if (C.note) $('results30').insertAdjacentHTML('beforeend', `<p class="note">${esc(C.note)}</p>`);
