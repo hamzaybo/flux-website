@@ -10,6 +10,11 @@ The website for FLUX, live at https://fluxmarketinghq.com.
 - `client/cangrejo/s72kgf57sh/`: Cangrejo MMA filming plan with tick circles for Samuel and Maya. Edit `PLANS` in the page.
 - `_headers`, `robots.txt`, `sitemap.xml`, `favicon.ico` + icon PNGs (logo): site settings.
 
+## Client links: two kinds
+- **Full client link** `/client/NAME/CODE/`: plan, metrics, every folder. Only for the client.
+- **Share link** `/d/CODE`: one delivery and nothing else, safe for group chats. Set in `functions/api/_shares.js`, drawn by `functions/d/[code].js`. Never add a menu, a plan pill or a `/client/` address to it.
+- Every new delivery needs both: the folder on the client page with `share: 'CODE'`, and a line in `_shares.js` with the same code.
+
 ## Hosting
 Cloudflare Pages, connected to this repository. Every change pushed to `main` goes live in about a minute.
 Build settings: no framework, no build command, output directory `/`.

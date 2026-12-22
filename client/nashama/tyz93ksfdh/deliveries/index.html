@@ -93,6 +93,7 @@ body .f .new{background:var(--brand);color:#fff}
 body .btn{color:var(--bg)}body .it button{background:#1f1b1c}
 body .lb{color:#fff}body .lb .btn{background:var(--brand);color:#fff}body .lb .btn.ghost{background:transparent;color:#fff;border-color:#8a877e}
 </style>
+<style>.vb{display:flex;flex-wrap:wrap;gap:10px}[hidden]{display:none!important}</style>
 </head>
 <body>
 <header class="bar"><div class="wrap"><div class="co"><img src="../logo.png" alt="Al Nashama"><span aria-hidden="true">×</span><a href="https://fluxmarketinghq.com">FLUX</a></div><nav><a href="../">Client page</a><a href="#deliveries" aria-current="page">Deliveries</a></nav></div></header>
@@ -110,7 +111,7 @@ body .lb{color:#fff}body .lb .btn{background:var(--brand);color:#fff}body .lb .b
 <main class="wrap" id="deliveries"></main>
 <main class="wrap view" id="view" hidden>
   <button class="back" id="back" type="button">‹ All deliveries</button>
-  <div class="vh"><div><p class="label" id="vm"></p><h2 id="vt"></h2><p id="vc"></p></div><button class="btn" id="all" type="button">Download all</button></div>
+  <div class="vh"><div><p class="label" id="vm"></p><h2 id="vt"></h2><p id="vc"></p></div><div class="vb"><button class="btn ghost" id="share" type="button" hidden>Copy share link</button><button class="btn" id="all" type="button">Download all</button></div></div>
   <div class="grid" id="grid"></div>
 </main>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preview">
@@ -126,8 +127,13 @@ body .lb{color:#fff}body .lb .btn{background:var(--brand);color:#fff}body .lb .b
 {
 // To add a delivery: add one line at the TOP of its month (newest month first, newest folder first).
 // drive: the Google Drive folder id (folder shared as "Anyone with the link"). Clients never see Drive.
+// share: the CODE of this delivery's single-page link, from functions/api/_shares.js. Every new folder needs one.
 const MONTHS = [];
 const $ = id => document.getElementById(id);
+
+// Share button: copies the link that shows only this delivery (see functions/api/_shares.js)
+const copyShare = async (code, b) => { const u = `${location.origin}/d/${code}`, t = b.textContent;
+  try { await navigator.clipboard.writeText(u); b.textContent = 'Link copied'; setTimeout(() => { b.textContent = t; }, 1800); } catch { prompt('Copy this link:', u); } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#7d161b"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c4242b"/></svg>';
 const dlI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
@@ -160,7 +166,7 @@ async function open(key) {
   if (!f) return home();
   cur = f; $('deliveries').hidden = true; $('view').hidden = false; window.scrollTo(0, 0);
   $('vm').textContent = f.month.toUpperCase(); $('vt').textContent = f.name; $('vc').textContent = 'Loading…';
-  $('grid').innerHTML = '<p class="state">Loading…</p>'; $('all').disabled = true; $('all').textContent = 'Download all';
+  $('grid').innerHTML = '<p class="state">Loading…</p>'; $('all').disabled = true; $('all').textContent = 'Download all'; $('share').hidden = !f.share; $('share').textContent = 'Copy share link';
   try { list = await files(f); } catch { $('grid').innerHTML = '<p class="state">This folder could not be loaded. Please try again shortly.</p>'; $('vc').textContent = ''; return; }
   if (cur !== f) return;
   $('vc').textContent = label(list, list.length); $('all').disabled = !list.length; $('all').textContent = `Download all (${list.length})`;
@@ -172,6 +178,7 @@ $('back').onclick = () => { history.pushState('', '', location.pathname); home()
 if (location.hash.length > 1) open(location.hash.slice(1));
 
 // Download all: one ZIP made in the browser from files served through this website.
+$('share').onclick = () => copyShare(cur.share, $('share'));
 $('all').onclick = async () => {
   if (!cur || !list.length) return;
   const b = $('all'), f = cur; b.disabled = true;

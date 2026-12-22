@@ -74,6 +74,7 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 .foot{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot a{text-decoration:none;color:var(--soft)}
 </style>
+<style>.wrap.view{padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}.vb{display:flex;flex-wrap:wrap;gap:10px}[hidden]{display:none!important}</style>
 </head>
 <body>
 <header class="bar"><div class="wrap"><a class="fl" href="https://fluxmarketinghq.com">FLUX</a><nav><a href="../">Client page</a><a href="#deliveries" aria-current="page">Deliveries</a></nav></div></header>
@@ -91,7 +92,7 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 <main class="wrap" id="deliveries"></main>
 <main class="wrap view" id="view" hidden>
   <button class="back" id="back" type="button">‹ All deliveries</button>
-  <div class="vh"><div><p class="label" id="vm"></p><h2 id="vt"></h2><p id="vc"></p></div><button class="btn" id="all" type="button">Download all</button></div>
+  <div class="vh"><div><p class="label" id="vm"></p><h2 id="vt"></h2><p id="vc"></p></div><div class="vb"><button class="btn ghost" id="share" type="button" hidden>Copy share link</button><button class="btn" id="all" type="button">Download all</button></div></div>
   <div class="grid" id="grid"></div>
 </main>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preview">
@@ -107,17 +108,22 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 {
 // To add a delivery: add one line at the TOP of its month (newest month first, newest folder first).
 // drive: the Google Drive folder id (folder shared as "Anyone with the link"). Clients never see Drive.
+// share: the CODE of this delivery's single-page link, from functions/api/_shares.js. Every new folder needs one.
 const MONTHS = [
   { m: 'December 2026', folders: [
-    { key: 'outside-the-gym', name: 'Outside the Gym', drive: '1efk2cqqGSvvx8yQGRRMgv-DEr1MJxBP3' },
-    { key: 'digital-carousels', name: 'Digital Carousels', drive: '1ixiBywd_OxSvgPZeh4wFMUpo_RCv_2z2' },
-    { key: 'pop-december', name: 'POP December', drive: '12GcNo3QjAbmIKnVCEnfAoQcbNubbXFjR' },
-    { key: 'persevere-moments', name: 'Persevere Moments', drive: '1xTRwqdMopUicr9-f8l2rnkJuXKHwinGI' },
-    { key: 'national-day', name: 'National Day concepts', local: Array.from({length: 9}, (_, i) => ({ url: `/delivery/0gtnb4g/concept-${i+1}.jpg`, name: `Concept ${i+1}.jpg`, type: 'image' })) },
-    { key: 'people-of-persevere', name: 'People of Persevere', drive: '156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7' },
+    { key: 'outside-the-gym', share: '5eqq8sru3r3t', name: 'Outside the Gym', drive: '1efk2cqqGSvvx8yQGRRMgv-DEr1MJxBP3' },
+    { key: 'digital-carousels', share: 'frxxs45tbhcv', name: 'Digital Carousels', drive: '1ixiBywd_OxSvgPZeh4wFMUpo_RCv_2z2' },
+    { key: 'pop-december', share: 'x9zchcna9hwx', name: 'POP December', drive: '12GcNo3QjAbmIKnVCEnfAoQcbNubbXFjR' },
+    { key: 'persevere-moments', share: 'pv4uwghj58t3', name: 'Persevere Moments', drive: '1xTRwqdMopUicr9-f8l2rnkJuXKHwinGI' },
+    { key: 'national-day', share: 'tgvykvay282y', name: 'National Day concepts', local: Array.from({length: 9}, (_, i) => ({ url: `/delivery/0gtnb4g/concept-${i+1}.jpg`, name: `Concept ${i+1}.jpg`, type: 'image' })) },
+    { key: 'people-of-persevere', share: '2zahdjff673q', name: 'People of Persevere', drive: '156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7' },
   ]},
 ];
 const $ = id => document.getElementById(id);
+
+// Share button: copies the link that shows only this delivery (see functions/api/_shares.js)
+const copyShare = async (code, b) => { const u = `${location.origin}/d/${code}`, t = b.textContent;
+  try { await navigator.clipboard.writeText(u); b.textContent = 'Link copied'; setTimeout(() => { b.textContent = t; }, 1800); } catch { prompt('Copy this link:', u); } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#edf0f2"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c9cdd0"/></svg>';
 const dlI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
@@ -150,7 +156,7 @@ async function open(key) {
   if (!f) return home();
   cur = f; $('deliveries').hidden = true; $('view').hidden = false; window.scrollTo(0, 0);
   $('vm').textContent = f.month.toUpperCase(); $('vt').textContent = f.name; $('vc').textContent = 'Loading…';
-  $('grid').innerHTML = '<p class="state">Loading…</p>'; $('all').disabled = true; $('all').textContent = 'Download all';
+  $('grid').innerHTML = '<p class="state">Loading…</p>'; $('all').disabled = true; $('all').textContent = 'Download all'; $('share').hidden = !f.share; $('share').textContent = 'Copy share link';
   try { list = await files(f); } catch { $('grid').innerHTML = '<p class="state">This folder could not be loaded. Please try again shortly.</p>'; $('vc').textContent = ''; return; }
   if (cur !== f) return;
   $('vc').textContent = label(list, list.length); $('all').disabled = !list.length; $('all').textContent = `Download all (${list.length})`;
@@ -162,6 +168,7 @@ $('back').onclick = () => { history.pushState('', '', location.pathname); home()
 if (location.hash.length > 1) open(location.hash.slice(1));
 
 // Download all: one ZIP made in the browser from files served through this website.
+$('share').onclick = () => copyShare(cur.share, $('share'));
 $('all').onclick = async () => {
   if (!cur || !list.length) return;
   const b = $('all'), f = cur; b.disabled = true;

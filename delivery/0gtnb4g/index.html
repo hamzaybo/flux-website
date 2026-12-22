@@ -76,7 +76,7 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a class="fl" href="https://fluxmarketinghq.com">FLUX</a><nav><a href="/client/persevere/ifxls1wx/deliveries/">All deliveries</a><a href="#concepts">Concepts</a><a href="#analytics">Analytics</a></nav></div></header>
+<header class="bar"><div class="wrap"><span class="fl">FLUX</span></div></header>
 
 <section class="hero"><div class="wrap">
   <div class="logo"><img src="logo.svg" alt="Persevere logo"></div>
@@ -95,12 +95,6 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
   <div class="gal" id="gal"></div>
 </div></section>
 
-<section class="band stats" id="analytics"><div class="wrap">
-  <p class="label">ANALYTICS</p>
-  <h2>Your last three months on Instagram.</h2>
-  <p class="intro">From Instagram Insights, 22 September to 20 December 2026.</p>
-  <div id="ins"></div>
-</div></section>
 
 <footer class="foot"><div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar</span><span>Delivered 18 Dec 2026</span></div></footer>
 
@@ -113,21 +107,9 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 <script>
 {
 const D = ['The Belt','The Coaches','Flag Poster','Flag Logo','Standing As One','One Mat. One Family.','The Wall','Eighteen','The Mat'];
-const I = {
-  k90: [['Views','291,240'],['Viewers','30,445','+76.5% vs previous 90 days'],['Profile visits','5,240','+37.6% vs previous 90 days'],['Link taps','410','+29.7% vs previous 90 days']],
-  k30: [['Views','102,585'],['Viewers','19,345','+94.6% vs previous 30 days'],['Interactions','1.4K'],['New followers','73','in 30 days']],
-  bars: [
-    ['Where your views come from','Share of views, last 90 days',[['Stories',68.6],['Reels',25.0],['Posts',6.3]]],
-    ['What people interact with','Share of interactions, last 30 days',[['Stories',51.5],['Reels',28.6],['Posts',19.8]]],
-    ['Who sees you','Share of views, last 30 days',[['People who don\'t follow you yet',54.4],['Followers',45.6]]],
-    ['Your followers by age','Largest age groups',[['35 to 44',35.4],['25 to 34',32.7],['18 to 24',15.9]]],
-  ]};
 const $ = id => document.getElementById(id);
 $('gal').innerHTML = D.map((n,i)=>`<figure class="c"><button data-i="${i}" aria-label="View ${n}"><img src="concept-${i+1}.jpg" alt="Concept ${i+1}: ${n}" loading="${i<3?'eager':'lazy'}" width="1080" height="1350"></button>
   <figcaption><span><i>${String(i+1).padStart(2,'0')}</i><b>${n}</b></span><a href="concept-${i+1}.jpg" download="Persevere National Day ${i+1} ${n.replace(/\./g,'')}.jpg">Download</a></figcaption></figure>`).join('');
-const kp = (t,p,a) => `<p class="sub">${t}</p><p class="per">${p}</p><div class="kpis">${a.map(([k,v,d])=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d||'&nbsp;'}</div></div>`).join('')}</div>`;
-$('ins').innerHTML = kp('Last 90 days','22 September to 20 December 2026',I.k90) + kp('Last 30 days','21 November to 20 December 2026',I.k30)
-  + `<div class="cards">${I.bars.map(([t,s,r])=>`<div class="card"><h3>${t}</h3><p class="s">${s}</p>${r.map(([k,v])=>`<div class="row"><span>${k}</span><span>${v.toFixed(1)}%</span><div class="b"><i style="width:${v}%"></i></div></div>`).join('')}</div>`).join('')}</div>`;
 let cur = 0;
 const show = i => { cur = (i+D.length)%D.length; $('lbi').src = `concept-${cur+1}.jpg`; $('lbi').alt = D[cur]; $('lbt').textContent = `${String(cur+1).padStart(2,'0')}  ${D[cur]}`;
   $('lbd').href = `concept-${cur+1}.jpg`; $('lbd').download = `Persevere National Day ${cur+1} ${D[cur].replace(/\./g,'')}.jpg`; };
