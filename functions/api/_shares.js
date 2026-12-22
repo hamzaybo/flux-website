@@ -4,17 +4,18 @@
 // CODE: 12 random letters and numbers. To switch a link off, delete its line here.
 // Never put a /client/... address in this file: visitors would see it. Logos are copies in /assets/logos/.
 // folder: Google Drive folder id | d: key in _deliveries.js (locked videos stay locked) | local: files on this site
+// ar: Arabic for this delivery's title (and the client's name, if it has one).
 // titles (optional): Drive file name without extension -> the name people see.
 export const SHARES = {
-  '5eqq8sru3r3t': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Outside the Gym', folder: '1efk2cqqGSvvx8yQGRRMgv-DEr1MJxBP3' },
-  'frxxs45tbhcv': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Digital Carousels', folder: '1ixiBywd_OxSvgPZeh4wFMUpo_RCv_2z2' },
-  'x9zchcna9hwx': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'POP December', folder: '12GcNo3QjAbmIKnVCEnfAoQcbNubbXFjR' },
-  'pv4uwghj58t3': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Persevere Moments', folder: '1xTRwqdMopUicr9-f8l2rnkJuXKHwinGI' },
-  'tgvykvay282y': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'National Day concepts', local: Array.from({ length: 9 }, (_, i) => ({ url: `/delivery/0gtnb4g/concept-${i + 1}.jpg`, name: `Concept ${i + 1}.jpg`, type: 'image' })) },
+  '5eqq8sru3r3t': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Outside the Gym', ar: {"Outside the Gym": "خارج النادي"}, folder: '1efk2cqqGSvvx8yQGRRMgv-DEr1MJxBP3' },
+  'frxxs45tbhcv': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Digital Carousels', ar: {"Digital Carousels": "تصاميم الكاروسيل"}, folder: '1ixiBywd_OxSvgPZeh4wFMUpo_RCv_2z2' },
+  'x9zchcna9hwx': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'POP December', ar: {"POP December": "POP ديسمبر"}, folder: '12GcNo3QjAbmIKnVCEnfAoQcbNubbXFjR' },
+  'pv4uwghj58t3': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Persevere Moments', ar: {"Persevere Moments": "لحظات Persevere"}, folder: '1xTRwqdMopUicr9-f8l2rnkJuXKHwinGI' },
+  'tgvykvay282y': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'National Day concepts', ar: {"National Day concepts": "تصاميم اليوم الوطني"}, local: Array.from({ length: 9 }, (_, i) => ({ url: `/delivery/0gtnb4g/concept-${i + 1}.jpg`, name: `Concept ${i + 1}.jpg`, type: 'image' })) },
   '2zahdjff673q': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'People of Persevere', folder: '156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7' },
-  '9vr7tdvhghyd': { client: 'Al Nashama', logo: '/assets/logos/nashama.png', month: 'December 2026', title: 'Chosen Photos December', folder: '1RYfq97mQy4zorxTSPQg-gnvC0Ffs-rUM' },
-  'x9e2hb6hka8b': { client: 'Four Bites', logo: '/assets/logos/fourbites.png', month: 'December 2026', title: 'Chosen Photos December', folder: '1EOd-TNPYUhExOlAyCeYlvJeA2T2Ei3St' },
-  'xyeyw7rwwer7': { client: 'Bilal Philips', month: 'December 2026', title: 'December deliveries', folder: '1lzrUoZkZSHDf5Zn2PN9MxR08ZI5XDQ_O',
+  '9vr7tdvhghyd': { client: 'Al Nashama', logo: '/assets/logos/nashama.png', month: 'December 2026', title: 'Chosen Photos December', ar: {"Al Nashama": "النشامى", "Chosen Photos December": "الصور المختارة لشهر ديسمبر"}, folder: '1RYfq97mQy4zorxTSPQg-gnvC0Ffs-rUM' },
+  'x9e2hb6hka8b': { client: 'Four Bites', logo: '/assets/logos/fourbites.png', month: 'December 2026', title: 'Chosen Photos December', ar: {"Chosen Photos December": "الصور المختارة لشهر ديسمبر"}, folder: '1EOd-TNPYUhExOlAyCeYlvJeA2T2Ei3St' },
+  'xyeyw7rwwer7': { client: 'Bilal Philips', month: 'December 2026', title: 'December deliveries', ar: {"Bilal Philips": "بلال فيليبس", "December deliveries": "تسليمات ديسمبر"}, folder: '1lzrUoZkZSHDf5Zn2PN9MxR08ZI5XDQ_O',
     titles: { 'BP 1 FINAL EXPORT_NEW': 'Video 1', 'BP 2 FINAL EXPORT_NEW': 'Video 2', 'BP3 revised': 'Video 3', 'BP4 SOFTER ENDING': 'Video 4', 'BP5 FINAL EXPORT': 'Video 5' } },
-  'feztnfy8tu23': { client: 'Hassan Kushkush', month: 'December 2026', title: 'December deliveries', d: 'hassan-dec-2026-v2' },
+  'feztnfy8tu23': { client: 'Hassan Kushkush', month: 'December 2026', title: 'December deliveries', ar: {"December deliveries": "تسليمات ديسمبر"}, d: 'hassan-dec-2026-v2' },
 };

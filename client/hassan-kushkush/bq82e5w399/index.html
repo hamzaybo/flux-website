@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/client/page.css">
+<script src="/assets/flux-lang.js"></script>
 </head>
 <body>
 <script>
@@ -30,6 +31,10 @@ window.CLIENT = {
     ]},
   ],
   // Deliveries only: no insights and no plan, so those sections stay hidden.
+  // Arabic for this client's own wording (general wording is in /assets/flux-lang.js). Every new folder name or plan line needs one.
+  ar: {
+    "December deliveries": "تسليمات ديسمبر",
+  },
 };
 </script>
 <script src="/assets/fflate.js"></script>

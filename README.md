@@ -17,6 +17,9 @@ Every client page is the same page: deliveries, results and plan together. The l
 - Never style one client differently. A change to the layout goes in `page.js` or `page.css`, so it reaches everyone.
 - Exception: Cangrejo has its own filming-plan page.
 
+## Arabic and English on client pages
+The button and all general Arabic wording are in `/assets/flux-lang.js`. A client's own wording (folder names, plan) is in `ar` in that client's `index.html`, and a share link's Arabic title is in `ar` in `functions/api/_shares.js`. Every new folder or plan line needs its Arabic in the same change. Add `?lang=ar` to a link to open it in Arabic.
+
 ## Client links: two kinds
 - **Full client link** `/client/NAME/CODE/`: plan, metrics, every folder. Only for the client.
 - **Share link** `/d/CODE`: one delivery and nothing else, safe for group chats. Set in `functions/api/_shares.js`, drawn by `functions/d/[code].js`. Never add a menu, a plan pill or a `/client/` address to it.

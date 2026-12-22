@@ -31,7 +31,7 @@ export async function onRequestGet({ params, request, env }) {
   const count = files.length ? `${files.length} ${kind}` : '';
   const origin = new URL(request.url).origin;
   const cover = open[0] ? `<meta property="og:image" content="${esc(origin + open[0].a)}">` : '';
-  const head = `<meta property="og:title" content="${esc(s.title)}"><meta property="og:description" content="${esc([s.client, count].filter(Boolean).join(' · '))}">${cover}`;
+  const head = `<meta property="og:title" content="${esc(s.title)}"><meta property="og:description" content="${esc([s.client, count].filter(Boolean).join(' · '))}">${cover}<script>window.FLUX_AR=${JSON.stringify(s.ar || {}).replace(/</g, '\\u003c')}</script>`;
   const body = `<header class="wrap top">
   ${s.logo ? `<img class="logo" src="${esc(s.logo)}" alt="">` : ''}
   <p class="who">${esc(s.client)}</p>
@@ -130,7 +130,7 @@ function page(status, title, body, head = '', theme = '') {
 <title>${esc(title)}</title>${head}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&display=swap" rel="stylesheet">
-<style>${CSS}</style></head><body>${body}</body></html>`, { status, headers: {
+<style>${CSS}</style><script src="/assets/flux-lang.js"></script></head><body>${body}</body></html>`, { status, headers: {
     'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow',
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'no-referrer' } });
 }
