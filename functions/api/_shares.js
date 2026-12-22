@@ -1,5 +1,5 @@
 // Share links: fluxmarketinghq.com/d/CODE shows ONE delivery and nothing else.
-// The page has no menu, no way back, no plan, no metrics and no other folders, so it is safe to post in a group chat.
+// The page has the FLUX logo and a WhatsApp contact, but no way to the client's page, no plan, no metrics and no other folders, so it is safe to post in a group chat.
 // Every new delivery needs two lines: the folder on the client's private page (with share: 'CODE'), and one line here with the same CODE.
 // CODE: 12 random letters and numbers. To switch a link off, delete its line here.
 // Never put a /client/... address in this file: visitors would see it. Logos are copies in /assets/logos/.

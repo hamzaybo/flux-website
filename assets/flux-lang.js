@@ -67,6 +67,7 @@ const W = {
   'Your starting point': 'نقطة البداية', 'Your account': 'حسابك', 'Example: last 30 days': 'مثال: آخر 30 يوم', 'Example numbers': 'أرقام للمثال فقط', 'Example numbers, to show how your monthly report will look': 'أرقام للمثال فقط، توضّح شكل تقريرك الشهري',
   'Followers and posts are real. Everything marked "Example" is a preview and will be replaced with your real Instagram numbers.': 'عدد المتابعين والبوستات حقيقي. وكل شي مكتوب عليه «مثال» للتوضيح، وبنستبدله بأرقامك الحقيقية من إنستغرام.',
   'Qatar': 'قطر', 'Saudi Arabia': 'السعودية', 'Brazil': 'البرازيل', 'United States': 'أمريكا', 'Other': 'أخرى', 'Doha': 'الدوحة', 'Amman': 'عمّان', 'Al Rayyan': 'الريان', 'Al Wakrah': 'الوكرة',
+  'Want content like this?': 'تبي محتوى مثل هذا؟', 'We plan, film and edit for premium businesses. Tell us about yours.': 'نخطط ونصوّر ونعدّل للأعمال الراقية. كلّمنا عن نشاطك.', 'Message us on WhatsApp': 'راسلنا على واتساب', 'See our work': 'شوف أعمالنا', 'Contact us': 'تواصل معنا',
   'Content creation': 'صناعة المحتوى', 'Jiu-jitsu': 'جوجيتسو', 'Kids & adults': 'صغار وكبار',
 };
 const D = {}; for (const k in W) D[k.toLowerCase()] = W[k];
@@ -118,4 +119,5 @@ const walk = r => { if (r.nodeType === 3) return node(r); if (r.nodeType !== 1 |
   for (const e of [r, ...r.querySelectorAll('[aria-label]')]) { const l = e.getAttribute('aria-label'), a = l && !e.dataset.keep && tr(l); if (a) e.setAttribute('aria-label', a); } };
 new MutationObserver(L => { for (const m of L) if (m.type === 'characterData') node(m.target); else m.addedNodes.forEach(walk); }).observe(root, { childList: true, subtree: true, characterData: true });
 if (document.body) walk(document.body);
+addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-ar-href]').forEach(a => { a.href = a.dataset.arHref; }));
 })();

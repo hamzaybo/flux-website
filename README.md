@@ -22,7 +22,7 @@ The button and all general Arabic wording are in `/assets/flux-lang.js`. A clien
 
 ## Client links: two kinds
 - **Full client link** `/client/NAME/CODE/`: plan, metrics, every folder. Only for the client.
-- **Share link** `/d/CODE`: one delivery and nothing else, safe for group chats. Set in `functions/api/_shares.js`, drawn by `functions/d/[code].js`. Never add a menu, a plan pill or a `/client/` address to it.
+- **Share link** `/d/CODE`: one delivery, plus the FLUX logo and a WhatsApp contact for new clients. Nothing about the client's private page, so it is safe for group chats. Set in `functions/api/_shares.js`, drawn by `functions/d/[code].js`. Never add a menu, a plan pill or a `/client/` address to it.
 - Every new delivery needs both: the folder on the client page with `share: 'CODE'`, and a line in `_shares.js` with the same code.
 
 ## Hosting

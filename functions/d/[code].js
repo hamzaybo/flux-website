@@ -1,5 +1,6 @@
 // GET /d/CODE -> a page with one delivery and nothing else. Links are set in functions/api/_shares.js.
 // Nothing here may reveal the client's private page: no menu, no plan, no metrics, no other folders, no /client/ address.
+// The only ways out are FLUX's own: the logo (main site) and WhatsApp, so visitors can become clients.
 import { SHARES } from '../api/_shares.js';
 import { DELIVERIES } from '../api/_deliveries.js';
 import { listFolder } from '../api/_list.js';
@@ -7,6 +8,8 @@ import { listFolder } from '../api/_list.js';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const base = n => n.replace(/\.[a-z0-9]{2,4}$/i, '');
 const ext = n => (n.match(/\.[a-z0-9]{2,4}$/i) || [''])[0].toLowerCase();
+
+const wa = text => `https://wa.me/97450740971?text=${encodeURIComponent(text)}`;
 
 export async function onRequestGet({ params, request, env }) {
   const code = String(params.code || '');
@@ -40,7 +43,11 @@ export async function onRequestGet({ params, request, env }) {
   ${open.length > 1 ? `<button class="btn" id="all" type="button">Download all (${open.length})</button><p class="say" id="say" role="status"></p>` : ''}
 </header>
 <main class="wrap"><div class="grid" id="grid"></div>${files.length ? '' : `<p class="mid">${failed ? 'These files could not load right now. Please refresh the page.' : 'The files are being added. Please check back shortly.'}</p>`}</main>
-<footer class="wrap">Made by FLUX Marketing</footer>
+<section class="cta"><div class="wrap">
+  <div><h2>Want content like this?</h2><p>We plan, film and edit for premium businesses. Tell us about yours.</p></div>
+  <div class="go"><a class="btn" href="${esc(wa(`Hi FLUX, I saw your work for ${s.client} and I'd like content like this for my business.`))}" data-ar-href="${esc(wa(`هلا FLUX، شفت شغلكم مع ${(s.ar || {})[s.client] || s.client} وأبي محتوى مثله لنشاطي.`))}" target="_blank" rel="noopener">Message us on WhatsApp</a><a class="btn ghost" href="https://fluxmarketinghq.com" target="_blank" rel="noopener">See our work</a></div>
+</div></section>
+<footer class="wrap">Made by FLUX Marketing · Doha, Qatar</footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preview" hidden>
   <div class="lh"><span id="lt"></span><button id="lx" type="button" aria-label="Close">×</button></div>
   <div class="lm" id="lm"></div>
@@ -103,6 +110,12 @@ const CSS = `:root{color-scheme:dark;--bg:#2b2b2b;--deep:#1f1f1f;--ink:#edf0f2;-
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Helvetica,Arial,sans-serif}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(31,31,31,.94);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.fl{font:900 25px/1 "Libre Franklin",Arial,sans-serif;letter-spacing:-.04em;color:var(--ink);text-decoration:none;padding:10px 0}
+.ct{margin-inline-start:auto;margin-inline-end:16px;padding:10px 0;color:var(--soft);font-weight:700;font-size:14px;text-decoration:none}.ct:hover{color:var(--ink)}
+.cta{margin-top:clamp(48px,7vw,88px);background:var(--deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(36px,5vw,60px)}
+.cta h2{margin:0 0 8px;font-size:clamp(26px,3.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}.cta p{margin:0;color:var(--soft)}.go{display:flex;flex-wrap:wrap;gap:10px}
 .top{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(28px,4vw,48px)}
 .logo{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin-bottom:20px}
 .who{margin:0 0 6px;font-weight:700;color:var(--soft)}
@@ -118,7 +131,7 @@ main{flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min
 .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}.play svg{width:24px;height:24px}
 .lock{display:grid;place-items:center;text-align:center;cursor:default;color:var(--soft);border:1px solid var(--line)}
 .mid{padding-top:24px;color:var(--soft)}main.mid{padding-top:18vh}main.mid h1{color:var(--ink);font-size:clamp(30px,5vw,52px)}
-footer{padding-top:40px;padding-bottom:28px;color:var(--soft);font-size:13px}
+footer.wrap{padding-top:24px;padding-bottom:28px;color:var(--soft);font-size:13px}
 .lb{position:fixed;inset:0;z-index:9;background:rgba(10,10,10,.97);color:#edf0f2;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .lh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 20px;font-weight:700}.lh button{all:unset;cursor:pointer;width:48px;height:48px;text-align:center;font-size:32px;line-height:48px}.lh button:focus-visible{outline:2px solid #fff}
 .lm{display:grid;place-items:center;min-height:0;padding:0 12px}.lm img,.lm video{max-width:100%;max-height:100%;min-height:0;border-radius:10px}
@@ -130,7 +143,7 @@ function page(status, title, body, head = '', theme = '') {
 <title>${esc(title)}</title>${head}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&display=swap" rel="stylesheet">
-<style>${CSS}</style><script src="/assets/flux-lang.js"></script></head><body>${body}</body></html>`, { status, headers: {
+<style>${CSS}</style><script src="/assets/flux-lang.js"></script></head><body><div class="bar"><div class="wrap"><a class="fl" href="https://fluxmarketinghq.com" target="_blank" rel="noopener" aria-label="FLUX home">FLUX</a><a class="ct" href="${esc(wa('Hi FLUX, I saw your work and I would like to know more.'))}" data-ar-href="${esc(wa('هلا FLUX، شفت شغلكم وأبي أعرف أكثر.'))}" target="_blank" rel="noopener">Contact us</a></div></div>${body}</body></html>`, { status, headers: {
     'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow',
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'no-referrer' } });
 }
