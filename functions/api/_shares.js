@@ -12,6 +12,7 @@ export const SHARES = {
   'pv4uwghj58t3': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Persevere Moments', folder: '1xTRwqdMopUicr9-f8l2rnkJuXKHwinGI' },
   'tgvykvay282y': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'National Day concepts', local: Array.from({ length: 9 }, (_, i) => ({ url: `/delivery/0gtnb4g/concept-${i + 1}.jpg`, name: `Concept ${i + 1}.jpg`, type: 'image' })) },
   '2zahdjff673q': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'People of Persevere', folder: '156zYkIIEIBE3z0XZjXtw484ztIJuOeJ7' },
+  '9vr7tdvhghyd': { client: 'Al Nashama', logo: '/assets/logos/nashama.png', theme: 'red', month: 'December 2026', title: 'Chosen Photos December', folder: '1RYfq97mQy4zorxTSPQg-gnvC0Ffs-rUM' },
   'x9e2hb6hka8b': { client: 'Four Bites', logo: '/assets/logos/fourbites.png', month: 'December 2026', title: 'Chosen Photos December', folder: '1EOd-TNPYUhExOlAyCeYlvJeA2T2Ei3St' },
   'xyeyw7rwwer7': { client: 'Bilal Philips', month: 'December 2026', title: 'December deliveries', folder: '1lzrUoZkZSHDf5Zn2PN9MxR08ZI5XDQ_O',
     titles: { 'BP 1 FINAL EXPORT_NEW': 'Video 1', 'BP 2 FINAL EXPORT_NEW': 'Video 2', 'BP3 revised': 'Video 3', 'BP4 SOFTER ENDING': 'Video 4', 'BP5 FINAL EXPORT': 'Video 5' } },
