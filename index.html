@@ -522,6 +522,8 @@ html[lang=ar] .hero .reels{justify-self:start}
   // Videos to hide from the work row (index in WORK). Empty = show all. The padel videos (work-06, work-10) are shown again.
   const HIDDEN = [];
   const REST = WORK.filter((_, i) => !HERO.includes(i) && !HIDDEN.includes(i));
+  // The Red Bull video (work-05) always opens first in the row
+  const FIRST = WORK[4]; if (REST.includes(FIRST)) { REST.splice(REST.indexOf(FIRST), 1); REST.unshift(FIRST); }
   // Three copies side by side, so the row can loop forever in both directions
   document.getElementById('grid').innerHTML = [0,1,2].map(() => REST.map(tile).join('')).join('');
 
