@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444;--up:#8fd19e}
 *{box-sizing:border-box;min-width:0}
@@ -74,36 +74,17 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spac
 .foot{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot a{text-decoration:none;color:var(--soft)}
 </style>
-<style>
-/* Al Nashama theme: black and red from their logo. Layout stays the same as every FLUX client page. */
-:root{color-scheme:dark;--bg:#151314;--deep:#0c0b0c;--ink:#f6f3f2;--soft:#c6bfbe;--mute:#9a9291;--line:#373132;--up:#8fd19e;--down:#e59a8f;--brand:#c4242b}
-body{font-family:"Archivo",Arial,sans-serif}
-body .bar{background:rgba(12,11,12,.94)}
-body .hero h1::after{content:"";display:block;width:.9em;height:.13em;background:var(--brand);margin-top:.2em}
-body .hero h1{margin-bottom:18px}
-body .logo{background:#000;border-color:#000}
-body .chip{background:var(--bg);color:var(--ink)}body .chip:last-child{background:var(--brand);border-color:var(--brand);color:#fff}
-body .co{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--mute);white-space:nowrap}
-body .co img{height:34px;width:auto;display:block}body .co a{color:var(--ink);font-weight:900;letter-spacing:-.02em;font-size:18px;text-decoration:none}
-@media(max-width:440px){body .bar nav{gap:12px;font-size:13px}body .co img{height:28px}body .co{gap:7px}body .co a{font-size:14px}}
-@media(max-width:380px){body .co span,body .co a{display:none}}
-body .view{padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
-body .f:hover{background:#1f1b1c;border-color:var(--ink)}
-body .f .new{background:var(--brand);color:#fff}
-body .btn{color:var(--bg)}body .it button{background:#1f1b1c}
-body .lb{color:#fff}body .lb .btn{background:var(--brand);color:#fff}body .lb .btn.ghost{background:transparent;color:#fff;border-color:#8a877e}
-</style>
-<style>.vb{display:flex;flex-wrap:wrap;gap:10px}[hidden]{display:none!important}</style>
+<style>.wrap.view{padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}.vb{display:flex;flex-wrap:wrap;gap:10px}[hidden]{display:none!important}</style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><div class="co"><img src="../logo.png" alt="Al Nashama"><span aria-hidden="true">×</span><a href="https://fluxmarketinghq.com">FLUX</a></div><nav><a href="../">Client page</a><a href="#deliveries" aria-current="page">Deliveries</a></nav></div></header>
+<header class="bar"><div class="wrap"><a class="fl" href="https://fluxmarketinghq.com">FLUX</a><nav><a href="../">Client page</a><a href="#deliveries" aria-current="page">Deliveries</a></nav></div></header>
 
 <section class="hero"><div class="wrap">
   <div class="logo"><img src="../logo.png" alt="Al Nashama logo"></div>
   <div>
     <p class="label">CLIENT</p>
     <h1>Al Nashama</h1>
-    <p>Your photos and videos, ready to post. Tap a folder to view and download.</p>
+    <p>All your deliveries from FLUX in one place. Tap a folder to view and download.</p>
     <div class="chips"><span class="chip">MMA, jiu-jitsu, Muay Thai, boxing &amp; wrestling</span><span class="chip">Instagram @mma_alnashama</span><span class="chip">Kids &amp; adults</span></div>
   </div>
 </div></section>
@@ -120,7 +101,7 @@ body .lb{color:#fff}body .lb .btn{background:var(--brand);color:#fff}body .lb .b
   <div class="ctl"><button class="btn ghost" id="lp" type="button">‹ Prev</button><a class="btn" id="ld" href="#">Download</a><button class="btn ghost" id="ln" type="button">Next ›</button></div>
 </div>
 
-<footer class="foot"><div class="wrap"><span>Made for Al Nashama by FLUX Marketing · Doha, Qatar</span><a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar</span><a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></div></footer>
 
 <script src="/assets/fflate.js"></script>
 <script>
@@ -139,15 +120,15 @@ const $ = id => document.getElementById(id);
 const copyShare = async (code, b) => { const u = `${location.origin}/d/${code}`, t = b.textContent;
   try { await navigator.clipboard.writeText(u); b.textContent = 'Link copied'; setTimeout(() => { b.textContent = t; }, 1800); } catch { prompt('Copy this link:', u); } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#7d161b"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c4242b"/></svg>';
+const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#edf0f2"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c9cdd0"/></svg>';
 const dlI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
 const all = MONTHS.flatMap(mo => mo.folders.map(f => ({ ...f, month: mo.m })));
-const latest = MONTHS[0]?.folders[0];
+const latest = MONTHS[0].folders[0];
 const cache = {};
 
 $('deliveries').innerHTML = MONTHS.map(mo => `<section class="month"><p class="label">${mo.folders.length} ${mo.folders.length === 1 ? 'FOLDER' : 'FOLDERS'}</p><h2>${esc(mo.m)}</h2><div class="folders">${
   mo.folders.map(f => `<a class="f" href="#${f.key}">${icon}<span><b>${esc(f.name)}${f === latest ? '<span class="new">NEW</span>' : ''}</b><small id="n-${f.key}">Open folder</small></span><span class="go" aria-hidden="true">›</span></a>`).join('')
-}</div></section>`).join('') || '<section class="month"><h2>Deliveries</h2><p class="state">Your first delivery will appear here.</p></section>';
+}</div></section>`).join('');
 
 async function files(f) {
   if (cache[f.key]) return cache[f.key];

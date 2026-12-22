@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444;--up:#8fd19e;--down:#e59a8f}
 *{box-sizing:border-box;min-width:0}
@@ -42,28 +42,12 @@ a{color:inherit}
 .chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--soft)}
 @media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<style>
-/* Al Nashama theme: black and red from their logo. Layout stays the same as every FLUX client page. */
-:root{color-scheme:dark;--bg:#151314;--deep:#0c0b0c;--ink:#f6f3f2;--soft:#c6bfbe;--mute:#9a9291;--line:#373132;--up:#8fd19e;--down:#e59a8f;--brand:#c4242b}
-body{font-family:"Archivo",Arial,sans-serif}
-body .bar{background:rgba(12,11,12,.94)}
-body .hero h1::after{content:"";display:block;width:.9em;height:.13em;background:var(--brand);margin-top:.2em}
-body .hero h1{margin-bottom:18px}
-body .logo{background:#000;border-color:#000}
-body .chip{background:var(--bg);color:var(--ink)}body .chip:last-child{background:var(--brand);border-color:var(--brand);color:#fff}
-body .co{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--mute);white-space:nowrap}
-body .co img{height:34px;width:auto;display:block}body .co a{color:var(--ink);font-weight:900;letter-spacing:-.02em;font-size:18px;text-decoration:none}
-@media(max-width:440px){body .bar nav{gap:12px;font-size:13px}body .co img{height:28px}body .co{gap:7px}body .co a{font-size:14px}}
-@media(max-width:380px){body .co span,body .co a{display:none}}
-body .row .b{background:#332d2e}body .row .b i{background:var(--brand)}
-body .mo.now{border-color:var(--ink);box-shadow:inset 0 5px 0 var(--brand)}
-</style>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <div class="co"><img src="logo.png" alt="Al Nashama"><span aria-hidden="true">×</span><a href="https://fluxmarketinghq.com">FLUX</a></div>
+    <a href="https://fluxmarketinghq.com" aria-label="FLUX home"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Ctext x='0' y='25' font-family='Arial Black,Arial' font-weight='900' font-size='29' fill='%23edf0f2' letter-spacing='-1'%3EFLUX%3C/text%3E%3C/svg%3E" alt="FLUX"></a>
     <nav><a href="#results">Results</a><a class="mm" id="navMonths" href="#months" hidden>Month by month</a><a href="#plan">6-month plan</a><a href="deliveries/">Deliveries</a></nav>
   </div>
 </header>
@@ -74,7 +58,7 @@ body .mo.now{border-color:var(--ink);box-shadow:inset 0 5px 0 var(--brand)}
     <div>
       <p class="label">CLIENT</p>
       <h1 id="cName">Al Nashama</h1>
-      <p id="cSub">Your brand, in one place: the plan ahead, your results and every delivery.</p>
+      <p id="cSub">Your private FLUX page: our plan for the next six months and your latest Instagram numbers.</p>
       <div class="chips" id="chips"></div>
     </div>
   </div>
@@ -158,7 +142,7 @@ tr:last-child td{border-bottom:0}
 </section>
 
 <footer class="foot">
-  <div class="wrap"><span>Made for Al Nashama by FLUX Marketing · Doha, Qatar</span><span id="updated"></span></div>
+  <div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar</span><span id="updated"></span></div>
 </footer>
 
 <script>
@@ -166,36 +150,32 @@ tr:last-child td{border-bottom:0}
 /* ===== CLIENT DATA: update this block every month ===== */
 const C = {
   name: 'Al Nashama',
-  sub: "Your brand, in one place: the plan ahead, your results and every delivery.",
+  sub: "Your private FLUX page: our plan for the next six months and your latest Instagram numbers.",
   logo: 'logo.png',               // file next to this page
   chips: ['MMA, jiu-jitsu, Muay Thai, boxing & wrestling', 'Instagram @mma_alnashama', 'Kids & adults'],
   updated: '22 Dec 2026',
   // one row per finished month: uploads, views, likes, comments, shares, followers gained, reach, ad spend (QAR), leads/messages
   // The "Month by month" section stays hidden until the first row is added here.
   months: [],
-  // Instagram Insights screenshots from Hamza, 22 Dec 2026 (21 Nov to 20 Dec), plus the October and November recaps.
+  // Real Instagram Insights, from the screenshots Hamza sent on 22 Dec 2026
   insights: [
-    {t:'Your last 30 days', p:'21 November to 20 December 2026, compared with the 30 days before', k:[
-      ['Views','400.7K','+15.1%'],['Viewers','35.6K','+15.4%'],['Interactions','13.6K',''],['Profile visits','4,210','-7.1%']]},
-    {t:'Your last 90 days', p:'22 September to 20 December 2026, compared with the 90 days before', k:[
-      ['Views','1.17M',''],['Viewers','75.8K','-74.4%'],['Profile visits','13.5K','-23.7%'],['Link taps','267','-16.3%']]},
-    {t:'How people react to your reels', p:'21 November to 20 December 2026', k:[
-      ['Likes','7,215',''],['Comments','763',''],['Shares','708',''],['Saves','320','']]},
-    {t:'Your growth', p:'October to today', k:[
-      ['Views in October','336K',''],['Views in November','402K','+19% on October'],['November views from new people','52%','39% in October'],['Followers today','4,852','+128 in 30 days']]},
+    {t:'Last 30 days', p:'21 November to 20 December 2026', k:[
+      ['Views','400,689',''],['Viewers','35,631','+15.4% vs previous 30 days'],
+      ['Interactions','13.6K',''],['New followers','248','in 30 days']]},
+    {t:'Last 90 days', p:'22 September to 20 December 2026', k:[
+      ['Views','1,166,454',''],['Viewers','75,752','-74.4% vs previous 90 days'],
+      ['Profile visits','13,525','-23.7% vs previous 90 days'],['Link taps','267','-16.3% vs previous 90 days']]},
   ],
-  note: 'From your Instagram Insights, read on 22 December 2026.',
   bars: [
-    {t:'Where your views come from', p:'Last 30 days', r:[['Reels',45.6],['Stories',45.4],['Posts and other',9.0]]},
-    {t:'Where interactions come from', p:'Last 30 days', r:[['Reels',73.2],['Stories',21.0],['Posts',5.8]]},
+    {t:'Where your views come from', p:'Share of views, last 90 days', r:[['Stories',51.2],['Reels',35.6],['Posts',13.3]]},
+    {t:'What people interact with', p:'Share of interactions, last 30 days', r:[['Reels',73.2],['Stories',21.0],['Posts',5.8]]},
     {t:'Who sees you', p:'Share of views, last 30 days', r:[['People who don\'t follow you yet',56.8],['Followers',43.2]]},
-    {t:'Your followers by age', p:'Largest groups', r:[['25 to 34',42.3],['35 to 44',26.1],['18 to 24',18.2],['45 to 54',7.3]]},
-    {t:'What new people watch', p:'Views from non-followers, last 90 days', r:[['Reels',54.6],['Stories',32.4],['Posts',13.0]]},
-    {t:'What your followers watch', p:'Views from followers, last 90 days', r:[['Stories',68.7],['Reels',17.8],['Posts',13.5]]},
-    {t:'Your best content', p:'Views, last 30 days', r:[['Fight night, 7 Dec',100,'36K'],['Face-off, 2 Dec',66.7,'24K'],['In the cage, 6 Dec',38.9,'14K'],['Young champions, 3 Dec',36.1,'13K']]},
-    {t:'Where your viewers are', p:'Top cities, last 30 days', r:[['Doha',29.7],['Amman',3.3],['Al Rayyan',3.1],['Al Wakrah',2.8]]},
+    {t:'Who interacts', p:'Share of interactions, last 30 days', r:[['People who don\'t follow you yet',62.8],['Followers',37.2]]},
+    {t:'Your followers by age', p:'Largest age groups', r:[['25 to 34',42.3],['35 to 44',26.1],['18 to 24',18.2]]},
+    {t:'Where your viewers are', p:'Top cities, last 30 days', r:[['Doha',29.7],['Amman',3.3],['Al Rayyan',3.1]]},
   ],
-  // 6 months ahead. Each post: [date, what, focus]. While empty, the page says the plan is being prepared.
+  // 6 months ahead
+  // each post: [date, what, focus]
   plan: [
     {m:'Jan 2027', goal:'This is Al Nashama', posts:[
       ['4 Jan','Fight Night','The walkout, from the fighter\'s side'],['11 Jan','The Five Disciplines','MMA: where all five meet'],
@@ -234,9 +214,8 @@ const M = C.months, last = M[M.length-1], prev = M[M.length-2];
 const eng = r => r.likes + r.com + r.sh;
 $('results30').innerHTML = C.insights.map(b => `<p class="sub">${b.t}</p><p class="per">${b.p}</p><div class="kpis"${b===C.insights[0]?' style="margin-bottom:36px"':''}>${b.k.map(([k,v,d]) =>
   `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d ${d[0]==='-'?'down':'up'}">${d||'&nbsp;'}</div></div>`).join('')}</div>`).join('')
-  + `<div class="charts">${C.bars.map(b => `<div class="card"><h3>${esc(b.t)}</h3><p class="s">${esc(b.p)}</p>${b.r.map(([k,v,l]) =>
-  `<div class="row"><span>${esc(k)}</span><span>${l || v.toFixed(1)+'%'}</span><div class="b"><i style="width:${v}%"></i></div></div>`).join('')}</div>`).join('')}</div>`;
-if (C.note) $('results30').insertAdjacentHTML('beforeend', `<p class="note">${esc(C.note)}</p>`);
+  + `<div class="charts">${C.bars.map(b => `<div class="card"><h3>${esc(b.t)}</h3><p class="s">${esc(b.p)}</p>${b.r.map(([k,v]) =>
+  `<div class="row"><span>${esc(k)}</span><span>${v.toFixed(1)}%</span><div class="b"><i style="width:${v}%"></i></div></div>`).join('')}</div>`).join('')}</div>`;
 $('months').hidden = $('navMonths').hidden = !M.length;
 
 // table
@@ -248,10 +227,10 @@ const nowKey = new Date().toLocaleString('en-US',{month:'short'}) + ' ' + new Da
 $('planGrid').innerHTML = C.plan.map(p => `<article class="mo${p.m===nowKey?' now':''}"><div class="h"><h3>${esc(p.m)}</h3><span class="t${p.m===nowKey?' now-tag':''}">${p.m===nowKey?'This month · ':''}${p.posts.length} posts</span></div>
   <ol>${p.posts.map(x=>`<li><i>${esc(x[0])}</i><span>${esc(x[1])}<small>${esc(x[2])}</small></span></li>`).join('')}</ol>
   ${p.goal?`<p class="goal">${esc(p.goal)}</p>`:''}</article>`).join('');
-$('planExtra').textContent = C.plan.length ? C.extra : 'Your six-month content plan is being prepared and will appear here.';
+$('planExtra').textContent = C.extra;
 
 // charts
-const ink='#f6f3f2', soft='#9a9291', line='#373132';
+const ink='#edf0f2', soft='#8a8d90', line='#444';
 function chart(svg, opts){
   const draw = () => {
     const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
@@ -263,7 +242,7 @@ function chart(svg, opts){
       const v = (opts.bar?bmax:lmax)*(1-g/3); s += `<text x="${pl-8}" y="${y+4}" fill="${soft}" font-size="11" text-anchor="end">${fmt(Math.round(v))}</text>`;
       if (opts.right && opts.bar){ s += `<text x="${W-pr+8}" y="${y+4}" fill="${soft}" font-size="11">${fmt(Math.round(lmax*(1-g/3)))}</text>`; } }
     M.forEach((r,i) => { s += `<text x="${x(i)}" y="${H-6}" fill="${soft}" font-size="11" text-anchor="middle">${esc(W<420?r.m.split(' ')[0]:r.m)}</text>`; });
-    if (opts.bar){ const bw = Math.min(46, iw/n*.55); M.forEach((r,i)=>{ const v=opts.bar(r), y=yb(v); s += `<rect x="${x(i)-bw/2}" y="${y}" width="${bw}" height="${pt+ih-y}" rx="3" fill="${opts.line?'#c4242b':ink}"/>`; if(!opts.line) s += `<text x="${x(i)}" y="${y-6}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
+    if (opts.bar){ const bw = Math.min(46, iw/n*.55); M.forEach((r,i)=>{ const v=opts.bar(r), y=yb(v); s += `<rect x="${x(i)-bw/2}" y="${y}" width="${bw}" height="${pt+ih-y}" rx="3" fill="${opts.line?'#5a5a5a':ink}"/>`; if(!opts.line) s += `<text x="${x(i)}" y="${y-6}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
     if (opts.line){ const pts = M.map((r,i)=>`${x(i)},${yl(opts.line(r))}`).join(' ');
       s += `<polyline points="${pts}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
       M.forEach((r,i)=>{ const v=opts.line(r); s += `<circle cx="${x(i)}" cy="${yl(v)}" r="4" fill="${ink}"/><text x="${x(i)}" y="${yl(v)-10}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }

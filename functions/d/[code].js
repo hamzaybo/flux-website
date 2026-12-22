@@ -100,7 +100,6 @@ if (all) { const label = all.textContent, say = $('say'), phone = matchMedia('(p
 }`;
 
 const CSS = `:root{color-scheme:dark;--bg:#2b2b2b;--deep:#1f1f1f;--ink:#edf0f2;--soft:#b9bcbf;--line:#444;--btn:#edf0f2;--on:#1c1c1c}
-.red{--bg:#151314;--deep:#0c0b0c;--ink:#f6f3f2;--soft:#c6bfbe;--line:#373132;--btn:#c4242b;--on:#fff}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Helvetica,Arial,sans-serif}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}

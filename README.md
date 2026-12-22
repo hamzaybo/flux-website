@@ -10,6 +10,9 @@ The website for FLUX, live at https://fluxmarketinghq.com.
 - `client/cangrejo/s72kgf57sh/`: Cangrejo MMA filming plan with tick circles for Samuel and Maya. Edit `PLANS` in the page.
 - `_headers`, `robots.txt`, `sitemap.xml`, `favicon.ico` + icon PNGs (logo): site settings.
 
+## Client pages: one look
+Persevere (`client/persevere/ifxls1wx/`) is the master. Every client page uses the same FLUX look, layout and set of metrics. Only the logo, name, chips and content change. No client colours, fonts or logos in the header.
+
 ## Client links: two kinds
 - **Full client link** `/client/NAME/CODE/`: plan, metrics, every folder. Only for the client.
 - **Share link** `/d/CODE`: one delivery and nothing else, safe for group chats. Set in `functions/api/_shares.js`, drawn by `functions/d/[code].js`. Never add a menu, a plan pill or a `/client/` address to it.
