@@ -10,202 +10,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#2b2b2b;--deep:#222;--ink:#edf0f2;--soft:#b9bcbf;--mute:#8a8d90;--line:#444;--up:#8fd19e;--down:#e59a8f}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-.band{padding:clamp(40px,6vw,80px) 0}
-.label{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mute);margin:0 0 10px}
-h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 28px}
-a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-
-/* top bar */
-.bar{position:sticky;top:0;z-index:5;background:rgba(34,34,34,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.bar img{height:22px;display:block}
-.bar nav{display:flex;gap:clamp(14px,2.4vw,28px);font-size:14px;font-weight:700;overflow-x:auto}
-@media(max-width:440px){.bar nav a.mm{display:none}}
-.bar nav a{text-decoration:none;color:var(--soft);white-space:nowrap}.bar nav a:hover{color:var(--ink)}
-
-/* hero */
-.hero{background:var(--deep);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
-.logo{width:clamp(96px,14vw,150px);aspect-ratio:1;border-radius:50%;background:#111;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:cover}
-.logo span{font-weight:900;font-size:clamp(34px,5vw,54px);letter-spacing:-.04em}
-.hero h1{font-size:clamp(40px,7vw,84px);line-height:.95;font-weight:900;letter-spacing:-.03em;margin:4px 0 12px}
-.hero p{color:var(--soft);margin:0;max-width:60ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--soft)}
-@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>.vb{display:flex;flex-wrap:wrap;gap:10px}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="/client/page.css">
 </head>
 <body>
-
-<header class="bar">
-  <div class="wrap">
-    <a href="https://fluxmarketinghq.com" aria-label="FLUX home"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Ctext x='0' y='25' font-family='Arial Black,Arial' font-weight='900' font-size='29' fill='%23edf0f2' letter-spacing='-1'%3EFLUX%3C/text%3E%3C/svg%3E" alt="FLUX"></a>
-    <nav><a href="#deliveries">Deliveries</a><a href="#results">Results</a><a class="mm" id="navMonths" href="#months" hidden>Month by month</a><a href="#plan">6-month plan</a></nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="wrap">
-    <div class="logo" id="logo"><span>4</span></div>
-    <div>
-      <p class="label">CLIENT</p>
-      <h1 id="cName">Four Bites</h1>
-      <p id="cSub">Your private FLUX page: every delivery, your latest Instagram numbers and the plan ahead.</p>
-      <div class="chips" id="chips"></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.month+.month{padding-top:clamp(36px,5vw,64px)}
-.month h3{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
-.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
-.f{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--deep);text-decoration:none;transition:transform .25s,border-color .25s,background .25s}
-.f:hover{transform:translateY(-3px);border-color:#6a6a6a;background:#262626}
-.f:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.f svg{width:46px;height:46px;flex:none}
-.f b{display:block;font-size:18px;font-weight:800;line-height:1.25}
-.f small{display:block;color:var(--mute);font-size:13px;font-weight:700;margin-top:3px}
-.f .go{margin-left:auto;color:var(--mute);font-size:20px;font-weight:800}
-.f .new{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.1em;background:var(--ink);color:#1c1c1c;border-radius:99px;padding:2px 8px;vertical-align:3px}
-
-.back{all:unset;cursor:pointer;color:var(--soft);font-weight:700;font-size:14px;display:inline-flex;gap:8px;align-items:center;margin-bottom:18px}.back:hover{color:var(--ink)}
-.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.vh h3{margin:0;font-size:clamp(26px,3.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}.vh p{margin:6px 0 0;color:var(--mute);font-weight:700;font-size:14px}
-.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;font-size:15px;background:var(--ink);color:#1c1c1c;box-sizing:border-box}
-.btn[disabled]{opacity:.6;cursor:default}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #5a5a5a}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:12px}
-.it{position:relative}
-.it button{all:unset;cursor:zoom-in;display:block;width:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#1a1a1a;border:1px solid var(--line);box-sizing:border-box}
-.it img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}.it img.ok{opacity:1}
-.it .play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;pointer-events:none}
-.it .play svg{width:20px;height:20px;margin-left:3px}
-.it a{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;color:#fff}
-.it a svg{width:16px;height:16px}
-.state{color:var(--soft);padding:20px 0}
-.lb{position:fixed;inset:0;background:rgba(10,10,10,.96);display:none;align-items:center;justify-content:center;z-index:9;padding:56px 12px 92px}
-.lb.on{display:flex}.lb img,.lb video{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
-.lb .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;padding:18px}
-.lb .x{all:unset;cursor:pointer;position:absolute;top:12px;right:18px;font-size:32px;line-height:1;padding:6px}
-.lb .t{position:absolute;top:18px;left:20px;font-weight:800}
-.after{border-top:1px solid var(--line)}
-</style>
-<section class="band" id="deliveries">
-  <div class="wrap">
-    <div id="folders"></div>
-    <div id="view" hidden>
-      <button class="back" id="back" type="button">‹ All deliveries</button>
-      <div class="vh"><div><p class="label" id="vm"></p><h3 id="vt"></h3><p id="vc"></p></div><div class="vb"><button class="btn ghost" id="share" type="button" hidden>Copy share link</button><button class="btn" id="all" type="button">Download all</button></div></div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </div>
-</section>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preview">
-  <span class="t" id="lt"></span><button class="x" id="lx" type="button" aria-label="Close">×</button>
-  <div id="lm" style="display:contents"></div>
-  <div class="ctl"><button class="btn ghost" id="lp" type="button">‹ Prev</button><a class="btn" id="ld" href="#">Download</a><button class="btn ghost" id="ln" type="button">Next ›</button></div>
-</div>
-
-
-<style>
-.note{margin-top:16px;border:1px dashed #6a6a6a;border-radius:8px;padding:10px 14px;color:var(--soft);font-size:14px}
-.sub{font-size:19px;font-weight:800;margin:0 0 2px}.per{color:var(--mute);font-size:14px;margin:0 0 14px}
-.kpis+.sub{margin-top:36px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;font-weight:700;margin-top:12px}
-.row .b{grid-column:1/-1;height:6px;border-radius:3px;background:#3a3a3a;overflow:hidden}.row .b i{display:block;height:100%;background:var(--ink);border-radius:3px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpi{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
-.kpi .k{font-size:13px;color:var(--mute);font-weight:700}
-.kpi .v{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px;white-space:nowrap}
-.kpi .d{font-size:13px;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
-.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{margin:0 0 2px;font-size:17px;font-weight:800}.card .s{color:var(--mute);font-size:13px;margin:0 0 10px}
-.fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band after" id="results">
-  <div class="wrap">
-    <p class="label">RESULTS</p>
-    <h2>Your Instagram, right now.</h2>
-    <div id="results30"></div>
-  </div>
-</section>
-
-<style>
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
-th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th{font-size:12px;letter-spacing:.1em;color:var(--mute);font-weight:700;background:var(--deep)}
-th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:800}
-th:first-child{background:var(--deep)}
-tr:last-child td{border-bottom:0}
-</style>
-<section class="band" id="months" style="padding-top:0" hidden>
-  <div class="wrap">
-    <p class="label">MONTH BY MONTH</p>
-    <h2>Every month, in numbers.</h2>
-    <div class="scroll"><table id="tbl"></table></div>
-    <div class="charts">
-      <div class="card"><h3>Views</h3><p class="s">Total views across all posts, per month</p><div class="fig"><svg id="cViews"></svg></div></div>
-      <div class="card"><h3>Engagement</h3><p class="s">Likes, comments and shares, per month</p><div class="fig"><svg id="cEng"></svg></div></div>
-      <div class="card"><h3>Ad spend and leads</h3><p class="s">Bars: ad spend (QAR). Line: leads and messages from ads</p><div class="fig"><svg id="cAds"></svg></div></div>
-      <div class="card"><h3>Followers gained</h3><p class="s">New Instagram followers, per month</p><div class="fig"><svg id="cFol"></svg></div></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.plan{background:var(--deep);border-top:1px solid var(--line)}
-.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.mo{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
-.mo.now{border-color:var(--ink)}
-.mo .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
-.mo h3{margin:0;font-size:22px;font-weight:800}
-.mo .t{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
-.mo .now-tag{color:var(--ink)}
-.mo ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.mo li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;font-size:15px}
-.mo li i{font-style:normal;color:var(--mute);font-weight:700;font-size:13px;padding-top:1px}
-.mo li small{display:block;color:var(--mute);font-size:13px}
-.mo .goal{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-.extra{margin-top:18px;color:var(--soft);font-size:15px}
-@media(max-width:900px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.months{grid-template-columns:minmax(0,1fr)}}
-.foot{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
-.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-</style>
-<section class="band plan" id="plan">
-  <div class="wrap">
-    <p class="label">6-MONTH PLAN</p>
-    <h2>What's coming next.</h2>
-    <div class="months" id="planGrid"></div>
-    <p class="extra" id="planExtra"></p>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="wrap"><span>Prepared by FLUX Marketing · Doha, Qatar · <a href="https://wa.me/97450740971" target="_blank" rel="noopener">WhatsApp +974 5074 0971</a></span><span id="updated"></span></div>
-</footer>
-
 <script>
-{
-/* ===== CLIENT DATA: update this block every month ===== */
-const C = {
+// Only this client's details live here. The look and layout are shared by every client: /client/page.css and /client/page.js.
+window.CLIENT = {
   name: 'Four Bites',
   sub: "Your private FLUX page: every delivery, your latest Instagram numbers and the plan ahead.",
   logo: 'logo.png',               // file next to this page
   chips: ['High-protein bowls & shakes', 'Instagram @fourbites.qa', 'The 4PM Snack'],
   updated: '22 Dec 2026',
+  // To add a delivery: one line at the TOP of its month (newest month first, newest folder first), plus one line in functions/api/_shares.js.
+  // drive: Google Drive folder id, shared as "Anyone with the link" | share: the CODE from _shares.js, for the link that shows only this delivery
+  deliveries: [
+    { m: 'December 2026', folders: [
+      { key: 'chosen-photos-december', share: 'x9e2hb6hka8b', name: 'Chosen Photos December', drive: '1EOd-TNPYUhExOlAyCeYlvJeA2T2Ei3St' },
+    ]},
+  ],
   // one row per finished month: uploads, views, likes, comments, shares, followers gained, reach, ad spend (QAR), leads/messages
   // The "Month by month" section stays hidden until the first row is added here.
   months: [],
@@ -213,11 +35,11 @@ const C = {
   insights: [
     {t:'Your starting point', p:'Instagram profile on 22 December 2026', k:[
       ['Followers','130',''],['Posts','9','']]},
-    // EXAMPLE NUMBERS, not real. Replace with Instagram Insights, then set example: false.
+    // EXAMPLE NUMBERS, not real. Replace with Instagram Insights.
     {t:'Example: last 30 days', p:'Example numbers, to show how your monthly report will look', k:[
       ['Views','10,000',''],['Viewers','2,000',''],['Interactions','500',''],['Profile visits','300','']]},
   ],
-  example: true,
+  note: 'Followers and posts are real. Everything marked "Example" is a preview and will be replaced with your real Instagram numbers.',
   bars: [
     {t:'Where your views come from', p:'Example numbers', r:[['Reels',60],['Stories',30],['Posts',10]]},
     {t:'Who sees you', p:'Example numbers', r:[['People who don\'t follow you yet',70],['Followers',30]]},
@@ -228,170 +50,8 @@ const C = {
   plan: [],
   extra: '',
 };
-/* ===== end of client data ===== */
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => n >= 10000 ? (n/1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/,'') + 'K' : n.toLocaleString('en-US');
-
-$('cName').textContent = C.name; $('cSub').textContent = C.sub;
-$('chips').innerHTML = C.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('');
-if (C.logo) $('logo').innerHTML = `<img src="${esc(C.logo)}" alt="${esc(C.name)} logo">`;
-else $('logo').firstElementChild.textContent = C.name[0];
-$('updated').textContent = 'Last updated ' + C.updated;
-
-const M = C.months, last = M[M.length-1], prev = M[M.length-2];
-const eng = r => r.likes + r.com + r.sh;
-$('results30').innerHTML = C.insights.map(b => `<p class="sub">${b.t}</p><p class="per">${b.p}</p><div class="kpis"${b===C.insights[0]?' style="margin-bottom:36px"':''}>${b.k.map(([k,v,d]) =>
-  `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d up">${d||'&nbsp;'}</div></div>`).join('')}</div>`).join('')
-  + `<div class="charts">${C.bars.map(b => `<div class="card"><h3>${esc(b.t)}</h3><p class="s">${esc(b.p)}</p>${b.r.map(([k,v]) =>
-  `<div class="row"><span>${esc(k)}</span><span>${v.toFixed(1)}%</span><div class="b"><i style="width:${v}%"></i></div></div>`).join('')}</div>`).join('')}</div>`;
-if (C.example) $('results30').insertAdjacentHTML('beforeend', '<p class="note">Followers and posts are real. Everything marked "Example" is a preview and will be replaced with your real Instagram numbers.</p>');
-$('months').hidden = $('navMonths').hidden = !M.length;
-
-// table
-const cols = [['Month',r=>r.m],['Uploads',r=>r.up],['Views',r=>fmt(r.views)],['Likes',r=>fmt(r.likes)],['Comments',r=>r.com],['Shares',r=>r.sh],['Followers',r=>'+'+r.fol],['Reach',r=>fmt(r.reach)],['Ad spend',r=>'QAR '+r.spend.toLocaleString('en-US')],['Leads',r=>r.leads],['Cost / lead',r=>r.leads?'QAR '+Math.round(r.spend/r.leads):'–']];
-$('tbl').innerHTML = `<thead><tr>${cols.map(c=>`<th>${c[0].toUpperCase()}</th>`).join('')}</tr></thead><tbody>${M.slice().reverse().map(r=>`<tr>${cols.map(c=>`<td>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody>`;
-
-// plan
-const nowKey = new Date().toLocaleString('en-US',{month:'short'}) + ' ' + new Date().getFullYear();
-$('planGrid').innerHTML = C.plan.map(p => `<article class="mo${p.m===nowKey?' now':''}"><div class="h"><h3>${esc(p.m)}</h3><span class="t${p.m===nowKey?' now-tag':''}">${p.m===nowKey?'This month · ':''}${p.posts.length} posts</span></div>
-  <ol>${p.posts.map(x=>`<li><i>${esc(x[0])}</i><span>${esc(x[1])}<small>${esc(x[2])}</small></span></li>`).join('')}</ol>
-  ${p.goal?`<p class="goal">${esc(p.goal)}</p>`:''}</article>`).join('');
-$('planExtra').textContent = C.plan.length ? C.extra : 'Your six-month content plan is being prepared and will appear here.';
-
-// charts
-const ink='#edf0f2', soft='#8a8d90', line='#444';
-function chart(svg, opts){
-  const draw = () => {
-    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-    const pl = 46, pr = opts.right ? 40 : 10, pt = 12, pb = 26, iw = W-pl-pr, ih = H-pt-pb, n = M.length;
-    const bmax = Math.max(...M.map(opts.bar||(()=>0)),1)*1.15, lmax = Math.max(...M.map(opts.line||(()=>0)),1)*1.15;
-    const x = i => pl + iw*(i+.5)/n, yb = v => pt+ih-ih*v/bmax, yl = v => pt+ih-ih*v/lmax;
-    let s = '';
-    for (let g=0; g<=3; g++){ const y = pt+ih*g/3; s += `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${line}" stroke-width="1"/>`;
-      const v = (opts.bar?bmax:lmax)*(1-g/3); s += `<text x="${pl-8}" y="${y+4}" fill="${soft}" font-size="11" text-anchor="end">${fmt(Math.round(v))}</text>`;
-      if (opts.right && opts.bar){ s += `<text x="${W-pr+8}" y="${y+4}" fill="${soft}" font-size="11">${fmt(Math.round(lmax*(1-g/3)))}</text>`; } }
-    M.forEach((r,i) => { s += `<text x="${x(i)}" y="${H-6}" fill="${soft}" font-size="11" text-anchor="middle">${esc(W<420?r.m.split(' ')[0]:r.m)}</text>`; });
-    if (opts.bar){ const bw = Math.min(46, iw/n*.55); M.forEach((r,i)=>{ const v=opts.bar(r), y=yb(v); s += `<rect x="${x(i)-bw/2}" y="${y}" width="${bw}" height="${pt+ih-y}" rx="3" fill="${opts.line?'#5a5a5a':ink}"/>`; if(!opts.line) s += `<text x="${x(i)}" y="${y-6}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
-    if (opts.line){ const pts = M.map((r,i)=>`${x(i)},${yl(opts.line(r))}`).join(' ');
-      s += `<polyline points="${pts}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
-      M.forEach((r,i)=>{ const v=opts.line(r); s += `<circle cx="${x(i)}" cy="${yl(v)}" r="4" fill="${ink}"/><text x="${x(i)}" y="${yl(v)-10}" fill="${ink}" font-size="12" font-weight="700" text-anchor="middle">${fmt(v)}</text>`; }); }
-    svg.innerHTML = s;
-  };
-  const ro = new ResizeObserver(draw); ro.observe(svg); draw();
-}
-if (M.length){
-  chart($('cViews'), {line: r=>r.views});
-  chart($('cEng'), {bar: eng});
-  chart($('cAds'), {bar: r=>r.spend, line: r=>r.leads, right: true});
-  chart($('cFol'), {bar: r=>r.fol});
-}
-}
 </script>
 <script src="/assets/fflate.js"></script>
-<script>
-{
-// To add a delivery: add one line at the TOP of its month (newest month first, newest folder first).
-// drive: the Google Drive folder id (folder shared as "Anyone with the link"). Clients never see Drive.
-// share: the CODE of this delivery's single-page link, from functions/api/_shares.js. Every new folder needs one.
-const MONTHS = [
-  { m: 'December 2026', folders: [
-    { key: 'chosen-photos-december', share: 'x9e2hb6hka8b', name: 'Chosen Photos December', drive: '1EOd-TNPYUhExOlAyCeYlvJeA2T2Ei3St' },
-  ]},
-];
-const $ = id => document.getElementById(id);
-
-// Share button: copies the link that shows only this delivery (see functions/api/_shares.js)
-const copyShare = async (code, b) => { const u = `${location.origin}/d/${code}`, t = b.textContent;
-  try { await navigator.clipboard.writeText(u); b.textContent = 'Link copied'; setTimeout(() => { b.textContent = t; }, 1800); } catch { prompt('Copy this link:', u); } };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#edf0f2"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c9cdd0"/></svg>';
-const dlI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
-const all = MONTHS.flatMap(mo => mo.folders.map(f => ({ ...f, month: mo.m })));
-const latest = MONTHS[0]?.folders[0];
-const cache = {};
-
-$('folders').innerHTML = '<p class="label">DELIVERIES</p><h2>Ready to post.</h2>' + (MONTHS.map(mo => `<section class="month"><h3>${esc(mo.m)}</h3><div class="folders">${
-  mo.folders.map(f => `<a class="f" href="#${f.key}">${icon}<span><b>${esc(f.name)}${f === latest ? '<span class="new">NEW</span>' : ''}</b><small id="n-${f.key}">Open folder</small></span><span class="go" aria-hidden="true">›</span></a>`).join('')
-}</div></section>`).join('') || '<p class="state">Your first delivery will appear here.</p>');
-
-async function files(f) {
-  if (cache[f.key]) return cache[f.key];
-  let list;
-  if (f.local) list = f.local;
-  else {
-    const r = await fetch(`/api/drive?folder=${encodeURIComponent(f.drive)}`);
-    if (!r.ok) throw new Error('list');
-    list = (await r.json()).files.map(x => ({ id: x.id, name: x.name, type: x.type, size: x.size,
-      thumb: `/api/file?id=${x.id}&w=700`, full: `/api/file?id=${x.id}&w=2000`, play: `/api/file?id=${x.id}&play=1`, url: `/api/file?id=${x.id}&dl=1` }));
-  }
-  list = list.map(x => ({ thumb: x.url, full: x.url, ...x }));
-  return cache[f.key] = list;
-}
-const label = (f, n) => `${n} ${f.every(x => x.type === 'image') ? (n === 1 ? 'photo' : 'photos') : f.every(x => x.type === 'video') ? (n === 1 ? 'video' : 'videos') : 'files'}`;
-
-let cur = null, list = [], idx = 0;
-async function open(key) {
-  const f = all.find(x => x.key === key);
-  if (!f) return home();
-  cur = f; $('folders').hidden = true; $('view').hidden = false; $('deliveries').scrollIntoView();
-  $('vm').textContent = f.month.toUpperCase(); $('vt').textContent = f.name; $('vc').textContent = 'Loading…';
-  $('grid').innerHTML = '<p class="state">Loading…</p>'; $('all').disabled = true; $('all').textContent = 'Download all'; $('share').hidden = !f.share; $('share').textContent = 'Copy share link';
-  try { list = await files(f); } catch { $('grid').innerHTML = '<p class="state">This folder could not be loaded. Please try again shortly.</p>'; $('vc').textContent = ''; return; }
-  if (cur !== f) return;
-  $('vc').textContent = label(list, list.length); $('all').disabled = !list.length; $('all').textContent = `Download all (${list.length})`;
-  $('grid').innerHTML = list.map((x, i) => `<div class="it"><button type="button" data-i="${i}" aria-label="View ${esc(x.name)}"><img src="${x.thumb}" alt="${esc(x.name)}" loading="${i < 8 ? 'eager' : 'lazy'}" onload="this.classList.add('ok')"></button>${x.type === 'video' ? '<span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span>' : ''}<a href="${x.url}" download="${esc(x.name)}" aria-label="Download ${esc(x.name)}">${dlI}</a></div>`).join('') || '<p class="state">This folder is empty.</p>';
-}
-function home() { cur = null; $('view').hidden = true; $('folders').hidden = false; }
-// Folder links open here; menu links (#results, #plan) close the open folder, then scroll to their section.
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (all.some(f => f.key === h)) return open(h); home(); if (h) $(h)?.scrollIntoView(); });
-$('back').onclick = () => { history.pushState('', '', location.pathname); home(); $('deliveries').scrollIntoView(); };
-if (all.some(f => f.key === location.hash.slice(1))) open(location.hash.slice(1));
-
-// Download all: one ZIP made in the browser from files served through this website.
-$('share').onclick = () => copyShare(cur.share, $('share'));
-$('all').onclick = async () => {
-  if (!cur || !list.length) return;
-  const b = $('all'), f = cur; b.disabled = true;
-  const chunks = [];
-  try {
-    const zip = new fflate.Zip((err, data) => { if (err) throw err; chunks.push(data); });
-    const used = {};
-    for (let i = 0; i < list.length; i++) {
-      b.textContent = `Preparing ${i + 1} of ${list.length}…`;
-      const x = list[i], r = await fetch(x.url);
-      if (!r.ok) throw new Error('file');
-      let n = x.name; if (used[n]) n = n.replace(/(\.[^.]+)?$/, ` (${used[n]})$1`); used[x.name] = (used[x.name] || 0) + 1;
-      const e = new fflate.ZipPassThrough(n); zip.add(e);
-      e.push(new Uint8Array(await r.arrayBuffer()), true);
-    }
-    zip.end();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(chunks, { type: 'application/zip' }));
-    a.download = `Four Bites - ${f.name}.zip`; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    b.textContent = 'Downloaded';
-  } catch { b.textContent = 'Download failed, try again'; }
-  setTimeout(() => { b.disabled = false; b.textContent = `Download all (${list.length})`; }, 2500);
-};
-
-// Viewer
-const show = i => { idx = (i + list.length) % list.length; const x = list[idx];
-  $('lm').innerHTML = x.type === 'video' ? `<video src="${x.play}" controls playsinline autoplay></video>` : `<img src="${x.full}" alt="${esc(x.name)}">`;
-  $('lt').textContent = `${idx + 1} / ${list.length}`; $('ld').href = x.url; $('ld').setAttribute('download', x.name); };
-const lbOpen = i => { show(i); $('lb').classList.add('on'); document.body.style.overflow = 'hidden'; $('lx').focus(); };
-const lbClose = () => { $('lb').classList.remove('on'); $('lm').innerHTML = ''; document.body.style.overflow = ''; };
-$('grid').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) lbOpen(+b.dataset.i); });
-$('lx').onclick = lbClose; $('lp').onclick = () => show(idx - 1); $('ln').onclick = () => show(idx + 1);
-$('lb').addEventListener('click', e => { if (e.target.id === 'lb') lbClose(); });
-document.addEventListener('keydown', e => { if (!$('lb').classList.contains('on')) return; if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
-let sx = null; $('lb').addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
-$('lb').addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); sx = null; });
-
-// Show how many items each folder holds
-for (const f of all) files(f).then(l => { const el = $('n-' + f.key); if (el) el.textContent = label(l, l.length); }).catch(() => {});
-}
-</script>
+<script src="/client/page.js"></script>
 </body>
 </html>
