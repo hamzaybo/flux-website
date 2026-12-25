@@ -464,12 +464,43 @@ html[lang=ar] .hero .reels{justify-self:start}
 .trial .btn.mail:hover{background:#111}
 .trial .btn.mail svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .trial .cta .btn{width:min(340px,100%);justify-content:center}
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px;margin:8px auto 0;text-align:start}
+.lead label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.lead input,.lead select{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--deep);border:1.5px solid var(--line);border-radius:12px;min-height:50px;padding:0 14px}
+.lead input:focus,.lead select:focus{outline:none;border-color:var(--ink)}
+.lead .wide{grid-column:1/-1}
+.lead .send{background:var(--ink);color:var(--bg);justify-content:center;border:0;cursor:pointer;font-size:17px;min-height:54px}
+.lead .send:hover{background:#fff}
+.lead .send[disabled]{opacity:.6;cursor:wait}
+.lead .msg{margin:0;min-height:1.4em;text-align:center;font-size:15px}
+.lead .msg.ok{color:#7fd99a}.lead .msg.err{color:#ff9b9b}
+.trial .or{margin:28px 0 12px;color:var(--soft);font-size:15px}
+@media(max-width:560px){.lead{grid-template-columns:1fr}}
 </style>
 <section class="trial band" id="book">
   <div class="wrap">
     <p class="ghost" data-ar="تجربة مجانية">FREE TRIAL</p>
     <h2 class="big" data-ar="احجز تجربتك المجانية.">Book your free trial.</h2>
-    <p class="sub" data-ar="راسلنا على الإيميل أو واتساب ونرتّبها معك.">Email or WhatsApp us and we'll set it up with you.</p>
+    <p class="sub" data-ar="عرّفنا على عملك، وحمزة بيرد عليك خلال ٢٤ ساعة.">Tell us about your business. Hamza will personally reply within 24 hours.</p>
+    <form class="lead" id="leadForm" novalidate>
+      <label><span data-ar="اسمك">Your name</span><input name="name" autocomplete="name" required maxlength="100"></label>
+      <label><span data-ar="اسم النشاط">Business name</span><input name="facility" autocomplete="organization" required maxlength="150"></label>
+      <label><span data-ar="رقم الواتساب">WhatsApp number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40"></label>
+      <label><span data-ar="الإيميل">Email</span><input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+      <label class="wide"><span data-ar="وش تحتاج؟">What do you need?</span>
+        <select name="type" required>
+          <option value="" data-ar="اختر">Choose one</option>
+          <option value="Full Growth" data-ar="النمو الكامل (محتوى + إعلانات)">Full Growth (content + ads)</option>
+          <option value="Content Creation" data-ar="صناعة المحتوى">Content creation</option>
+          <option value="Advertising" data-ar="الإعلانات">Advertising</option>
+          <option value="Event Coverage" data-ar="تغطية فعالية">Event coverage</option>
+          <option value="Website" data-ar="موقع إلكتروني">Website</option>
+        </select>
+      </label>
+      <button class="btn send wide" type="submit" data-ar="احجز تجربتك المجانية">Book my free trial</button>
+      <p class="msg wide" id="leadMsg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="or" data-ar="أو تواصل معنا مباشرة">Or reach us directly</p>
     <div class="cta">
     <a class="btn mail" href="mailto:hphilips@fluxmarketinghq.com?subject=Free%20trial%20with%20FLUX"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-ar="راسلنا على الإيميل">Email us</span></a>
     <a class="btn" href="https://wa.me/97450740971?text=Hi%20Hamza%2C%20I%27d%20like%20to%20book%20a%20free%20trial." data-ar-href="https://wa.me/97450740971?text=%D9%87%D9%84%D8%A7%20%D8%AD%D9%85%D8%B2%D8%A9%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-ar="راسلنا على واتساب">Message us on WhatsApp</span></a>
@@ -477,6 +508,17 @@ html[lang=ar] .hero .reels{justify-self:start}
   </div>
 </section>
 
+<script>
+(()=>{const f=document.getElementById('leadForm');if(!f)return;const m=document.getElementById('leadMsg'),b=f.querySelector('.send');
+const ar=()=>document.documentElement.lang==='ar';
+f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+if(!d.name||!d.facility||!d.type||(d.phone||'').replace(/\D/g,'').length<8||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||'')){m.className='msg wide err';m.textContent=ar()?'رجاءً عبّ كل الخانات بشكل صحيح.':'Please fill in every field correctly.';return}
+b.disabled=true;m.className='msg wide';m.textContent=ar()?'جاري الإرسال…':'Sending…';
+try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
+f.reset();m.className='msg wide ok';m.textContent=ar()?'وصلنا طلبك. حمزة بيتواصل معك خلال ٢٤ ساعة.':"Got it. Hamza will be in touch within 24 hours.";}
+catch{m.className='msg wide err';m.textContent=ar()?'صار خطأ. راسلنا على واتساب بدالها.':'Something went wrong. Please message us on WhatsApp instead.'}
+finally{b.disabled=false}})})();
+</script>
 <style>
 .foot{padding:28px 0;font-size:14px;color:var(--soft)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
