@@ -7,6 +7,7 @@
 // ar: Arabic for this delivery's title (and the client's name, if it has one).
 // titles (optional): Drive file name without extension -> the name people see.
 export const SHARES = {
+  'utf9gi1fvjlu': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Sunset BLVD photos', ar: {"Sunset BLVD photos": "صور Sunset BLVD"}, folder: '11DUk1z-1WM7aJX4alKVRwuhDKuE1XHJP' },
   '5eqq8sru3r3t': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Outside the Gym', ar: {"Outside the Gym": "خارج النادي"}, folder: '1efk2cqqGSvvx8yQGRRMgv-DEr1MJxBP3' },
   'frxxs45tbhcv': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Digital Carousels', ar: {"Digital Carousels": "تصاميم الكاروسيل"}, folder: '1ixiBywd_OxSvgPZeh4wFMUpo_RCv_2z2' },
   'x9zchcna9hwx': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'POP December', ar: {"POP December": "POP ديسمبر"}, folder: '12GcNo3QjAbmIKnVCEnfAoQcbNubbXFjR' },
