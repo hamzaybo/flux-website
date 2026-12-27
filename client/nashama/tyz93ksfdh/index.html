@@ -21,11 +21,13 @@ window.CLIENT = {
   sub: "Your private FLUX page: every delivery, your latest Instagram numbers and the plan ahead.",
   logo: 'logo.png',               // file next to this page
   chips: ['MMA, jiu-jitsu, Muay Thai, boxing & wrestling', 'Instagram @mma_alnashama', 'Kids & adults'],
-  updated: '22 Dec 2026',
+  updated: '27 Dec 2026',
   // To add a delivery: one line at the TOP of its month (newest month first, newest folder first), plus one line in functions/api/_shares.js.
   // drive: Google Drive folder id, shared as "Anyone with the link" | share: the CODE from _shares.js, for the link that shows only this delivery
   deliveries: [
     { m: 'December 2026', folders: [
+      { key: 'videos-december', share: '8xq245c63btb', name: 'Videos December', drive: '1JDmCPtGGZeXcNBSEC01KvuwWtIrWOu5X',
+        titles: { 'NASHAMA ADULT_NEW': 'Adults video', 'NASHAMA KID_NEW': 'Kids video' } },
       { key: 'chosen-photos-december', share: '9vr7tdvhghyd', name: 'Chosen Photos December', drive: '1RYfq97mQy4zorxTSPQg-gnvC0Ffs-rUM' },
     ]},
   ],
@@ -76,6 +78,9 @@ window.CLIENT = {
   ar: {
     "Al Nashama": "النشامى",
     "MMA, jiu-jitsu, Muay Thai, boxing & wrestling": "MMA، جوجيتسو، مواي تاي، بوكسينغ ومصارعة",
+    "Videos December": "فيديوهات ديسمبر",
+    "Adults video": "فيديو الكبار",
+    "Kids video": "فيديو الصغار",
     "Chosen Photos December": "الصور المختارة لشهر ديسمبر",
     "Fight Night": "ليلة النزال",
     "The Five Disciplines": "الفنون الخمسة",
