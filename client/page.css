@@ -106,6 +106,7 @@ tr:last-child td{border-bottom:0}
 .fw{border:1px solid var(--line);border-radius:14px;background:var(--deep);overflow:hidden;transition:border-color .25s}
 .fw:hover{border-color:#6a6a6a}
 .fw .f{border:0;border-radius:0;background:none}.fw .f:hover{transform:none;background:#262626}.fw .f:focus-visible{outline-offset:-3px}
+.fw.soon{border-style:dashed;background:none}.fw.soon:hover{border-color:var(--line)}.fw.soon .f:hover{background:none}.fw.soon svg{opacity:.45}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 .sh button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:40px;padding:0 16px;display:inline-flex;align-items:center;border-radius:99px;border:1.5px solid #5a5a5a;color:var(--ink);font-weight:800}
 .sh button:hover{border-color:var(--ink)}.sh button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}

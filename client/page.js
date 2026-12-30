@@ -142,12 +142,13 @@ const copyShare = async (code, b) => { const u = `${location.origin}/d/${code}`,
 const MONTHS = C.deliveries || [];
 const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#edf0f2"/><path d="M4 18h40v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#c9cdd0"/></svg>';
 const dlI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
-const all = MONTHS.flatMap(mo => mo.folders.map(f => ({ ...f, month: mo.m })));
+// soon: a delivery that is still being made. It shows as a card with its number of videos, and can't be opened until `soon` is swapped for `drive`.
+const all = MONTHS.flatMap(mo => mo.folders.filter(f => !f.soon).map(f => ({ ...f, month: mo.m })));
 const latest = MONTHS[0]?.folders[0];
 const cache = {};
 
-$('folders').innerHTML = '<p class="label">DELIVERIES</p><h2>Ready to post.</h2>' + (MONTHS.map(mo => `<section class="month"><h3>${esc(mo.m)}</h3><div class="folders">${
-  mo.folders.map(f => `<div class="fw"><a class="f" href="#${f.key}">${icon}<span><b>${esc(f.name)}${f === latest ? '<span class="new">NEW</span>' : ''}</b><small id="n-${f.key}">Open folder</small></span><span class="go" aria-hidden="true">›</span></a>${f.share ? `<div class="sh"><span>Private link: shows only this delivery</span><button type="button" data-share="${f.share}">Copy link</button></div>` : ''}</div>`).join('')
+$('folders').innerHTML = '<p class="label">DELIVERIES</p><h2>' + esc(C.heading || 'Ready to post.') + '</h2>' + (MONTHS.map(mo => `<section class="month"><h3>${esc(mo.m)}</h3><div class="folders">${
+  mo.folders.map(f => f.soon ? `<div class="fw soon"><div class="f">${icon}<span><b>${esc(f.name)}</b><small><span>${f.soon} videos</span> · <span>Coming soon</span></small></span></div></div>` : `<div class="fw"><a class="f" href="#${f.key}">${icon}<span><b>${esc(f.name)}${f === latest ? '<span class="new">NEW</span>' : ''}</b><small id="n-${f.key}">Open folder</small></span><span class="go" aria-hidden="true">›</span></a>${f.share ? `<div class="sh"><span>Private link: shows only this delivery</span><button type="button" data-share="${f.share}">Copy link</button></div>` : ''}</div>`).join('')
 }</div></section>`).join('') || '<p class="state">Your first delivery will appear here.</p>');
 
 $('folders').addEventListener('click', e => { const s = e.target.closest('[data-share]'); if (s) copyShare(s.dataset.share, s); });
