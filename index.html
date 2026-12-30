@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FLUX | Content for premium businesses</title>
+<title>FLUX | Marketing for premium businesses</title>
 <meta name="claude:search" content="Agency website for FLUX, a content and marketing studio for premium businesses. Visitors browse a grid of playing vertical reels, read the founder bio and services, pick one of five services and swipe through its packages, book a free trial through a short form, and get in touch by WhatsApp. Dark charcoal portfolio site with heavy grotesque headlines, like a minimal studio showreel page.">
-<meta name="description" content="FLUX is a marketing agency for premium businesses only. Consistent video content that shows your space, your team and your business, and brings in clients.">
-<meta property="og:title" content="FLUX | Content for premium businesses">
-<meta property="og:description" content="Consistent video content that shows your space, your team and your business, and brings in clients.">
+<meta name="description" content="FLUX is a marketing agency for premium businesses only. Content, ads and page management that make your business stand out and bring in clients.">
+<meta property="og:title" content="FLUX | Marketing for premium businesses">
+<meta property="og:description" content="Content, ads and page management that make your business stand out and bring in clients.">
 <meta property="og:image" content="https://fluxmarketinghq.com/media/work-02.jpg">
 <meta property="og:url" content="https://fluxmarketinghq.com/">
 <meta name="theme-color" content="#2b2b2b">
@@ -54,7 +54,7 @@ function applyLang(){const ar=AR();if(ar)loadArFont();
 document.querySelectorAll('[data-ar]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=ar?el.dataset.ar:el.dataset.en});
 document.querySelectorAll('[data-ar-href]').forEach(el=>{if(el.dataset.enHref==null)el.dataset.enHref=el.getAttribute('href');el.setAttribute('href',ar?el.dataset.arHref:el.dataset.enHref)});
 const b=document.getElementById('langBtn');if(b){b.textContent=ar?'EN':'عربي';b.lang=ar?'en':'ar';b.setAttribute('aria-label',ar?'Switch to English':'التبديل إلى العربية')}
-const gc=document.getElementById('gCount');if(gc)gc.textContent=ar?gc.textContent.replace(' of ',' من '):gc.textContent.replace(' من ',' of ');document.title=ar?'FLUX | محتوى للأعمال الراقية':'FLUX | Content for premium businesses';
+const gc=document.getElementById('gCount');if(gc)gc.textContent=ar?gc.textContent.replace(' of ',' من '):gc.textContent.replace(' من ',' of ');document.title=ar?'FLUX | تسويق للأعمال الراقية':'FLUX | Marketing for premium businesses';
 (window.LANG_HOOKS||[]).forEach(f=>{try{f()}catch(e){}})}
 function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('flux-lang',l)}catch(e){}applyLang()}
 addEventListener('DOMContentLoaded',()=>{applyLang();const b=document.getElementById('langBtn');if(b)b.addEventListener('click',()=>setLang(AR()?'en':'ar'))});
@@ -148,7 +148,7 @@ html[lang=ar] .hero .reels{justify-self:start}
 @media(max-width:600px){html[lang=ar] .pk .tag{left:12px}}
 </style>
 <section class="hero wrap" id="home">
-  <h1 class="big" data-ar="محتوى يليق&lt;br class=&quot;dbr&quot;&gt; بالأعمال الراقية فقط.">Content for premium<br class="dbr"> businesses only.</h1>
+  <h1 class="big" data-ar="تسويق يليق&lt;br class=&quot;dbr&quot;&gt; بالأعمال الراقية فقط.">Marketing for premium<br class="dbr"> businesses only.</h1>
   <div class="hero-row">
     <div>
       <ul class="stats">
