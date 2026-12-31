@@ -7,6 +7,8 @@
 // ar: Arabic for this delivery's title (and the client's name, if it has one).
 // titles (optional): Drive file name without extension -> the name people see.
 export const SHARES = {
+  'ty8aszfvjkqq': { client: 'Segments', logo: '/assets/logos/segments.png', month: 'September 2026', title: 'Raw footage: Scripts 11 to 25', ar: {"Raw footage: Scripts 11 to 25": "المواد الخام: السكربتات 11 إلى 25"}, folder: '1IzEnCMCxi0k338Z8SedoFdTBv9BR4vYI',
+    titles: Object.fromEntries(Array.from({ length: 54 }, (_, i) => [`C0${385 + i}`, `C0${385 + i}`])) }, // clip numbers from the camera
   'zfxcfv70jh07': { client: 'Segments', logo: '/assets/logos/segments.png', month: 'December 2026', title: 'Raw footage: Ramadan 2027', ar: {"Raw footage: Ramadan 2027": "المواد الخام: رمضان 2027"}, folder: '1VaJJiEDV_DU6C18itc2sLf41LVmq8C9S',
     titles: Object.fromEntries(Array.from({ length: 24 }, (_, i) => [`FLUX ${1230 + i}`, `FLUX ${1230 + i}`])) }, // clip numbers from the camera
   'utf9gi1fvjlu': { client: 'Persevere', logo: '/assets/logos/persevere.svg', month: 'December 2026', title: 'Sunset BLVD photos', ar: {"Sunset BLVD photos": "صور Sunset BLVD"}, folder: '11DUk1z-1WM7aJX4alKVRwuhDKuE1XHJP' },
