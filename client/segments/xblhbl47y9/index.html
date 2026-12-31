@@ -22,7 +22,7 @@ window.CLIENT = {
   logo: 'logo.png',
   chips: ['Performance marketing', 'Melbourne · Sydney', 'IOU Australia · Ramadan 2027'],
   heading: 'Ready to download.',  // raw footage is not ready to post, so this replaces the usual heading
-  updated: '30 Dec 2026',
+  updated: '31 Dec 2026',
   // To add a delivery: one line at the TOP of its month (newest month first, newest folder first), plus one line in functions/api/_shares.js.
   // drive: Google Drive folder id, shared as "Anyone with the link" | share: the CODE from _shares.js, for the link that shows only this delivery
   // soon: number of videos still being made. When the edits are ready, move that line into its month and swap `soon` for `drive` and `share`.
@@ -32,7 +32,7 @@ window.CLIENT = {
         titles: Object.fromEntries(Array.from({ length: 24 }, (_, i) => [`FLUX ${1230 + i}`, `FLUX ${1230 + i}`])) }, // clip numbers from the camera
     ]},
     { m: 'Coming next', folders: [
-      { key: 'edited-videos', name: 'Edited videos: Ramadan 2027', soon: 20 },
+      { key: 'edited-videos', name: 'Edited videos: Ramadan 2027', soon: 10 },
     ]},
   ],
   // Deliveries only: no insights and no plan, so those sections stay hidden.
