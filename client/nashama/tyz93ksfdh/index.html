@@ -22,6 +22,7 @@ window.CLIENT = {
   logo: 'logo.png',               // file next to this page
   chips: ['MMA, jiu-jitsu, Muay Thai, boxing & wrestling', 'Instagram @mma_alnashama', 'Kids & adults'],
   updated: '27 Dec 2026',
+  current: 'Jan 2027',            // the month shown with ticks under Deliveries. Move it on at the start of each month.
   // To add a delivery: one line at the TOP of its month (newest month first, newest folder first), plus one line in functions/api/_shares.js.
   // drive: Google Drive folder id, shared as "Anyone with the link" | share: the CODE from _shares.js, for the link that shows only this delivery
   deliveries: [
@@ -54,7 +55,7 @@ window.CLIENT = {
   // 6 months ahead
   // each post: [date, what, focus]
   plan: [
-    {m:'Jan 2027', goal:'This is Al Nashama', posts:[
+    {m:'Jan 2027', done: [], goal:'This is Al Nashama', posts:[
       ['4 Jan','Fight Night','The walkout, from the fighter\'s side'],['11 Jan','The Five Disciplines','MMA: where all five meet'],
       ['17 Jan','Nashama Cubs','Kids: the first bow of class'],['24 Jan','Faces of Al Nashama','A fighter, before and after training'],['31 Jan','Design carousel','Which discipline should you start with?']]},
     {m:'Feb 2027', goal:'Discipline. Ramadan is expected around 8 February.', posts:[

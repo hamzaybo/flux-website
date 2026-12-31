@@ -69,7 +69,7 @@ const W = {
   'Followers and posts are real. Everything marked "Example" is a preview and will be replaced with your real Instagram numbers.': 'عدد المتابعين والبوستات حقيقي. وكل شي مكتوب عليه «مثال» للتوضيح، وبنستبدله بأرقامك الحقيقية من إنستغرام.',
   'Qatar': 'قطر', 'Saudi Arabia': 'السعودية', 'Brazil': 'البرازيل', 'United States': 'أمريكا', 'Other': 'أخرى', 'Doha': 'الدوحة', 'Amman': 'عمّان', 'Al Rayyan': 'الريان', 'Al Wakrah': 'الوكرة',
   'Want content like this?': 'تبي محتوى مثل هذا؟', 'We plan, film and edit for premium businesses. Tell us about yours.': 'نخطط ونصوّر ونعدّل للأعمال الراقية. كلّمنا عن نشاطك.', 'Message us on WhatsApp': 'راسلنا على واتساب', 'See our work': 'شوف أعمالنا', 'Contact us': 'تواصل معنا',
-  'Content creation': 'صناعة المحتوى', 'Jiu-jitsu': 'جوجيتسو', 'Kids & adults': 'صغار وكبار',
+  'Content creation': 'صناعة المحتوى', 'Done': 'تم', 'Not done yet': 'لسّا', 'All done': 'خلصنا الكل', 'Jiu-jitsu': 'جوجيتسو', 'Kids & adults': 'صغار وكبار',
 };
 const D = {}; for (const k in W) D[k.toLowerCase()] = W[k];
 const MO = { jan: 'يناير', feb: 'فبراير', mar: 'مارس', apr: 'أبريل', may: 'مايو', jun: 'يونيو', jul: 'يوليو', aug: 'أغسطس', sep: 'سبتمبر', oct: 'أكتوبر', nov: 'نوفمبر', dec: 'ديسمبر' };
@@ -98,6 +98,9 @@ const R = [
   [new RegExp(`^${DATE}$`, 'i'), (...a) => date(a.at(-1))],
   [/^(\d+) to (\d+)$/, (a, b) => `من ${a} إلى ${b}`],
   [/^week (\d)$/i, n => `الأسبوع ${n}`],
+  [/^(January|February|March|April|May|June|July|August|September|October|November|December) plan\.$/, m => `خطة ${date(m)}.`],
+  [/^(\d+) of (\d+) done$/, (a, b) => `${a} من ${b} خلصت`],
+  [/^(\d+) left$/, n => `باقي ${n}`],
   [/^instagram (@\S+)$/i, h => `إنستغرام ${iso(h)}`],
   [/^whatsapp (\+[\d ]+)$/i, n => `واتساب ${iso(n)}`],
   [/^([+-][\d.,]+[%KM]?|\d+ \/ \d+)$/, iso],

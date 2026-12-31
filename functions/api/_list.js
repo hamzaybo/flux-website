@@ -1,3 +1,4 @@
+import { openNames } from './_deliveries.js';
 // Lists the photos and videos in a Drive folder. `own` is an entry from _deliveries.js when some videos are locked.
 export async function listFolder(folder, env, own) {
   const files = [];
@@ -25,7 +26,7 @@ export async function listFolder(folder, env, own) {
   }
   if (own) {
     const base = f => f.name.replace(/\.[a-z0-9]{2,4}$/i, '');
-    const isOpen = f => own.open === 'all' || own.open.includes(base(f));
+    const names = openNames(own), isOpen = f => names === 'all' || names.includes(base(f));
     const pos = f => { const i = (own.order || []).indexOf(base(f)); return i < 0 ? 1e6 : i; };
     files.sort((a, b) => pos(a) - pos(b));
     return { files: files.map((f, i) => {

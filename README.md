@@ -17,6 +17,14 @@ Every client page is the same page: deliveries, results and plan together. The l
 - Never style one client differently. A change to the layout goes in `page.js` or `page.css`, so it reaches everyone.
 - Exception: Cangrejo has its own filming-plan page.
 
+## Monthly jobs, from a one-line message (for Claude)
+Monthly clients: Persevere, Bilal Philips (with IOU, one client), Al Nashama. Deliveries sit at the top, then "This month" with ticks, then results and the 6-month plan. Clients only view; ticks change only when Hamza messages.
+- **Tick an item** ("Persevere, January, motion video done"): open that client's `index.html`, find the plan month (`m:'Jan 2027'`), find the post whose name matches ("Persevere in Motion" is post 3), and add its number to `done`, e.g. `done: [3]`. 1 = the first post of that month. Push. The counter and bar update by themselves. To untick, take the number out.
+- **Add a Drive folder as a delivery** ("Drive, POP December 1"): search Hamza's Drive for the folder by name, check it is shared as "Anyone with the link", then add one line at the TOP of the right month in that client's `deliveries` (`key`, `share`, `name`, `drive: FOLDER_ID`), one line with the same new random `share` code in `functions/api/_shares.js`, and its Arabic name in `ar`. Push, then open the live page and the folder to check it loads.
+- **New month** (1st of the month): ask Hamza for that client's Instagram Insights screenshots, update `insights`/`bars` (and add last month's row to `months`), move `current` to the new month (`'Feb 2027'`), and give that month `done: []`. Keep six months of plan ahead.
+- **Deliveries-only clients** (Segments, Hassan Kushkush): no `plan` and no `insights`, so only Deliveries shows.
+- **Hassan's locked videos**: `monthly` in `functions/api/_deliveries.js` unlocks the next 2 videos on the 1st of each month, Qatar time. "Unlock all" means `open: 'all'`.
+
 ## Arabic and English on client pages
 The button and all general Arabic wording are in `/assets/flux-lang.js`. A client's own wording (folder names, plan) is in `ar` in that client's `index.html`, and a share link's Arabic title is in `ar` in `functions/api/_shares.js`. Every new folder or plan line needs its Arabic in the same change. Add `?lang=ar` to a link to open it in Arabic.
 

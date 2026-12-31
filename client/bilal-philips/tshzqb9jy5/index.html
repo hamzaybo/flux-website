@@ -22,6 +22,7 @@ window.CLIENT = {
   logo: '', initials: 'BP',       // add photo.jpg next to this page, then logo: 'photo.jpg'
   chips: ['Content creation', '1M+ on Instagram'],
   updated: '17 Dec 2026',
+  current: 'Jan 2027',            // the month shown with ticks under Deliveries. Move it on at the start of each month.
   // To add a delivery: one line at the TOP of its month (newest month first, newest folder first), plus one line in functions/api/_shares.js.
   // drive: Google Drive folder id, shared as "Anyone with the link" | share: the CODE from _shares.js, for the link that shows only this delivery
   // titles: Drive file name without extension -> the title the client sees | captions: same file names -> caption to copy
@@ -50,7 +51,7 @@ window.CLIENT = {
   unit: 'videos',
   // 6 months ahead. Each post: [when, topic, opening line]
   plan: [
-    {m:'Jan 2027', goal:'Prepare for Ramadan. Same "Think again" style as December.', posts:[
+    {m:'Jan 2027', done: [], goal:'Prepare for Ramadan. Same "Think again" style as December.', posts:[
       ['Week 1','Sleeping with the right intention','Do you think sleep is only rest? Think again.'],
       ['Week 2','A smile as charity','Do you think a smile is worth nothing? Think again.'],
       ['Week 3','Fasting in Sha\'ban','Do you think fasting is only for Ramadan? Think again.'],

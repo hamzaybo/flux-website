@@ -38,6 +38,15 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="bar">
   <div class="ctl"><button class="btn ghost" id="lp" type="button">‹ Prev</button><a class="btn" id="ld" href="#">Download</a><button class="btn ghost" id="ln" type="button">Next ›</button></div>
 </div>
 
+<section class="band after" id="month" hidden>
+  <div class="wrap">
+    <p class="label">THIS MONTH</p>
+    <h2 id="mTitle"></h2>
+    <p class="mcount"><b id="mDone"></b><span id="mLeft"></span></p>
+    <div class="mbar" aria-hidden="true"><i id="mBar"></i></div>
+    <ol class="mlist" id="mList"></ol>
+  </div>
+</section>
 
 <section class="band after" id="results">
   <div class="wrap">
@@ -107,6 +116,24 @@ $('planGrid').innerHTML = PL.map(p => `<article class="mo${p.m===nowKey?' now':'
   <ol>${p.posts.map(x=>`<li><i>${esc(x[0])}</i><span>${esc(x[1])}${x[2]?`<small>${esc(x[2])}</small>`:''}</span></li>`).join('')}</ol>
   ${p.goal?`<p class="goal">${esc(p.goal)}</p>`:''}</article>`).join('');
 $('planExtra').textContent = PL.length ? C.extra || '' : 'Your six-month content plan is being prepared and will appear here.';
+
+// This month's plan with ticks, right under Deliveries. `current` picks the month ('Jan 2027'); without it, the calendar month.
+// A month's `done` lists the numbers (1 = first post) that are finished. Only FLUX edits it, by changing this file.
+const curKey = C.current || nowKey, cm = PL.find(p => p.m === curKey);
+$('month').hidden = !cm;
+if (cm) {
+  const done = new Set(cm.done || []), n = cm.posts.length, d = cm.posts.filter((_, i) => done.has(i + 1)).length;
+  const full = ['January','February','March','April','May','June','July','August','September','October','November','December'].find(x => x.startsWith(cm.m.slice(0, 3))) || cm.m;
+  $('mTitle').textContent = `${full} plan.`;
+  $('mDone').textContent = `${d} of ${n} done`;
+  $('mLeft').textContent = d === n ? 'All done' : `${n - d} left`;
+  $('mBar').style.width = (n ? d / n * 100 : 0) + '%';
+  const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg>';
+  $('mList').innerHTML = cm.posts.map((x, i) => { const ok = done.has(i + 1);
+    return `<li class="${ok ? 'ok' : ''}"><span class="tk" role="img" aria-label="${ok ? 'Done' : 'Not done yet'}">${ok ? tick : ''}</span><i>${esc(x[0])}</i><span>${esc(x[1])}${x[2] ? `<small>${esc(x[2])}</small>` : ''}</span></li>`; }).join('');
+  // the same ticks in the 6-month grid
+  [...$('planGrid').children][PL.indexOf(cm)]?.querySelectorAll('li').forEach((li, i) => li.classList.toggle('ok', done.has(i + 1)));
+}
 
 // charts
 const ink='#edf0f2', soft='#8a8d90', line='#444';

@@ -22,6 +22,7 @@ window.CLIENT = {
   logo: 'logo.svg',               // file next to this page
   chips: ['Jiu-jitsu', 'Instagram @perseverebjj', 'Learn Rise Repeat'],
   updated: '22 Dec 2026',
+  current: 'Jan 2027',            // the month shown with ticks under Deliveries. Move it on at the start of each month.
   // To add a delivery: one line at the TOP of its month (newest month first, newest folder first), plus one line in functions/api/_shares.js.
   // drive: Google Drive folder id, shared as "Anyone with the link" | share: the CODE from _shares.js, for the link that shows only this delivery
   deliveries: [
@@ -61,7 +62,7 @@ window.CLIENT = {
     {m:'Dec 2026', goal:'This is Persevere', posts:[
       ['18 Dec','Moments at Persevere','Kids: Qatar National Day'],['20 Dec','Adults Jiu-Jitsu video','One full round, with the skyline behind'],
       ['23 Dec','People of Persevere','The newest members of 2026'],['27 Dec','Digital design carousel','Guide to your first class'],['30 Dec','Kids Jiu-Jitsu video','Meet the class']]},
-    {m:'Jan 2027', goal:'The first class', posts:[
+    {m:'Jan 2027', done: [], goal:'The first class', posts:[
       ['3 Jan','Adults Jiu-Jitsu video','Inside a beginners class'],['10 Jan','People of Persevere','First-time beginners'],
       ['17 Jan','Persevere in Motion','Kids: crawls, rolls and games'],['24 Jan','Moments at Persevere','Adults: the 12 PM class crew'],['31 Jan','Kids Jiu-Jitsu video','Learning to tie the belt']]},
     {m:'Feb 2027', goal:'Discipline. Ramadan is expected around 8 February.', posts:[
